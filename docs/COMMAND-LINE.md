@@ -75,7 +75,7 @@ A deal is drawn one layer at a time, bottom first. A tile is a face letter (see 
 | `--givens` | `check`: a deal written as text, instead of a seed |
 | `--stdin` | `check`: read the moves from standard input |
 | `-j`, `--json` | print JSON, for a script |
-| `--lang` | `en` or `ja`; left out, the environment's (`LC_ALL`, `LC_MESSAGES`, `LANG`), then the system's |
+| `--lang` | `en`, `ja` or `zh`; left out, the environment's (`LC_ALL`, `LC_MESSAGES`, `LANG`), then the system's |
 | `-h`, `--help`, `-v`, `--version` | the usage, and the version |
 
 The exit code is 0 when all went well, 1 when what was asked for could not be done (a solve that does not clear its deal, a tile with no such name) and 2 when the command itself was wrong. It speaks English and Japanese. The command line is `runCli(args, surroundings)` in `src/cli.ts`, a pure function from arguments to what to print and the code to exit with, which is how its tests run it; `bin/jarajara.mjs` hands it the real process, and `pnpm test:cli` runs the built command as a child process on whatever system it is on.

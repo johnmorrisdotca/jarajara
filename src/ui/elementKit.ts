@@ -62,7 +62,8 @@ export function languageOf(element: Element): TileLanguage {
   const tag =
     element.closest("[lang]")?.getAttribute("lang") ??
     (typeof document === "undefined" ? "" : document.documentElement.lang);
-  return String(tag).toLowerCase().startsWith("ja") ? "ja" : "en";
+  const lower = String(tag).toLowerCase();
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("zh") ? "zh" : "en";
 }
 
 /** The words an element says in its language, with the values filled in. */

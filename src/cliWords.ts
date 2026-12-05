@@ -1,7 +1,7 @@
 import type { TileLanguage } from "./names.ts";
 
 /**
- * THE WORDS THE COMMAND LINE SAYS, in the two languages the family speaks, and what each layout is called in Japanese
+ * THE WORDS THE COMMAND LINE SAYS, in English, Japanese and Simplified Chinese, and what each layout is called in Japanese and Chinese
  * (the English name is the layout's key, capitalised). `{name}` marks where a value goes (`fillIn` in `ui/strings.ts`).
  * The Japanese has not yet been reviewed by a native reader.
  */
@@ -19,6 +19,23 @@ export const LAYOUT_NAMES_JA: Readonly<Record<string, string>> = {
   dragon: "龍",
   wall: "長城",
   palace: "宮殿",
+};
+
+/** What each layout is called in Simplified Chinese. */
+export const LAYOUT_NAMES_ZH: Readonly<Record<string, string>> = {
+  tiny: "迷你",
+  torii: "鸟居",
+  fuji: "富士山",
+  castle: "城堡",
+  turtle: "乌龟",
+  pagoda: "宝塔",
+  fortress: "要塞",
+  pyramid: "金字塔",
+  bridge: "桥",
+  butterfly: "蝴蝶",
+  dragon: "龙",
+  wall: "长城",
+  palace: "宫殿",
 };
 
 /** The command line's words. */
@@ -46,7 +63,7 @@ Options:
       --givens <tiles>        check: a deal written as text, instead of a seed
       --stdin                 check: read the moves from standard input
   -j, --json                  print JSON
-      --lang <en|ja>          English or Japanese; the environment's language if left out
+      --lang <en|ja|zh>       English, Japanese or Chinese; the environment's language if left out
   -h, --help                  this text
   -v, --version               the version
 `,
@@ -54,7 +71,7 @@ Options:
     unknownOption: "no option called {part}.",
     needsValue: "{part} needs a value after it.",
     noCommand: "no command called {part}.",
-    langBad: "--lang is en or ja.",
+    langBad: "--lang is en, ja or zh.",
     seedBad: "a seed is a whole number from 1 to 2147483647.",
     seedRuleClash: "seed {seed} is a deal under the {seedRule} rule, not the {rule} rule.",
     layoutBad: "no layout is called {part}. jarajara layouts lists them.",
@@ -112,7 +129,7 @@ Options:
       --givens <牌>           check：シードの代わりに文字で書いた配牌
       --stdin                 check：手順を標準入力から読む
   -j, --json                  JSONで表示
-      --lang <en|ja>          英語か日本語。省略は環境の言語
+      --lang <en|ja|zh>       英語、日本語、中国語。省略は環境の言語
   -h, --help                  このテキスト
   -v, --version               バージョン
 `,
@@ -120,7 +137,7 @@ Options:
     unknownOption: "{part}というオプションはありません。",
     needsValue: "{part}の後に値が必要です。",
     noCommand: "{part}というコマンドはありません。",
-    langBad: "--lang は en か ja です。",
+    langBad: "--lang は en、ja、zh のどれかです。",
     seedBad: "シードは1から2147483647までの整数です。",
     seedRuleClash: "シード{seed}は{seedRule}の規則の配牌で、{rule}の規則ではありません。",
     layoutBad: "{part}という配置はありません。jarajara layouts で一覧が出ます。",
@@ -154,5 +171,71 @@ Options:
     tileNeeds: "tile には名前、コード、手牌が必要です：jarajara tile east、jarajara tile 3p、jarajara tile 123m456p。",
     tileLine: "{code}  {en}  {ja}  {suit} {rank}、セットに{copies}枚、表記 {notation}",
     and: "と",
+  },
+  zh: {
+    usage: `jarajara：命令行里的麻将牌和 Awase（配对接龙）
+
+用法：jarajara <命令> [选项]
+
+命令：
+  layouts            牌阵列表：宽度、名称、牌数和层数
+  deal               发一局 Awase 并逐层显示
+  daily              今天的一局：牌阵、难度、种子和挑战
+  check <moves>      在一局牌上走一遍解法，并说明能否清空
+  play               电脑在牌桌上把 Awase 下完
+  tile <name>        按名称、代码或手牌记法查找一张牌
+
+选项：
+  -l, --layout <width|name>   按宽度（15）或名称（turtle）选牌阵；不写则为 Turtle
+      --level <level>         easy、medium 或 hard；不写则为 medium
+  -s, --seed <number>         1 到 2147483647 的整数；不写则随机抽取并显示
+      --rule <rule>           group 或 same：花牌和季节牌怎么配对（仅限这里抽取的种子）
+  -p, --players <number>      牌桌人数，2 到 4；不写则为 2
+      --date <date>           日期，如 2026-10-01；不写则为今天
+      --givens <tiles>        check：用文字写出的一局牌，代替种子
+      --stdin                 check：从标准输入读取走法
+  -j, --json                  输出 JSON
+      --lang <en|ja|zh>       英语、日语或中文；不写则用环境的语言
+  -h, --help                  显示此帮助
+  -v, --version               显示版本
+`,
+    tryHelp: "请试试 jarajara --help。",
+    unknownOption: "没有叫 {part} 的选项。",
+    needsValue: "{part} 后面需要一个值。",
+    noCommand: "没有叫 {part} 的命令。",
+    langBad: "--lang 只能是 en、ja 或 zh。",
+    seedBad: "种子是 1 到 2147483647 的整数。",
+    seedRuleClash: "种子 {seed} 是 {seedRule} 规则下的一局，不是 {rule} 规则。",
+    layoutBad: "没有叫 {part} 的牌阵。jarajara layouts 会列出所有牌阵。",
+    levelBad: "难度只能是 easy、medium 或 hard。",
+    ruleBad: "规则只能是 group 或 same。",
+    playersBad: "牌桌人数为 {least} 到 {most} 人。",
+    dateBad: "日期写作 2026-10-01，而且必须是真实存在的一天。",
+    freshSeed: "未给出种子；抽到了 {seed}。",
+    layoutRow: "{size}  {key}  {name}  {tiles} 张牌，{layers} 层",
+    dealHead: "{name}，{tiles} 张牌，{level}，种子 {seed}，{rule}规则",
+    layerHead: "第 {n} 层",
+    rule_group: "标准",
+    rule_same: "同牌",
+    dealTiles: "牌：{givens}",
+    dealAnswer: "一种清空的走法：{answer}",
+    dailyLine: "{date}：{name}，{level}，种子 {seed}，挑战 {challenge}",
+    dailyDeal: "jarajara deal --layout {size} --level {level} --seed {seed}",
+    checkNeeds: "check 需要走法（作为参数或用 --stdin）和一局牌：--seed（加 --level）或 --givens。",
+    checkCleared: "已清空：{pairs} 对和 {shuffles} 次洗牌取走了所有的牌。",
+    checkNot: "未清空：{reason}。",
+    checkNotDeal: "这些牌不是该牌阵的一局",
+    checkNotMoves: "走法的格式不对",
+    checkNotAllowed: "有一步不符合规则",
+    checkLeft: "牌阵上还有剩余的牌",
+    played: "{n} 人桌上的 Awase：{name}，{level}，种子 {seed}。取走 {pairs} 对，洗牌 {shuffles} 次。",
+    seatLine: "{name}：{points} 分，{pairs} 对",
+    seatName: "电脑 {n}",
+    winner: "获胜：{names}。",
+    winners: "平局：{names}。",
+    tileNone: "没有叫这个名字的牌。",
+    tileNeeds: "tile 需要名称、代码或一手牌：jarajara tile east、jarajara tile 3p、jarajara tile 123m456p。",
+    tileLine: "{code}  {en}  {ja}  {suit} {rank}，整副牌中 {copies} 张，记作 {notation}",
+    and: "和",
   },
 };

@@ -8,7 +8,12 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
+- Simplified Chinese (`zh`): the words of the tags, every tile's name as a Mainland table says it (一万, 东风, 红中), the groups, the layouts' names and the command line (`--lang zh`, a Chinese system). `docs/strings-zh.md` lists every string and tile beside its English, and a test holds every language to the English keys and places.
 - The README opens with the package's thumbnail, and the demo carries it as its link preview (og:image) and publishes the card, a dark card and an icon on Pages at `thumbnail.png`, `thumbnail-dark.png` and `icon.png`.
+
+### Fixed
+
+- Japanese: the viewer's line that shows a tile's English name was headed 日本語 (Japanese); it reads 英語 (English).
 
 ## [1.8.0] - 2026-11-02
 

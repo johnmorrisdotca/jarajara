@@ -13,7 +13,7 @@ if (attrs === null) {
 } else {
   const rack = document.createElement("jarajara-rack");
   for (const [name, value] of attrs) rack.setAttribute(name, value);
-  if (query.get("lang") === "ja") document.documentElement.lang = "ja";
+  if (["ja", "zh"].includes(query.get("lang"))) document.documentElement.lang = query.get("lang");
   for (const name of ["jarajara-rack", "jarajara-pick", "jarajara-take"]) rack.addEventListener(name, (event) => {
     if (parent !== window) parent.postMessage({ type: event.type, detail: JSON.parse(JSON.stringify(event.detail)) }, "*");
   });

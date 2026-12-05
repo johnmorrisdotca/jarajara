@@ -13,7 +13,7 @@ Seven custom elements put the tiles on any page, with no framework. Load them on
 <jarajara-layout size="15" controls timer show-free cloth="green"></jarajara-layout>
 ```
 
-Or `import "@johnmorrisdotca/jarajara/element/define"` in a bundle; `@johnmorrisdotca/jarajara/element` holds the classes alone, to extend or to define under other names. Importing either on a server is safe. Tiles and boards are never text-selectable, every element keeps one steady box, and each speaks English or Japanese (its own `lang`, or the page's, and it follows a language chooser).
+Or `import "@johnmorrisdotca/jarajara/element/define"` in a bundle; `@johnmorrisdotca/jarajara/element` holds the classes alone, to extend or to define under other names. Importing either on a server is safe. Tiles and boards are never text-selectable, every element keeps one steady box, and each speaks English, Japanese or Simplified Chinese (its own `lang`, or the page's, and it follows a language chooser).
 
 | Element | What it is |
 | --- | --- |

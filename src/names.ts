@@ -17,7 +17,7 @@ import type { MahjongFace, MahjongSuit } from "./types.ts";
  * console.log(value);
  * ```
  */
-export type TileLanguage = "en" | "ja";
+export type TileLanguage = "en" | "ja" | "zh";
 
 const WIND_NAMES = ["east", "south", "west", "north"] as const;
 const DRAGON_NAMES = ["red", "green", "white"] as const;
@@ -29,6 +29,10 @@ const WIND_KANJI = ["東", "南", "西", "北"] as const;
 const DRAGON_KANJI = ["中", "發", "白"] as const;
 const FLOWER_KANJI = ["梅", "蘭", "菊", "竹"] as const;
 const SEASON_KANJI = ["春", "夏", "秋", "冬"] as const;
+const SUIT_HANZI: Partial<Record<MahjongSuit, string>> = { characters: "万", circles: "筒", bamboo: "条" };
+const WIND_HANZI = ["东风", "南风", "西风", "北风"] as const;
+const DRAGON_HANZI = ["红中", "发财", "白板"] as const;
+const FLOWER_HANZI = ["梅", "兰", "菊", "竹"] as const;
 
 /** What a face is called, in English: "3 of characters", "east wind", "red dragon", "plum (flower)".
  *
@@ -104,6 +108,13 @@ export function faceWordsJa(face: MahjongFace): string {
 export function tileName(code: string, language: TileLanguage = "en"): string {
   const face = faceOf(code);
   if (face === null) return code;
+  if (language === "zh") {
+    if (face.suit === "winds") return WIND_HANZI[face.rank - 1]!;
+    if (face.suit === "dragons") return DRAGON_HANZI[face.rank - 1]!;
+    if (face.suit === "flowers") return FLOWER_HANZI[face.rank - 1]!;
+    if (face.suit === "seasons") return SEASON_KANJI[face.rank - 1]!;
+    return `${NUMERALS[face.rank - 1]}${SUIT_HANZI[face.suit]}`;
+  }
   return language === "ja" ? faceWordsJa(face) : faceWords(face);
 }
 
@@ -115,14 +126,14 @@ export function tileName(code: string, language: TileLanguage = "en"): string {
  * console.log(SUIT_WORDS);
  * ```
  */
-export const SUIT_WORDS: Readonly<Record<MahjongSuit, { en: string; ja: string }>> = {
-  characters: { en: "Characters", ja: "萬子" },
-  circles: { en: "Circles", ja: "筒子" },
-  bamboo: { en: "Bamboo", ja: "索子" },
-  winds: { en: "Winds", ja: "風牌" },
-  dragons: { en: "Dragons", ja: "三元牌" },
-  flowers: { en: "Flowers", ja: "花牌" },
-  seasons: { en: "Seasons", ja: "季節牌" },
+export const SUIT_WORDS: Readonly<Record<MahjongSuit, { en: string; ja: string; zh: string }>> = {
+  characters: { en: "Characters", ja: "萬子", zh: "万子" },
+  circles: { en: "Circles", ja: "筒子", zh: "筒子" },
+  bamboo: { en: "Bamboo", ja: "索子", zh: "条子" },
+  winds: { en: "Winds", ja: "風牌", zh: "风牌" },
+  dragons: { en: "Dragons", ja: "三元牌", zh: "箭牌" },
+  flowers: { en: "Flowers", ja: "花牌", zh: "花牌" },
+  seasons: { en: "Seasons", ja: "季節牌", zh: "季节牌" },
 };
 
 /**
@@ -221,13 +232,13 @@ export function groupFaces(group: TileGroup): MahjongFace[] {
  * ```
  */
 export function groupWords(group: TileGroup, language: TileLanguage = "en"): string {
-  const words: Record<string, { en: string; ja: string }> = {
+  const words: Record<string, { en: string; ja: string; zh: string }> = {
     ...SUIT_WORDS,
-    numbers: { en: "Numbers", ja: "数牌" },
-    honours: { en: "Honours", ja: "字牌" },
-    bonus: { en: "Bonus tiles", ja: "花牌と季節牌" },
-    terminals: { en: "Terminals", ja: "老頭牌" },
-    simples: { en: "Simples", ja: "中張牌" },
+    numbers: { en: "Numbers", ja: "数牌", zh: "序数牌" },
+    honours: { en: "Honours", ja: "字牌", zh: "字牌" },
+    bonus: { en: "Bonus tiles", ja: "花牌と季節牌", zh: "花牌和季节牌" },
+    terminals: { en: "Terminals", ja: "老頭牌", zh: "幺九牌" },
+    simples: { en: "Simples", ja: "中張牌", zh: "中张牌" },
   };
   return words[group]![language];
 }

@@ -9,7 +9,7 @@ import { AWASE_SAME_BLOCK, SEED_MOST } from "./awase.ts";
 import * as awaseEntry from "./awase-entry.ts";
 import { AWASE_CHALLENGE_NUMBERS, AWASE_CHALLENGES } from "./challenge.ts";
 import { runCli } from "./cli.ts";
-import { CLI_STRINGS, LAYOUT_NAMES_JA } from "./cliWords.ts";
+import { CLI_STRINGS, LAYOUT_NAMES_JA, LAYOUT_NAMES_ZH } from "./cliWords.ts";
 import { JARAJARA_CLOTHS } from "./cloth.ts";
 import * as elementEntry from "./element.ts";
 import {
@@ -25,7 +25,7 @@ import {
 import * as facesEntry from "./faces-entry.ts";
 import * as everything from "./index.ts";
 import { ALL_LAYOUTS } from "./layouts.ts";
-import { copiesOf, setInventory } from "./names.ts";
+import { copiesOf, setInventory, tileName } from "./names.ts";
 import { AWASE_TABLE } from "./table.ts";
 import * as tableEntry from "./table-entry.ts";
 import * as tileSoundsEntry from "./tile-sounds.ts";
@@ -430,48 +430,60 @@ describe("the README's promises", () => {
       expect(section("Use it in your project"), snippet).toContain(snippet);
   });
 
-  it("keeps docs/strings-ja.md as the words of the tags and the command line, English beside Japanese, and the layouts' Japanese names (pnpm docs:make rewrites it)", () => {
-    const cell = (text) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
-    const table = (strings, skip = []) => [
-      "| Name | English | Japanese |",
-      "| --- | --- | --- |",
-      ...Object.keys(strings.en)
-        .filter((key) => !skip.includes(key))
-        .map((key) => `| \`${key}\` | ${cell(strings.en[key])} | ${cell(strings.ja[key] ?? "")} |`),
-    ];
-    const lines = [
-      "# Jarajara's words, in English and Japanese",
-      "",
-      "Made from `src/ui/strings.ts` and `src/cliWords.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
-      "",
-      "**The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please",
-      "open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown. The tiles' own",
-      "names are `faceWords` and `faceWordsJa` in `src/names.ts`, and the demo page's words are `WORDS` in `demo/words.js`.",
-      "",
-      "## The tags",
-      "",
-      ...table(STRINGS),
-      "",
-      "## The command line",
-      "",
-      "The usage text (`--help`) is a block of prose of its own, in `usage`, and is left out here.",
-      "",
-      ...table(CLI_STRINGS, ["usage"]),
-      "",
-      "## The layouts' names",
-      "",
-      "| Key | English | Japanese |",
-      "| --- | --- | --- |",
-      ...ALL_LAYOUTS.map(
-        (layout) =>
-          `| \`${layout.key}\` | ${layout.key[0].toUpperCase()}${layout.key.slice(1)} | ${LAYOUT_NAMES_JA[layout.key]} |`,
-      ),
-    ];
-    const made = `${lines.join("\n")}\n`;
-    if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
-    expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);
-    expect(readme).toContain("[docs/strings-ja.md](./docs/strings-ja.md)");
-  });
+  for (const [code, name, layoutNames] of [
+    ["ja", "Japanese", LAYOUT_NAMES_JA],
+    ["zh", "Simplified Chinese", LAYOUT_NAMES_ZH],
+  ])
+    it(`keeps docs/strings-${code}.md as the words of the tags and the command line, English beside ${name}, and the layouts' and tiles' names (pnpm docs:make rewrites it)`, () => {
+      const cell = (text) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
+      const table = (strings, skip = []) => [
+        `| Name | English | ${name} |`,
+        "| --- | --- | --- |",
+        ...Object.keys(strings.en)
+          .filter((key) => !skip.includes(key))
+          .map((key) => `| \`${key}\` | ${cell(strings.en[key])} | ${cell(strings[code][key] ?? "")} |`),
+      ];
+      const lines = [
+        `# Jarajara's words, in English and ${name}`,
+        "",
+        "Made from `src/ui/strings.ts` and `src/cliWords.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
+        "",
+        `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
+        "open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown. The tiles' own",
+        "names are `faceWords` and `faceWordsJa` in `src/names.ts`, and the demo page's words are `WORDS` in `demo/words.js`.",
+        "",
+        "## The tags",
+        "",
+        ...table(STRINGS),
+        "",
+        "## The command line",
+        "",
+        "The usage text (`--help`) is a block of prose of its own, in `usage`, and is left out here.",
+        "",
+        ...table(CLI_STRINGS, ["usage"]),
+        "",
+        "## The layouts' names",
+        "",
+        `| Key | English | ${name} |`,
+        "| --- | --- | --- |",
+        ...ALL_LAYOUTS.map(
+          (layout) =>
+            `| \`${layout.key}\` | ${layout.key[0].toUpperCase()}${layout.key.slice(1)} | ${layoutNames[layout.key]} |`,
+        ),
+        "",
+        "## The tiles' names",
+        "",
+        `| Code | English | ${name} |`,
+        "| --- | --- | --- |",
+        ...setInventory().map(
+          ({ face }) => `| \`${face.code}\` | ${tileName(face.code)} | ${tileName(face.code, code)} |`,
+        ),
+      ];
+      const made = `${lines.join("\n")}\n`;
+      if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
+      expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);
+      expect(readme).toContain(`[docs/strings-${code}.md](./docs/strings-${code}.md)`);
+    });
 
   it("has the files a visitor looks for: issue templates of its own, a pull request template, a security policy", () => {
     for (const file of ["report-a-bug", "suggest-a-feature", "fix-a-translation", "add-my-project", "suggest-a-layout"])

@@ -11,7 +11,7 @@ The 144-tile set in 42 faces, drawn as SVG, with backs and cloths; custom elemen
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/jarajara/docs/api/main/index.html"><img alt="7.9 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-7.9%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/jarajara/docs/api/main/index.html"><img alt="8.1 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-8.1%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/jarajara#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -95,7 +95,7 @@ npx @johnmorrisdotca/jarajara deal --layout turtle --seed 12345
 
 ## Features
 
-- **The whole set.** 144 tiles in 42 faces, each written as one letter, so a layout is a string; names in English and Japanese; hands written in the notation riichi players use (`123m456p`).
+- **The whole set.** 144 tiles in 42 faces, each written as one letter, so a layout is a string; names in three languages; hands written in the notation riichi players use (`123m456p`).
 - **Thirteen stacked layouts**, from a Dragon to a Palace of 576 tiles, each with the geometry of what lies on and beside every slot worked out once. The last two, the Wall (288 tiles) and the Palace (576), are dealt from two and four sets of tiles.
 - **Awase, always clearable.** A deal is laid in reverse from a seed, so every deal can be cleared, at three levels. A finished game is written as text and checked by playing it, with no search, so a server can trust it.
 - **Options, seven challenges and the day's game.** Hints, shuffles and undo given, limited or taken away; a clock and a goal laid over a deal; and `dailyAwase(date)`, the same game for everybody from the date alone.
@@ -104,7 +104,7 @@ npx @johnmorrisdotca/jarajara deal --layout turtle --seed 12345
 - **Seven custom elements**: `<jarajara-tile>`, `<jarajara-rack>`, `<jarajara-layout>`, `<jarajara-table>`, `<jarajara-viewer>`, `<jarajara-group>` and `<jarajara-set>`, with no framework needed and recipes for React, Vue, Svelte and Angular.
 - **Sounds, off until asked**: tile clacks, fetched the first time one plays.
 - **A command line** that deals, checks a solve, gives the day's game, looks tiles up and plays computers at a table.
-- **English and Japanese**, in the tags, the command line and the demo.
+- **English and Japanese** everywhere; **Chinese** in the tags and the command line.
 - **No dependencies**, and every function is pure: it returns new values and never changes what it was given.
 
 ### What's in it
@@ -521,7 +521,7 @@ jarajara-tile { --jarajara-tile-width: 64px; --jarajara-flip-ms: 300ms; }
 
 ### Deal, check and play from a terminal
 
-`jarajara` deals, checks a solve, gives the day's game, looks tiles up and plays computers at a table, in English or Japanese, from the same seeds as the functions. The whole reference is in [docs/COMMAND-LINE.md](docs/COMMAND-LINE.md).
+`jarajara` deals, checks a solve, gives the day's game, looks tiles up and plays computers at a table, in three languages, from the same seeds as the functions. The whole reference is in [docs/COMMAND-LINE.md](docs/COMMAND-LINE.md).
 
 ```sh
 npx @johnmorrisdotca/jarajara deal --layout 4 --seed 7
@@ -680,7 +680,7 @@ Seven custom elements put the tiles on any page, with no framework. Load them on
 <jarajara-layout size="15" controls timer show-free cloth="green"></jarajara-layout>
 ```
 
-Or `import "@johnmorrisdotca/jarajara/element/define"` in a bundle; `@johnmorrisdotca/jarajara/element` holds the classes alone, to extend or to define under other names. Importing either on a server is safe. Tiles and boards are never text-selectable, every element keeps one steady box, and each speaks English or Japanese (its own `lang`, or the page's, and it follows a language chooser).
+Or `import "@johnmorrisdotca/jarajara/element/define"` in a bundle; `@johnmorrisdotca/jarajara/element` holds the classes alone, to extend or to define under other names. Importing either on a server is safe. Tiles and boards are never text-selectable, every element keeps one steady box, and each speaks English, Japanese or Chinese (its own `lang`, or the page's, and it follows a language chooser).
 
 | Element | What it is |
 | --- | --- |
@@ -769,7 +769,7 @@ sortSlots(layout, ["-z", "x", "y"]); // a layout's slots from the top of the sta
 npx @johnmorrisdotca/jarajara --help       # or: npm install -g @johnmorrisdotca/jarajara, then `jarajara`
 ```
 
-For a terminal, a script or a teacher's handout: the same deals, checks and tiles as the functions, with nothing to write. Every deal comes from its seed, so the same command prints the same tiles on every machine. It has six commands: `layouts`, `deal`, `daily`, `check`, `play` and `tile`; it speaks English and Japanese; and its exit code is 0 when all went well, 1 when what was asked for could not be done and 2 when the command itself was wrong. [docs/COMMAND-LINE.md](docs/COMMAND-LINE.md) shows each command's output and lists every command and option.
+For a terminal, a script or a teacher's handout: the same deals, checks and tiles as the functions, with nothing to write. Every deal comes from its seed, so the same command prints the same tiles on every machine. It has six commands: `layouts`, `deal`, `daily`, `check`, `play` and `tile`; it speaks English, Japanese and Chinese; and its exit code is 0 when all went well, 1 when what was asked for could not be done and 2 when the command itself was wrong. [docs/COMMAND-LINE.md](docs/COMMAND-LINE.md) shows each command's output and lists every command and option.
 
 ## API
 
@@ -849,7 +849,7 @@ Making a deal plays five deals out (see [Awase](#awase)), so a server that only 
 
 ## Accessibility
 
-- **Tiles and boards are named in English or Japanese.** A single tile, a rack's tiles and the viewers' tiles have a name a screen reader says ("east wind", 東), and a layout is labelled with how many tiles are left. The board's line of how the game stands ("132 tiles left · 12 pairs you can take") and its notes ("That tile is not free") are a polite live region, so a change is spoken without moving focus.
+- **Tiles and boards are named in English, Japanese or Chinese.** A single tile, a rack's tiles and the viewers' tiles have a name a screen reader says ("east wind", 東), and a layout is labelled with how many tiles are left. The board's line of how the game stands ("132 tiles left · 12 pairs you can take") and its notes ("That tile is not free") are a polite live region, so a change is spoken without moving focus.
 - **A tile is not told by its picture alone.** Every suit tile and wind carries its number or letter small in the corner, for a reader who does not count dots at a glance or read 東 as east, and with `show-free` a blocked tile is washed darker, which is a second sign beside the free tile's full colour.
 - **The keyboard.** A flippable tile and a rack's tiles are keyboard controls: Tab to one, Enter or Space to turn it or pick it up, and the arrow keys to move along a rack. The buttons of a game (New deal, Undo, Hint, Shuffle, Flip) are native buttons at least 44 pixels high, and so are the demo's options.
 - **Reduced motion.** A tile turning, a rack rearranging, a spin and a pair lifting off are all skipped under `prefers-reduced-motion: reduce`.
@@ -864,7 +864,7 @@ The browser requirements, tested engines and server-safe entry points are detail
 
 ## Languages
 
-English and Japanese. A tag speaks its own `lang`, or the nearest one above it, or the page's, and follows the page's language when it changes. The words of the tags are `STRINGS` (in `@johnmorrisdotca/jarajara/element`), the tiles' names are `faceWords` and `faceWordsJa` (`tileName(code, language)`), and the command line has its own words in `src/cliWords.ts`. **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every string of the tags and the command line is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md), made from the source by `pnpm docs:make` and held by a test, and a wrong one is a *Fix a translation* issue away: [open one](https://github.com/johnmorrisdotca/jarajara/issues/new?template=fix-a-translation.md).
+English, Japanese and Chinese (`zh`). A tag speaks its own `lang`, or the nearest one above it, or the page's, and follows the page's language when it changes. The words of the tags are `STRINGS` (in `@johnmorrisdotca/jarajara/element`), the tiles' names are `faceWords` and `faceWordsJa` (`tileName(code, language)`), and the command line has its own words in `src/cliWords.ts`. **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every string of the tags and the command line is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md), made from the source by `pnpm docs:make` and held by a test, Chinese in [docs/strings-zh.md](./docs/strings-zh.md); a wrong one is a *Fix a translation* issue away: [open one](https://github.com/johnmorrisdotca/jarajara/issues/new?template=fix-a-translation.md).
 
 ## Roadmap
 
@@ -991,7 +991,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make the che
 
 ## Changes
 
-See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.8.0, gives a check's reason as a code beside the English, and changes nothing a player sees.
+See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.9.0, adds Simplified Chinese.
 
 ## Licence
 

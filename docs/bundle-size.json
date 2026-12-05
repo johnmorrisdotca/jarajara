@@ -2,8 +2,8 @@
   "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 21551,
-      "gzip": 7874
+      "minified": 22194,
+      "gzip": 8064
     },
     "./awase": {
       "minified": 21171,
@@ -15,15 +15,15 @@
     },
     "./faces": {
       "minified": 258946,
-      "gzip": 41928
+      "gzip": 41926
     },
     "./element": {
-      "minified": 400979,
-      "gzip": 97477
+      "minified": 404712,
+      "gzip": 98620
     },
     "./element/define": {
-      "minified": 400568,
-      "gzip": 97262
+      "minified": 404301,
+      "gzip": 98376
     },
     "./designs/riichi": {
       "minified": 118108,

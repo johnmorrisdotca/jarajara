@@ -30,7 +30,7 @@ names are `faceWords` and `faceWordsJa` in `src/names.ts`, and the demo page's w
 | `viewerCopies` | Copies in the set | セットの枚数 |
 | `viewerPoints` | Points at the table | 卓での点 |
 | `viewerNotation` | Hand notation | 手牌表記 |
-| `viewerJapanese` | In Japanese | 日本語 |
+| `viewerJapanese` | In Japanese | 英語 |
 | `layoutLabel` | Mahjong layout, {n} tiles left | 麻雀の配置、残り{n}枚 |
 | `layoutLined` | {n} tiles lined up, sorted by {keys} | {n}枚を{keys}の順に並べました |
 | `left` | {tiles} tiles left · {pairs} {pairsWord} you can take | 残り{tiles}枚・取れる組{pairs} |
@@ -76,7 +76,7 @@ The usage text (`--help`) is a block of prose of its own, in `usage`, and is lef
 | `unknownOption` | no option called {part}. | {part}というオプションはありません。 |
 | `needsValue` | {part} needs a value after it. | {part}の後に値が必要です。 |
 | `noCommand` | no command called {part}. | {part}というコマンドはありません。 |
-| `langBad` | --lang is en or ja. | --lang は en か ja です。 |
+| `langBad` | --lang is en, ja or zh. | --lang は en、ja、zh のどれかです。 |
 | `seedBad` | a seed is a whole number from 1 to 2147483647. | シードは1から2147483647までの整数です。 |
 | `seedRuleClash` | seed {seed} is a deal under the {seedRule} rule, not the {rule} rule. | シード{seed}は{seedRule}の規則の配牌で、{rule}の規則ではありません。 |
 | `layoutBad` | no layout is called {part}. jarajara layouts lists them. | {part}という配置はありません。jarajara layouts で一覧が出ます。 |
@@ -128,3 +128,50 @@ The usage text (`--help`) is a block of prose of its own, in `usage`, and is lef
 | `dragon` | Dragon | 龍 |
 | `wall` | Wall | 長城 |
 | `palace` | Palace | 宮殿 |
+
+## The tiles' names
+
+| Code | English | Japanese |
+| --- | --- | --- |
+| `a` | 1 of characters | 一萬 |
+| `b` | 2 of characters | 二萬 |
+| `c` | 3 of characters | 三萬 |
+| `d` | 4 of characters | 四萬 |
+| `e` | 5 of characters | 五萬 |
+| `f` | 6 of characters | 六萬 |
+| `g` | 7 of characters | 七萬 |
+| `h` | 8 of characters | 八萬 |
+| `i` | 9 of characters | 九萬 |
+| `j` | 1 of circles | 一筒 |
+| `k` | 2 of circles | 二筒 |
+| `l` | 3 of circles | 三筒 |
+| `m` | 4 of circles | 四筒 |
+| `n` | 5 of circles | 五筒 |
+| `o` | 6 of circles | 六筒 |
+| `p` | 7 of circles | 七筒 |
+| `q` | 8 of circles | 八筒 |
+| `r` | 9 of circles | 九筒 |
+| `s` | 1 of bamboo | 一索 |
+| `t` | 2 of bamboo | 二索 |
+| `u` | 3 of bamboo | 三索 |
+| `v` | 4 of bamboo | 四索 |
+| `w` | 5 of bamboo | 五索 |
+| `x` | 6 of bamboo | 六索 |
+| `y` | 7 of bamboo | 七索 |
+| `z` | 8 of bamboo | 八索 |
+| `A` | 9 of bamboo | 九索 |
+| `B` | east wind | 東 |
+| `C` | south wind | 南 |
+| `D` | west wind | 西 |
+| `E` | north wind | 北 |
+| `F` | red dragon | 中 |
+| `G` | green dragon | 發 |
+| `H` | white dragon | 白 |
+| `I` | plum (flower) | 梅 |
+| `J` | orchid (flower) | 蘭 |
+| `K` | chrysanthemum (flower) | 菊 |
+| `L` | bamboo (flower) | 竹 |
+| `M` | spring (season) | 春 |
+| `N` | summer (season) | 夏 |
+| `O` | autumn (season) | 秋 |
+| `P` | winter (season) | 冬 |
