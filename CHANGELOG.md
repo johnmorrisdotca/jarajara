@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-06
+
 ### Added
 
 - Simplified Chinese (`zh`): the words of the tags, every tile's name as a Mainland table says it (一万, 东风, 红中), the groups, the layouts' names and the command line (`--lang zh`, a Chinese system). `docs/strings-zh.md` lists every string and tile beside its English, and a test holds every language to the English keys and places.
