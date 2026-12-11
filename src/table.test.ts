@@ -100,6 +100,21 @@ describe("a game at the table", () => {
     expect(decodeTable("{")).toBeNull();
     expect(decodeTable(null)).toBeNull();
   });
+
+  it("rejects records with an unknown version, missing seats or an invalid layout or deal", () => {
+    const game = { v: 1, ...table(4, 2, 7) };
+    for (const changes of [
+      { v: 2 },
+      { level: "expert" },
+      { size: 99 },
+      { givens: game.givens.slice(1) },
+      { seats: null },
+      { seats: game.seats.slice(0, 1) },
+      { takes: [[0, game.givens.length]] },
+    ]) {
+      expect(decodeTable(JSON.stringify({ ...game, ...changes })), JSON.stringify(changes)).toBeNull();
+    }
+  });
 });
 
 describe("the table plays out", () => {
