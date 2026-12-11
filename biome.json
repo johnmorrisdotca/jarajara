@@ -1,4 +1,45 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": ["./scripts/biome-family.json"]
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "formatter": { "lineWidth": 120 },
+  "linter": {
+    "includes": ["**", "!scripts/api.mjs", "!scripts/docs-site.mjs", "!scripts/family-template.mjs"],
+    "rules": {
+      "a11y": { "preset": "recommended" },
+      "complexity": { "noImportantStyles": "off" },
+      "correctness": { "noUnusedImports": "error" },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useExhaustiveSwitchCases": "error"
+      },
+      "style": {
+        "noDescendingSpecificity": "off",
+        "noNonNullAssertion": "off",
+        "noParameterAssign": "error",
+        "noUselessElse": "error",
+        "useConst": "error",
+        "useExportType": "error",
+        "useImportType": "error",
+        "useNodejsImportProtocol": "error",
+        "useSingleVarDeclarator": "error",
+        "useTemplate": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["demo/body.html", "demo/builder.html"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noLabelWithoutControl": "off",
+            "noNoninteractiveTabindex": "off",
+            "useHeadingContent": "off",
+            "useSemanticElements": "off"
+          }
+        }
+      }
+    }
+  ]
 }

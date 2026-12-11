@@ -27,6 +27,9 @@ import process from "node:process";
 
 import { chromium, webkit } from "@playwright/test";
 
+const port = Number(process.env.JARAJARA_BROWSER_PORT ?? 8601);
+if (!Number.isInteger(port) || port < 8600 || port > 8624) throw new Error("Use a Jarajara port (8600–8624).");
+const origin = `http://check.test:${port}`;
 const root = resolve(process.argv[2] ?? mkdtempSync(join(tmpdir(), "jarajara-frameworks-")));
 rmSync(root, { recursive: true, force: true });
 mkdirSync(root, { recursive: true });
@@ -325,7 +328,7 @@ for (const [engine, launcher] of [
     const tab = await context.newPage();
     const errors = [];
     tab.on("pageerror", (error) => errors.push(String(error)));
-    await tab.route("http://check.test/**", (route) => {
+    await tab.route(`${origin}/**`, (route) => {
       let file = join(out, decodeURIComponent(new URL(route.request().url()).pathname));
       if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
       if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -334,7 +337,7 @@ for (const [engine, launcher] of [
         contentType: types[extname(file)] ?? "application/octet-stream",
       });
     });
-    await tab.goto("http://check.test/");
+    await tab.goto(`${origin}/`);
     let status = "nothing";
     let tags = "nothing";
     let tiles = 0;

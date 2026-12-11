@@ -212,7 +212,11 @@ mounted = builder.mount({
   renderPreview: ({ stage, settings, attrs, note, say }) => {
     if (validTiles(settings.tiles ?? "123m456p789s1112z") === null) {
       note.textContent = say("badTiles");
-      return { destroy() {} };
+      return {
+        destroy() {
+          // An invalid hand leaves the preview empty.
+        },
+      };
     }
     const rack = globalThis.document.createElement("jarajara-rack");
     for (const [name, value] of attrs) rack.setAttribute(name, value);

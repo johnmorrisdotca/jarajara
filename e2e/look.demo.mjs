@@ -386,9 +386,13 @@ test("every action of the tile, the rack and the board makes its sound from the 
       play: (kind, options) => window.heard.push([kind, options?.count ?? 1]),
       load: async () => true,
       muted: false,
-      setMuted() {},
+      setMuted() {
+        // The test collects sounds without playing audio.
+      },
       volume: 0.6,
-      close() {},
+      close() {
+        // The stand-in holds no audio resources.
+      },
     };
     setPageSounds(stub);
     // Installing the stand-in again also clears what the page counts as still sounding: each action is heard on its own.

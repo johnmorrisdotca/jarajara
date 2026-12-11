@@ -16,7 +16,7 @@ function layer(z: number, rows: readonly string[], dx = 0, dy = 0): MahjongSlot[
   const slots: MahjongSlot[] = [];
   rows.forEach((row, y) => {
     [...row].forEach((mark, x) => {
-      mark === "X" && slots.push({ x: x * 2 + dx, y: y * 2 + dy, z });
+      if (mark === "X") slots.push({ x: x * 2 + dx, y: y * 2 + dy, z });
     });
   });
   return slots;

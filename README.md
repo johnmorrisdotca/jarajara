@@ -972,16 +972,19 @@ Jarajara is one of thirty-two packages, each made for the same site, each at
 
 ```sh
 pnpm install
-pnpm check            # lint, types and every test, every recorded deal made again
-pnpm test:package     # pack, install and import it as somebody who installed it would, and run its command line
-pnpm test:cli         # build it and run the command line as a child process
-pnpm test:demo        # build the demo and play it in a real browser, at a phone's width and a desk's
-pnpm test:frameworks  # build React, Vue, Svelte, Angular and plain pages from the packed tarball and play them in a browser
-pnpm site             # build the demo into site/, as the Pages workflow publishes it
-pnpm test:readme      # run every example in this README against the built package
-pnpm screenshots:readme # take the README's pictures from the built demo, in light and dark
-pnpm docs:make        # rewrite docs/strings-ja.md after changing a word of the tags or the command line
+pnpm check              # Biome lint, strict types, build, Vitest coverage floor, package and size checks
+pnpm test --coverage    # run Vitest with coverage
+pnpm test:package       # pack, install and import the package
+pnpm test:cli           # run the CLI as a child process
+pnpm test:demo          # Playwright with screenshots and axe accessibility checks
+pnpm test:frameworks    # test React, Vue, Svelte, Angular and plain pages
+pnpm site               # build site/
+pnpm test:readme        # run the README examples
+pnpm screenshots:readme # update the README pictures
+pnpm docs:make          # update the strings reference
 ```
+
+`pnpm check` で Biome の静的解析と Vitest のカバレッジ下限を確認します。`pnpm test:demo` では Playwright のスクリーンショット比較と axe の検査を実行します。
 
 ## Contributing
 

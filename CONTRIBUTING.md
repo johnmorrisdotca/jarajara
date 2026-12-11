@@ -92,11 +92,13 @@ Bug reports and ideas go in the [issues](https://github.com/johnmorrisdotca/jara
 
 ### Commands and rules
 
+Install the local test browsers with `pnpm exec playwright install chromium webkit`. The desktop Chromium baselines use the Linux arm64 image pinned in CI.
+
 ```sh
-pnpm check            # lint, types and tests
+pnpm check            # Biome lint, types, build, Vitest coverage, package and size checks
 pnpm test:package     # pack it as npm does, install it in an empty project, import every entry, run the command line
 pnpm test:cli         # build it and run the command line as a child process
-pnpm test:demo        # build the demo and play it in a real browser
+pnpm test:demo        # Playwright on the built demo, with screenshots and axe
 pnpm test:frameworks  # build a React, Vue, Svelte, Angular and plain page from the packed tarball, and play it in a browser
 pnpm docs:make        # rewrite docs/strings-ja.md after changing a word of the tags or the command line
 ```
