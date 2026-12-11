@@ -14,7 +14,7 @@ import { WORDS } from "./words.js";
 
 const listeners = [];
 // `familyLanguage` is the family's shared script, loaded before this one.
-const language = familyLanguage({
+const language = globalThis.familyLanguage({
   id: "jarajara",
   words: WORDS,
   onChange: (lang) => {

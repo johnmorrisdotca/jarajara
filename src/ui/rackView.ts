@@ -281,7 +281,7 @@ export abstract class RackView extends ElementBase {
       }
       for (const code of readTiles(part))
         tiles.forEach((tile, at) => {
-          tile === code && found.add(at);
+          if (tile === code) found.add(at);
         });
     }
     return [...found].sort((a, b) => a - b);
