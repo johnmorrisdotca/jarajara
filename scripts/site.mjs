@@ -1,7 +1,7 @@
 // Builds the static demo for GitHub Pages into ./site: the page, written here from the family's
 // shared header and footer, with the family's stylesheet, Jarajara's own, the page's script and the
 // compiled library beside it.
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 import { API_CSS, apiPage } from "./api.mjs";
 import {
@@ -79,6 +79,8 @@ rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 for (const file of readdirSync("demo").filter((name) => /\.(css|js)$/.test(name)))
   cpSync(`demo/${file}`, `site/${file}`);
+// The light theme's muted text needs more contrast on the page. The dark theme has more specific selectors.
+appendFileSync("site/family.css", "\n:root { --muted: #646961; }\n");
 cpSync("dist", "site/dist", { recursive: true });
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.

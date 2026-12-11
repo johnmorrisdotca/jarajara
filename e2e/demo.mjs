@@ -16,11 +16,11 @@ const TYPES = {
   ".m4a": "audio/mp4",
 };
 
-/** Serve `site/` to a page at http://jarajara.test/. */
+/** Serve `site/` at the configured origin, without opening a port. */
 export async function serve(page) {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
-  await page.route("http://jarajara.test/**", (route) => {
+  await page.route(`${test.info().project.use.baseURL}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -38,9 +38,7 @@ export async function open(page, query = "") {
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
   // Every panel laid out (`?tabs=all`) unless the test is about the tabs, so a test can reach any control.
-  await page.goto(
-    `http://jarajara.test/${query === "" ? "?tabs=all" : query.includes("tabs=") ? query : `${query}&tabs=all`}`,
-  );
+  await page.goto(`/${query === "" ? "?tabs=all" : query.includes("tabs=") ? query : `${query}&tabs=all`}`);
   await page.waitForFunction(
     () =>
       customElements.get("jarajara-layout") !== undefined && document.querySelector('[data-testid="game"] ') !== null,
@@ -55,13 +53,13 @@ export async function bare(page, html, { lang = "en" } = {}) {
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
-  await page.route("http://jarajara.test/bare.html", (route) =>
+  await page.route("/bare.html", (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:12px;background:#2f5d4a;color:#fff;font-family:system-ui}</style></head><body>${html}<script type="module">import "./dist/element-define.js";</script></body></html>`,
     }),
   );
-  await page.goto("http://jarajara.test/bare.html");
+  await page.goto("/bare.html");
   await page.waitForFunction(
     () => customElements.get("jarajara-tile") !== undefined && customElements.get("jarajara-layout") !== undefined,
   );

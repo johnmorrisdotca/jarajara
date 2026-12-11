@@ -5,7 +5,7 @@ test("the rack builder covers all attributes, writes host formats and restores i
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
-  await page.goto("http://jarajara.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   await expect(page.locator("#bld-stage jarajara-rack")).toHaveAttribute("tiles", "123m456p789s1112z");
   for (const format of ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"]) {
@@ -23,7 +23,7 @@ test("the rack builder covers all attributes, writes host formats and restores i
 
 test("rack properties preserve methods and structured values; false aliases disable picking", async ({ page }) => {
   await serve(page);
-  await page.goto("http://jarajara.test/embed/?tiles=123m&pick=off&face-down=no&theme=dark");
+  await page.goto("/embed/?tiles=123m&pick=off&face-down=no&theme=dark");
   const rack = page.locator("jarajara-rack");
   await expect(rack).toBeVisible();
   expect(await rack.locator('[role="button"]').count()).toBe(0);
@@ -68,7 +68,7 @@ test("the iframe validates complete tiles and renders labels as text without scr
   await serve(page);
   const label = '<img src=x onerror="bad">';
   await page.goto(
-    `http://jarajara.test/embed/?tiles=123m&label=${encodeURIComponent(label)}&width=Infinity&design=invalid&back-colour=red%22%3E`,
+    `/embed/?tiles=123m&label=${encodeURIComponent(label)}&width=Infinity&design=invalid&back-colour=red%22%3E`,
   );
   await expect(page.locator("jarajara-rack")).toHaveAttribute("aria-label", label);
   await expect(page.locator("jarajara-rack")).not.toHaveAttribute("width", /.*/);
@@ -82,20 +82,22 @@ test("the iframe validates complete tiles and renders labels as text without scr
         window.localStorage.length === 0,
     ),
   ).toBe(true);
-  await page.goto("http://jarajara.test/embed/?tiles=123m%20not-a-tile");
+  await page.goto("/embed/?tiles=123m%20not-a-tile");
   await expect(page.getByRole("status")).toContainText("Use valid tiles");
   await expect(page.locator("jarajara-rack")).toHaveCount(0);
 });
 
-test("keyboard picking forwards the same JSON-safe native detail across the iframe", async ({ page }) => {
+test("keyboard picking forwards the same JSON-safe native detail across the iframe", async ({ baseURL, page }) => {
   await serve(page);
-  await page.route("http://host.test/", (route) =>
+  const host = new URL(baseURL);
+  host.hostname = "host.test";
+  await page.route(host.href, (route) =>
     route.fulfill({
       contentType: "text/html",
-      body: '<script>window.messages=[];addEventListener("message",event=>{if(event.origin==="http://jarajara.test")messages.push(event.data);});</script><iframe src="http://jarajara.test/embed/?tiles=123m&pick=one"></iframe>',
+      body: `<script>window.messages=[];addEventListener("message",event=>{if(event.origin===${JSON.stringify(baseURL)})messages.push(event.data);});</script><iframe src="${baseURL}/embed/?tiles=123m&pick=one"></iframe>`,
     }),
   );
-  await page.goto("http://host.test/");
+  await page.goto(host.href);
   const rack = page.frameLocator("iframe").locator("jarajara-rack");
   await rack.locator('[role="button"]').first().press("Enter");
   await expect

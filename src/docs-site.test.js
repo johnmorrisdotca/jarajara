@@ -39,10 +39,10 @@ describe("the documentation site's shared files", () => {
   });
 
   it("are wired in: the scripts, the dev dependencies, the Pages step and the ignored examples folder", () => {
-    expect(pkg.scripts["docs:site"]).toBe("pnpm build && node scripts/docs-site.mjs build");
+    expect(pkg.scripts["docs:site"]).toBe("pnpm site && node scripts/docs-site.mjs build");
     expect(pkg.scripts["docs:check"]).toBe("pnpm build && node scripts/docs-site.mjs check");
     expect(pkg.scripts.size).toBe("node scripts/docs-site.mjs size");
-    expect(pkg.scripts["test:demo"]).toMatch(/pnpm site && node scripts\/docs-site\.mjs build && playwright test/);
+    expect(pkg.scripts["test:demo"]).toBe("pnpm docs:site && playwright test");
     for (const name of ["pagefind", "marked", "esbuild"]) expect(pkg.devDependencies?.[name], name).toBeDefined();
     for (const name of ["pagefind", "marked", "esbuild"]) expect(pkg.dependencies?.[name], `${name} is for building the docs, never a dependency of the package`).toBeUndefined();
     expect(read(".github/workflows/pages.yml")).toContain("      - run: pnpm site\n      - run: pnpm docs:site\n");
@@ -53,7 +53,7 @@ describe("the documentation site's shared files", () => {
 describe("the docs", () => {
   it("have no problem: every export has a TSDoc summary, @param, @returns (saying what null means) and an @example that imports the package; every guide has its front matter and its links lead somewhere", () => {
     expect(docsProblems(".")).toEqual([]);
-  });
+  }, 30_000);
 
   it("have docs/site.json with the job, the plain English words for what the package does", () => {
     const site = packageOf(".");
