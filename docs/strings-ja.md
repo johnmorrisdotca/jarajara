@@ -76,7 +76,7 @@ The usage text (`--help`) is a block of prose of its own, in `usage`, and is lef
 | `unknownOption` | no option called {part}. | {part}というオプションはありません。 |
 | `needsValue` | {part} needs a value after it. | {part}の後に値が必要です。 |
 | `noCommand` | no command called {part}. | {part}というコマンドはありません。 |
-| `langBad` | --lang is en, ja or zh. | --lang は en、ja、zh のどれかです。 |
+| `langBad` | --lang is en, ja, zh or fr. | --lang は en、ja、zh、fr のどれかです。 |
 | `seedBad` | a seed is a whole number from 1 to 2147483647. | シードは1から2147483647までの整数です。 |
 | `seedRuleClash` | seed {seed} is a deal under the {seedRule} rule, not the {rule} rule. | シード{seed}は{seedRule}の規則の配牌で、{rule}の規則ではありません。 |
 | `layoutBad` | no layout is called {part}. jarajara layouts lists them. | {part}という配置はありません。jarajara layouts で一覧が出ます。 |

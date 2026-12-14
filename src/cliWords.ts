@@ -1,7 +1,7 @@
 import type { TileLanguage } from "./names.ts";
 
 /**
- * THE WORDS THE COMMAND LINE SAYS, in English, Japanese and Simplified Chinese, and what each layout is called in Japanese and Chinese
+ * THE WORDS THE COMMAND LINE SAYS, in English, Japanese, Simplified Chinese and French, and what each layout is called in Japanese, Chinese and French
  * (the English name is the layout's key, capitalised). `{name}` marks where a value goes (`fillIn` in `ui/strings.ts`).
  * The Japanese has not yet been reviewed by a native reader.
  */
@@ -38,6 +38,23 @@ export const LAYOUT_NAMES_ZH: Readonly<Record<string, string>> = {
   palace: "宫殿",
 };
 
+/** What each layout is called in French. */
+export const LAYOUT_NAMES_FR: Readonly<Record<string, string>> = {
+  tiny: "Mini",
+  torii: "Torii",
+  fuji: "Fuji",
+  castle: "Château",
+  turtle: "Tortue",
+  pagoda: "Pagode",
+  fortress: "Forteresse",
+  pyramid: "Pyramide",
+  bridge: "Pont",
+  butterfly: "Papillon",
+  dragon: "Dragon",
+  wall: "Muraille",
+  palace: "Palais",
+};
+
 /** The command line's words. */
 export const CLI_STRINGS: Readonly<Record<TileLanguage, Record<string, string>>> = {
   en: {
@@ -63,7 +80,7 @@ Options:
       --givens <tiles>        check: a deal written as text, instead of a seed
       --stdin                 check: read the moves from standard input
   -j, --json                  print JSON
-      --lang <en|ja|zh>       English, Japanese or Chinese; the environment's language if left out
+      --lang <en|ja|zh|fr>    English, Japanese, Chinese or French; the environment's language if left out
   -h, --help                  this text
   -v, --version               the version
 `,
@@ -71,7 +88,7 @@ Options:
     unknownOption: "no option called {part}.",
     needsValue: "{part} needs a value after it.",
     noCommand: "no command called {part}.",
-    langBad: "--lang is en, ja or zh.",
+    langBad: "--lang is en, ja, zh or fr.",
     seedBad: "a seed is a whole number from 1 to 2147483647.",
     seedRuleClash: "seed {seed} is a deal under the {seedRule} rule, not the {rule} rule.",
     layoutBad: "no layout is called {part}. jarajara layouts lists them.",
@@ -129,7 +146,7 @@ Options:
       --givens <牌>           check：シードの代わりに文字で書いた配牌
       --stdin                 check：手順を標準入力から読む
   -j, --json                  JSONで表示
-      --lang <en|ja|zh>       英語、日本語、中国語。省略は環境の言語
+      --lang <en|ja|zh|fr>    英語、日本語、中国語、フランス語。省略は環境の言語
   -h, --help                  このテキスト
   -v, --version               バージョン
 `,
@@ -137,7 +154,7 @@ Options:
     unknownOption: "{part}というオプションはありません。",
     needsValue: "{part}の後に値が必要です。",
     noCommand: "{part}というコマンドはありません。",
-    langBad: "--lang は en、ja、zh のどれかです。",
+    langBad: "--lang は en、ja、zh、fr のどれかです。",
     seedBad: "シードは1から2147483647までの整数です。",
     seedRuleClash: "シード{seed}は{seedRule}の規則の配牌で、{rule}の規則ではありません。",
     layoutBad: "{part}という配置はありません。jarajara layouts で一覧が出ます。",
@@ -237,5 +254,71 @@ Options:
     tileNeeds: "tile 需要名称、代码或一手牌：jarajara tile east、jarajara tile 3p、jarajara tile 123m456p。",
     tileLine: "{code}  {en}  {ja}  {suit} {rank}，整副牌中 {copies} 张，记作 {notation}",
     and: "和",
+  },
+  fr: {
+    usage: `jarajara\u00a0: les tuiles de mah-jong et l'Awase, le solitaire d'association, en ligne de commande
+
+Utilisation\u00a0: jarajara <commande> [options]
+
+Commandes\u00a0:
+  layouts            les dispositions\u00a0: largeur, nom, tuiles et niveaux
+  deal               fait une donne d'Awase et l'affiche, niveau par niveau
+  daily              la partie du jour\u00a0: disposition, difficulté, graine et défi
+  check <coups>      joue une solution sur une donne et dit si elle vide le plateau
+  play               des ordinateurs jouent l'Awase à une table jusqu'au bout
+  tile <nom>         trouve une tuile par son nom, son code ou sa notation de main
+
+Options\u00a0:
+  -l, --layout <largeur|nom>  une disposition par sa largeur (15) ou son nom (turtle); la Tortue par défaut
+      --level <difficulté>    easy, medium ou hard; medium par défaut
+  -s, --seed <nombre>         un entier de 1 à 2147483647; tiré au hasard et indiqué si omis
+      --rule <règle>          group ou same\u00a0: comment les fleurs et les saisons s'associent, pour une graine tirée par jarajara
+  -p, --players <nombre>      nombre de joueurs à la table, de 2 à 4; 2 par défaut
+      --date <date>           le jour, sous la forme 2026-10-01; aujourd'hui par défaut
+      --givens <tuiles>       check\u00a0: une donne écrite en texte, au lieu d'une graine
+      --stdin                 check\u00a0: lit les coups sur l'entrée standard
+  -j, --json                  affiche du JSON
+      --lang <en|ja|zh|fr>    anglais, japonais, chinois ou français; la langue de l'environnement par défaut
+  -h, --help                  ce texte
+  -v, --version               la version
+`,
+    tryHelp: "Essayez jarajara --help.",
+    unknownOption: "aucune option ne s'appelle {part}.",
+    needsValue: "{part} doit être suivi d'une valeur.",
+    noCommand: "aucune commande ne s'appelle {part}.",
+    langBad: "--lang doit être en, ja, zh ou fr.",
+    seedBad: "la graine doit être un entier de 1 à 2147483647.",
+    seedRuleClash: "la graine {seed} produit une donne de règle {seedRule}, et non de règle {rule}.",
+    layoutBad: "aucune disposition ne s'appelle {part}. jarajara layouts les affiche.",
+    levelBad: "la difficulté doit être easy, medium ou hard.",
+    ruleBad: "la règle doit être group ou same.",
+    playersBad: "une table compte de {least} à {most} joueurs.",
+    dateBad: "la date s'écrit 2026-10-01 et doit être valide.",
+    freshSeed: "aucune graine indiquée; graine tirée\u00a0: {seed}.",
+    layoutRow: "{size}  {key}  {name}  {tiles} tuiles, {layers} niveaux",
+    dealHead: "{name}, {tiles} tuiles, {level}, graine {seed}, règle {rule}",
+    layerHead: "Niveau {n}",
+    rule_group: "habituelle",
+    rule_same: "identique",
+    dealTiles: "Tuiles\u00a0: {givens}",
+    dealAnswer: "Une façon de vider le plateau\u00a0: {answer}",
+    dailyLine: "{date}\u00a0: {name}, {level}, graine {seed}, défi {challenge}",
+    dailyDeal: "jarajara deal --layout {size} --level {level} --seed {seed}",
+    checkNeeds: "check demande les coups, sous forme de mot ou par --stdin, et une donne\u00a0: --seed (avec --level) ou --givens.",
+    checkCleared: "Plateau vidé\u00a0: paires retirées\u00a0: {pairs}, mélanges\u00a0: {shuffles}.",
+    checkNot: "Plateau non vidé\u00a0: {reason}.",
+    checkNotDeal: "ces tuiles ne forment pas une donne de cette disposition",
+    checkNotMoves: "les coups donnés ne forment pas une liste valide",
+    checkNotAllowed: "un coup que les règles n'autorisent pas",
+    checkLeft: "il reste des tuiles sur le plateau",
+    played: "Awase à {n} joueurs\u00a0: {name}, {level}, graine {seed}. Paires retirées\u00a0: {pairs}. Mélanges\u00a0: {shuffles}.",
+    seatLine: "{name}\u00a0: points\u00a0: {points}, paires\u00a0: {pairs}",
+    seatName: "Ordinateur {n}",
+    winner: "Victoire\u00a0: {names}.",
+    winners: "Égalité\u00a0: {names}.",
+    tileNone: "aucune tuile ne porte ce nom.",
+    tileNeeds: "tile demande un nom, un code ou une main\u00a0: jarajara tile east, jarajara tile 3p, jarajara tile 123m456p.",
+    tileLine: "{code}  {en}  {ja}  {suit} {rank}, {copies} dans le jeu, notation {notation}",
+    and: " et ",
   },
 };

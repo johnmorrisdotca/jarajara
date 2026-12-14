@@ -30,7 +30,9 @@ describe("the command line's words", () => {
     expect(cliLanguage("ja")).toBe("ja");
     expect(cliLanguage(undefined, { LANG: "ja_JP.UTF-8" })).toBe("ja");
     expect(cliLanguage(undefined, { LANG: "C.UTF-8" }, "ja-JP")).toBe("ja");
-    expect(cliLanguage(undefined, {}, "fr-CA")).toBe("en");
+    expect(cliLanguage(undefined, {}, "fr-CA")).toBe("fr");
+    expect(cliLanguage(undefined, { LANG: "fr_CA.UTF-8" })).toBe("fr");
+    expect(cliLanguage(undefined, {}, "de-DE")).toBe("en");
     expect(cliLanguage("en", { LANG: "ja_JP" })).toBe("en");
   });
 });
@@ -41,6 +43,7 @@ describe("the command line", () => {
     expect(run("--help").out).toContain("Usage: jarajara");
     expect(run("--version")).toEqual({ code: 0, out: `${VERSION}\n`, err: "" });
     expect(run("--lang", "ja", "-h").out).toContain("使い方");
+    expect(run("--lang", "fr", "-h").out).toContain("Utilisation\u00a0: jarajara");
   });
 
   it("names every command and option the usage lists", () => {
@@ -75,7 +78,7 @@ describe("the command line", () => {
       ["deal", "--rule", "other"],
       ["play", "--players", "5"],
       ["daily", "--date", "2026-02-30"],
-      ["deal", "--lang", "fr"],
+      ["deal", "--lang", "de"],
       ["tile"],
     ]) {
       const result = run(...args);

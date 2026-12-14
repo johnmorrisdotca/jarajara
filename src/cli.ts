@@ -2,7 +2,7 @@ import { bonusRuleOfSeed, freshAwaseSeed, generateAwase, SEED_MOST } from "./awa
 import { dailyAwase } from "./challenge.ts";
 import { checkAwase } from "./check.ts";
 import type { AwaseCheckCode } from "./check-reasons.ts";
-import { CLI_STRINGS, LAYOUT_NAMES_JA, LAYOUT_NAMES_ZH } from "./cliWords.ts";
+import { CLI_STRINGS, LAYOUT_NAMES_FR, LAYOUT_NAMES_JA, LAYOUT_NAMES_ZH } from "./cliWords.ts";
 import { computerPair } from "./computer.ts";
 import { ALL_LAYOUTS, layoutExtent, layoutFor } from "./layouts.ts";
 import { decodeMoves } from "./moves.ts";
@@ -55,7 +55,7 @@ export function cliLanguage(
     (value) => value !== undefined && value !== "" && value !== "C" && value !== "POSIX" && !value.startsWith("C."),
   );
   const lower = (named ?? locale ?? "en").toLowerCase();
-  return lower.startsWith("ja") ? "ja" : lower.startsWith("zh") ? "zh" : "en";
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("zh") ? "zh" : lower.startsWith("fr") ? "fr" : "en";
 }
 
 const FLAGS_WITH_VALUES: Record<string, string> = {
@@ -128,6 +128,7 @@ function findLayout(text: string): MahjongLayout | null {
 function layoutName(layout: MahjongLayout, language: TileLanguage): string {
   if (language === "ja") return LAYOUT_NAMES_JA[layout.key] ?? layout.key;
   if (language === "zh") return LAYOUT_NAMES_ZH[layout.key] ?? layout.key;
+  if (language === "fr") return LAYOUT_NAMES_FR[layout.key] ?? layout.key;
   return layout.key.charAt(0).toUpperCase() + layout.key.slice(1);
 }
 
@@ -165,7 +166,7 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
   const t = CLI_STRINGS[language] as Record<string, string>;
   const wrong = (message: string): CliResult => ({ code: 2, out: "", err: `jarajara: ${message}\n${t.tryHelp}\n` });
   if (asked.wrong !== null) return wrong(fillIn(t[asked.wrong.message] as string, { part: asked.wrong.part }));
-  if (lang !== undefined && lang !== "en" && lang !== "ja" && lang !== "zh") return wrong(t.langBad as string);
+  if (lang !== undefined && lang !== "en" && lang !== "ja" && lang !== "zh" && lang !== "fr") return wrong(t.langBad as string);
   const [command, ...rest] = asked.words;
   if (asked.flags.has("help") || (command === undefined && !asked.flags.has("version")))
     return { code: 0, out: t.usage as string, err: "" };

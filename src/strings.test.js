@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CLI_STRINGS, LAYOUT_NAMES_JA, LAYOUT_NAMES_ZH } from "./cliWords.ts";
+import { CLI_STRINGS, LAYOUT_NAMES_FR, LAYOUT_NAMES_JA, LAYOUT_NAMES_ZH } from "./cliWords.ts";
 import { ALL_LAYOUTS } from "./layouts.ts";
 import { groupWords, readNotation, setInventory, TILE_GROUPS, tileName } from "./names.ts";
 import { STRINGS } from "./ui/strings.ts";
@@ -10,6 +10,7 @@ describe("every language has every word", () => {
   for (const [code, layoutNames] of [
     ["ja", LAYOUT_NAMES_JA],
     ["zh", LAYOUT_NAMES_ZH],
+    ["fr", LAYOUT_NAMES_FR],
   ]) {
     it(`${code}: the tags' and the command line's words, with the same braces as the English`, () => {
       for (const table of [STRINGS, CLI_STRINGS]) {
@@ -43,5 +44,19 @@ describe("every language has every word", () => {
       "发财",
       "红中",
     ]);
+  });
+
+  it("names the tiles in French as a mahjong table does", () => {
+    expect(readNotation("1m5p9s1z5z6z7z").map((code) => tileName(code, "fr"))).toEqual([
+      "1 de caractères",
+      "5 de cercles",
+      "9 de bambous",
+      "vent d'Est",
+      "dragon blanc",
+      "dragon vert",
+      "dragon rouge",
+    ]);
+    expect(tileName("?", "fr")).toBe("?");
+    expect(groupWords("honours", "fr")).toBe("Honneurs");
   });
 });

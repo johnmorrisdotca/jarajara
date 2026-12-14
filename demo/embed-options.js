@@ -25,7 +25,7 @@ export const choices = {
   cloth: CLOTHS,
   size: ["small", "medium", "large"],
   theme: ["auto", "light", "dark"],
-  lang: ["en", "ja", "zh"],
+  lang: ["en", "ja", "zh", "fr"],
 };
 
 export function validatedAttributes(query) {

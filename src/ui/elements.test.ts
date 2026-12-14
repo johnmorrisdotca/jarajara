@@ -177,6 +177,13 @@ describe("tiles in a page", () => {
     expect(tile.getAttribute("aria-label")).toBe("東");
   });
 
+  it("names a tile in French when the page is French", async () => {
+    document.body.innerHTML = '<jarajara-tile code="east"></jarajara-tile>';
+    const tile = document.querySelector<JarajaraTile>("jarajara-tile")!;
+    document.documentElement.lang = "fr-CA";
+    await vi.waitFor(() => expect(tile.getAttribute("aria-label")).toBe("vent d'Est"));
+  });
+
   it("lets a viewer choose a face from a group and announces an empty result", () => {
     document.body.innerHTML = '<jarajara-viewer query="winds" editable></jarajara-viewer>';
     const viewer = document.querySelector<JarajaraViewer>("jarajara-viewer")!;

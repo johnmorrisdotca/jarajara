@@ -76,7 +76,7 @@ The usage text (`--help`) is a block of prose of its own, in `usage`, and is lef
 | `unknownOption` | no option called {part}. | 没有叫 {part} 的选项。 |
 | `needsValue` | {part} needs a value after it. | {part} 后面需要一个值。 |
 | `noCommand` | no command called {part}. | 没有叫 {part} 的命令。 |
-| `langBad` | --lang is en, ja or zh. | --lang 只能是 en、ja 或 zh。 |
+| `langBad` | --lang is en, ja, zh or fr. | --lang 只能是 en、ja 或 zh。 |
 | `seedBad` | a seed is a whole number from 1 to 2147483647. | 种子是 1 到 2147483647 的整数。 |
 | `seedRuleClash` | seed {seed} is a deal under the {seedRule} rule, not the {rule} rule. | 种子 {seed} 是 {seedRule} 规则下的一局，不是 {rule} 规则。 |
 | `layoutBad` | no layout is called {part}. jarajara layouts lists them. | 没有叫 {part} 的牌阵。jarajara layouts 会列出所有牌阵。 |

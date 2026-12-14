@@ -9,7 +9,7 @@ import { AWASE_SAME_BLOCK, SEED_MOST } from "./awase.ts";
 import * as awaseEntry from "./awase-entry.ts";
 import { AWASE_CHALLENGE_NUMBERS, AWASE_CHALLENGES } from "./challenge.ts";
 import { runCli } from "./cli.ts";
-import { CLI_STRINGS, LAYOUT_NAMES_JA, LAYOUT_NAMES_ZH } from "./cliWords.ts";
+import { CLI_STRINGS, LAYOUT_NAMES_FR, LAYOUT_NAMES_JA, LAYOUT_NAMES_ZH } from "./cliWords.ts";
 import { JARAJARA_CLOTHS } from "./cloth.ts";
 import * as elementEntry from "./element.ts";
 import {
@@ -433,6 +433,7 @@ describe("the README's promises", () => {
   for (const [code, name, layoutNames] of [
     ["ja", "Japanese", LAYOUT_NAMES_JA],
     ["zh", "Simplified Chinese", LAYOUT_NAMES_ZH],
+    ["fr", "French", LAYOUT_NAMES_FR],
   ])
     it(`keeps docs/strings-${code}.md as the words of the tags and the command line, English beside ${name}, and the layouts' and tiles' names (pnpm docs:make rewrites it)`, () => {
       const cell = (text) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
