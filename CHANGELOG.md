@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-15
+
 ### Added
 
 - French (`fr`): the words of the tags, every tile's name (vent d'Est, dragon rouge, 3 de bambous), the groups, the layouts' names and the command line (`--lang fr`, a French system), and the embed page's `lang=fr`. `docs/strings-fr.md` lists every string and tile beside its English, and the test that holds every language to the English keys and places holds French too.
