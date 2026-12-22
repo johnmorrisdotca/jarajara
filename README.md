@@ -44,7 +44,7 @@ until the layout is clear. It is played at
 out of, and in [the demo](https://johnmorrisdotca.github.io/jarajara/), with
 nothing to install.
 
-## In 30 seconds
+## In 30 seconds / 30秒で試す
 
 ```sh
 npm install @johnmorrisdotca/jarajara
@@ -80,7 +80,7 @@ Or from a terminal, with no code at all:
 npx @johnmorrisdotca/jarajara deal --layout turtle --seed 12345
 ```
 
-## Who it is for
+## Who it is for / こんな方に
 
 - **Game sites and apps** that want tiles with the rules already right: a
   deal everybody plays alike from a seed, a finished game a server can check
@@ -93,7 +93,7 @@ npx @johnmorrisdotca/jarajara deal --layout turtle --seed 12345
 - **People at a terminal**, who want to deal, check or look something up without
   writing code: [the command line](#the-command-line).
 
-## Features
+## Features / 特長
 
 - **The whole set.** 144 tiles in 42 faces, each written as one letter, so a layout is a string; names in four languages; hands written in the notation riichi players use (`123m456p`).
 - **Thirteen stacked layouts**, from a Dragon to a Palace of 576 tiles, each with the geometry of what lies on and beside every slot worked out once. The last two, the Wall (288 tiles) and the Palace (576), are dealt from two and four sets of tiles.
@@ -107,7 +107,7 @@ npx @johnmorrisdotca/jarajara deal --layout turtle --seed 12345
 - **English and Japanese** everywhere; **Chinese** and **French** in the tags and the command line.
 - **No dependencies**, and every function is pure: it returns new values and never changes what it was given.
 
-### What's in it
+### What's in it / 収録内容
 
 Each picture is the real thing, drawn by the package's own tags and taken from [the demo](https://johnmorrisdotca.github.io/jarajara/) with `pnpm screenshots:readme`, in light and dark. The deal is the same seed every time.
 
@@ -180,11 +180,11 @@ Each picture is the real thing, drawn by the package's own tags and taken from [
 
 [Rack builder and iframe guide](docs/ELEMENTS.md#embed-a-rack).
 
-## Use it in your project
+## Use it in your project / プロジェクトで使う
 
 Jarajara is four things, each usable without the others: **the rules** (the set, the layouts, free tiles, matching, dealing, Awase and the table, as plain functions over strings), **the drawing** (SVG text), **the tags** (custom elements that draw and play them in a page) and **the command line**. The table under [API](#api) says which entry holds which.
 
-### Install under another name
+### Install under another name / 別の名前でインストール
 
 ```sh
 npm install mahjong@npm:@johnmorrisdotca/jarajara
@@ -195,7 +195,7 @@ import { MAHJONG_FACES } from "mahjong";
 console.log(MAHJONG_FACES.length);
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/jarajara
@@ -205,7 +205,7 @@ yarn add @johnmorrisdotca/jarajara
 
 It is ES modules only, with its types included, and needs Node 22 or later outside a browser. A page with no bundler loads the tags from a CDN (`@1` is the major version).
 
-### 1. The API alone, on a server
+### 1. The API alone, on a server / 1. サーバーで API だけを使う
 
 ```ts no-check
 import { generateAwase, checkAwase } from "@johnmorrisdotca/jarajara/awase";
@@ -216,7 +216,7 @@ checkAwase(15, givens, answerFromThePlayer);              // { ok: true } or { o
 
 Importing the main entry, `/awase` or `/table` on a server is safe: they touch no page. So are `/faces` (it makes strings) and `/element` (the classes extend nothing where there is no page).
 
-### 2. One tag, no bundler
+### 2. One tag, no bundler / 2. バンドラーなしでタグを使う
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/jarajara@1/dist/element-define.js"></script>
@@ -227,7 +227,7 @@ Importing the main entry, `/awase` or `/table` on a server is safe: they touch n
 </script>
 ```
 
-### 3. A bundler, and a framework
+### 3. A bundler, and a framework / 3. バンドラーとフレームワークを使う
 
 `import "@johnmorrisdotca/jarajara/element/define"` once, in code that runs in the browser, and the seven tags are tags like any other. They draw inside a shadow root, speak through bubbling DOM events (`jarajara-take`, `jarajara-clear` and the rest, each with a `detail`), and are set by attributes, each read again when it changes.
 
@@ -294,17 +294,17 @@ In Next.js or any server-rendering framework, import the define entry from a cli
 
 React, Vue and Svelte set a **property** on a custom element that has one of the attribute's name, so `<jarajara-tile flip>` would be `tile.flip = true`. Four names are methods too (`flip` on a tile, `group` and `mark` on a rack, `undo` on a layout) and three are read-only values (`seed`, `cells` and `mirror` on a layout): assigning one sets the attribute, and the method still works, so these all do what they say in every framework. `pnpm test:frameworks` builds a page in each of the four and a plain one from the packed tarball, with a layout, a flippable tile and a listener, opens each in Chromium and WebKit, plays the layout to its end and taps the tile, and `e2e/properties.demo.mjs` holds the assignments.
 
-### What a developer gets
+### What a developer gets / 開発向けの特長
 
 - **Typed results**, with a doc comment on every export. Every function is pure and returns new values.
 - **No dependencies.** ES modules, an entry per concern, and `sideEffects` set so that only the define entry has an effect.
 - **Where it runs.** See [Browser support](#browser-support); on a server, Node 22 or later.
 
-## Examples
+## Examples / 使用例
 
 Each example is a whole recipe: copy it and it works. The ones in TypeScript are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print. The tags have a complete reference of their own in [docs/ELEMENTS.md](docs/ELEMENTS.md).
 
-### A game on a page with no script of your own
+### A game on a page with no script of your own / 自分でスクリプトを書かずにページで遊ぶ
 
 Save this as a file and open it: the Turtle, dealt from a seed, with the buttons, the clock and the line that says how the game stands. The tags are defined when the module is imported, and `@1` is the major version.
 
@@ -322,7 +322,7 @@ Save this as a file and open it: the Turtle, dealt from a seed, with the buttons
 </script>
 ```
 
-### Deal on a server, and check what comes back
+### Deal on a server, and check what comes back / サーバーで配ってプレイヤーの手を確認する
 
 The server makes a deal, sends the tiles to the browser and keeps the answer. When the player sends a finished game, `checkAwase` plays it on the deal in a few thousand steps, with no search, and says whether it clears the layout and, if not, why.
 
@@ -343,114 +343,7 @@ LssIdCCd 0704060500030102
 { ok: false, reason: 'tiles are left on the layout', code: 'tiles-left' }
 ```
 
-### Play a deal to the end
-
-Everything the tags do is a function of strings. A deal is cells, one letter a slot; the geometry of what lies on and beside every slot is worked out once; `hintFor` is the pair that lifts the layers highest; `takePair` is the next cells.
-
-```ts
-import { geometryOf, hintFor, isCleared, layoutFor, takePair, tilesLeft } from "@johnmorrisdotca/jarajara";
-import { generateAwase } from "@johnmorrisdotca/jarajara/awase";
-
-const geometry = geometryOf(layoutFor(15)!);                    // the Turtle
-let cells = generateAwase(15, "medium", 12345).givens;          // 144 tiles
-let pairs = 0;
-for (let hint = hintFor(geometry, cells, "group"); hint.pair !== null; hint = hintFor(geometry, cells, "group")) {
-  cells = takePair(cells, hint.pair[0], hint.pair[1]);
-  pairs += 1;
-}
-console.log(pairs, "pairs taken;", tilesLeft(cells), "tiles left; cleared:", isCleared(cells));
-```
-
-```text
-72 pairs taken; 0 tiles left; cleared: true
-```
-
-### Keep a game as text, and play it back
-
-A solve is each pair as its two slots in base 36, and a shuffle as `*`. `decodeMoves` reads it, `playSolve` plays it on a deal, and `encodeMoves` writes it again.
-
-```ts
-import { decodeMoves, encodeMoves, playSolve } from "@johnmorrisdotca/jarajara";
-import { generateAwase } from "@johnmorrisdotca/jarajara/awase";
-
-const deal = generateAwase(4, "easy", 7);
-const moves = decodeMoves(deal.solution, 8)!;                   // [{ pair: [7, 4] }, { pair: [6, 5] }, …]
-console.log(moves.length, "moves;", encodeMoves(moves) === deal.solution);
-console.log(playSolve(4, deal.givens, moves)!);                  // what is left, and how many shuffles it took
-console.log(decodeMoves("0g", 8));                              // not a pair of slots: null
-```
-
-```text
-4 moves; true
-{ cells: '........', shuffles: 0 }
-null
-```
-
-### The game of the day
-
-`dailyAwase` makes the same game for everybody from the date alone: the layout, the level, the seed and the challenge.
-
-```ts
-import { dailyAwase } from "@johnmorrisdotca/jarajara/awase";
-
-console.log(dailyAwase("2026-10-01"));
-console.log(dailyAwase("2026-10-01").seed === dailyAwase("2026-10-01").seed);
-```
-
-```text
-{
-  date: '2026-10-01',
-  size: 13,
-  level: 'hard',
-  seed: 473803850,
-  challenge: 'gold'
-}
-true
-```
-
-### Awase at a table, played by computers
-
-Two to four players share one layout and take turns; a computer is a seat with `computer: true`. Here two seats play a whole game of the Torii, one pair each turn, until the layout is clear.
-
-```ts
-import { generateAwase } from "@johnmorrisdotca/jarajara/awase";
-import { computerPair, playAtTable, readTable, startTable } from "@johnmorrisdotca/jarajara/table";
-
-let table = startTable(generateAwase(8, "medium", 5), [{ name: "Ann", computer: true }, { name: "Ben", computer: true }])!;
-let turns = 0;
-while (!readTable(table)!.over) {
-  const pair = computerPair(table)!;
-  table = playAtTable(table, pair[0], pair[1])!.table;
-  turns += 1;
-}
-const result = readTable(table)!;
-console.log(turns, "turns; scores", result.scores, "pairs", result.pairs, "winners", result.winners);
-```
-
-```text
-32 turns; scores [ 25, 30 ] pairs [ 16, 16 ] winners [ 1 ]
-```
-
-### The tiles as SVG text, on a server
-
-The faces are strings, so a server, a build step or an email can draw them. A tile is one `<svg>`, and a layout is one `<svg>` with every tile in it, stacked far to near.
-
-```ts
-import { layoutSvg, tileSvg } from "@johnmorrisdotca/jarajara/faces";
-import { generateAwase } from "@johnmorrisdotca/jarajara/awase";
-
-const dragon = tileSvg("F");                                    // the red dragon, as a whole <svg>
-console.log(dragon!.startsWith("<svg"), dragon!.length > 500);
-const board = layoutSvg(15, generateAwase(15, "medium", 12345).givens, { showFree: true, cloth: "green" })!;
-console.log(board.startsWith("<svg"), (board.match(/data-slot=/g) ?? []).length, "tiles drawn");
-```
-
-```text
-true true
-true 144 tiles drawn
-```
-
-### Look a tile up, and write a hand
+### Look a tile up, and write a hand / 牌を調べて手牌を書く
 
 Tiles are found by a code, a name in English or Japanese, or the notation riichi players write hands in, and a hand is written back the same way.
 
@@ -468,24 +361,7 @@ l l F
 123m1z 東 42 faces
 ```
 
-### Sort, group and mix a hand
-
-`arrangeTiles` puts a hand in an order, `groupTiles` splits it, and `mixTiles` shuffles it from a seed, the same for the same seed.
-
-```ts
-import { arrangeTiles, groupTiles, mixTiles, readTiles } from "@johnmorrisdotca/jarajara";
-
-const hand = readTiles("5p1m9s7z2m");
-console.log(arrangeTiles(hand, "suit").join(""), "|", groupTiles(hand, "kind").map((group) => group.join("")).join(" / "));
-console.log(mixTiles(hand, 42).join(""), mixTiles(hand, 42).join("") === mixTiles(hand, 42).join(""));
-```
-
-```text
-abnAF | abnA / F
-nbAaF true
-```
-
-### A rack in a page
+### A rack in a page / ページに牌立てを置く
 
 A rack lines tiles up in front of you. Give it a hand in notation, let a tap pick tiles up, and call its methods; each answers a promise that settles when the tiles have stopped moving.
 
@@ -499,273 +375,11 @@ A rack lines tiles up in front of you. Give it a hand in notation, let a tap pic
 </script>
 ```
 
-### A table of three, in a page
+See [more examples](docs/guides/more-examples.md).
 
-`players` is how many sit down, `people` how many of the seats are people's, and the rest are computers; every pair taken is an event.
+[その他の使用例](docs/guides/more-examples.md)をご覧ください。
 
-```html
-<jarajara-table players="3" people="1" names="Ann" size="10" cloth="blue" delay="500"></jarajara-table>
-<script>
-  document.querySelector("jarajara-table").addEventListener("jarajara-table", (event) => console.log(event.detail.scores, event.detail.over));
-</script>
-```
-
-### A look of your own
-
-The tags are themed by custom properties, which pass into their shadow roots, and the felt is one of the family's five cloths.
-
-```css
-jarajara-layout { --jarajara-pad: 8px; --jarajara-note: #7a1f12; }
-jarajara-tile { --jarajara-tile-width: 64px; --jarajara-flip-ms: 300ms; }
-```
-
-### Deal, check and play from a terminal
-
-`jarajara` deals, checks a solve, gives the day's game, looks tiles up and plays computers at a table, in four languages, from the same seeds as the functions. The whole reference is in [docs/COMMAND-LINE.md](docs/COMMAND-LINE.md).
-
-```sh
-npx @johnmorrisdotca/jarajara deal --layout 4 --seed 7
-npx @johnmorrisdotca/jarajara check 0704000506010302 --layout 4 --seed 7
-npx @johnmorrisdotca/jarajara tile three circles
-npx @johnmorrisdotca/jarajara play --players 3 --layout 8 --seed 5
-```
-
-```text
-Tiny, 8 tiles, medium, seed 7, usual rule
-…
-Cleared: 4 pairs and 0 shuffles take every tile.
-l  3 of circles  三筒  Circles 3, 4 in the set, written 3p
-Awase at a table of 3: Torii, medium, seed 5. 32 pairs taken, 0 shuffles.
-…
-```
-
-## The tiles
-
-Three suits of nine, characters 萬子, circles 筒子 and bamboo 索子, four of
-each; the four winds and the three dragons, four of each; and one each of the
-four flowers and the four seasons. 144 tiles in 42 faces, each written as one
-letter so a whole layout is a string:
-
-| Letters | Faces |
-| --- | --- |
-| `a`–`i` | characters 1–9 |
-| `j`–`r` | circles 1–9 |
-| `s`–`A` | bamboo 1–9 |
-| `B`–`E` | east, south, west, north winds |
-| `F`–`H` | red, green, white dragons |
-| `I`–`L` | plum, orchid, chrysanthemum, bamboo (flowers) |
-| `M`–`P` | spring, summer, autumn, winter (seasons) |
-
-Two tiles match when they are the same face. The flowers and seasons match in
-one of two ways, the bonus rule: `group`, the usual, where any flower takes any
-flower and any season any season, or `same`, where only an identical tile
-does and the deal holds them in identical pairs.
-
-A tile is **free** when nothing lies on it and it has an open side, left or
-right. Only free tiles may be taken.
-
-## The layouts
-
-| Size | Name | Tiles | Layers |
-| --- | --- | --- | --- |
-| 4 | Tiny | 8 | 3 |
-| 8 | Torii | 64 | 3 |
-| 9 | Fuji | 100 | 5 |
-| 10 | Castle | 120 | 5 |
-| 11 | Pagoda | 94 | 4 |
-| 12 | Fortress | 116 | 3 |
-| 13 | Pyramid | 142 | 4 |
-| 14 | Bridge | 84 | 4 |
-| 15 | Turtle | 144 | 5 |
-| 16 | Butterfly | 112 | 4 |
-| 17 | Dragon | 142 | 4 |
-| 20 | Wall | 288 | 5 |
-| 26 | Palace | 576 | 6 |
-
-The Turtle is the layout the solitaire has been played on since it was first
-published. A layout's size is its width in tiles, and names it. Tiny is for
-tests, cleared in four pairs. `MAHJONG_LAYOUTS` holds the first five, which
-never change (itsutsu.com's kept games are made on them); the next six are
-Jarajara's own drawings of shapes anyone may draw, in `MORE_LAYOUTS`; and the
-last two are the mega layouts in `MEGA_LAYOUTS`, and `ALL_LAYOUTS` holds them all.
-
-The two mega layouts are laid with more than one set of tiles. The **Wall** 長城
-is a stretch of the Great Wall: four tiles thick with a walkway along the top, a
-watchtower at each end and a gate tower in the middle that rises in five layers,
-288 tiles, a double set. The **Palace** 宮殿 is a wall round a courtyard with a
-gate, towers at its corners and either side of the gate, and the great hall in
-the middle climbing in six steps, 576 tiles, a quadruple set. A deal of either is
-laid in reverse like any other, so every deal can be cleared, and is made in
-under a tenth of a second (the Palace) on a laptop. Under the usual rule a flower
-or a season is dealt once however many sets there are, so the eight bonus tiles
-of the further sets are four more pairs of ordinary tiles. A table of computers
-works on them, a turn taking a few hundredths of a second on the Palace. Every one is dealt and cleared by the same
-reverse dealing, and a test deals each at every level from several seeds and
-plays its own answer out.
-
-## Awase
-
-```ts
-import { checkAwase, freshAwaseSeed, generateAwase } from "@johnmorrisdotca/jarajara/awase";
-```
-
-A deal is laid in reverse, pair by pair onto slots that would be free, so
-**every deal can be cleared**. Its level is how forgiving it is: five deals are
-laid from the seed and each played out by a player taking any free pair at
-random; `easy` is the one that player clears most often, `hard` the one it
-clears least. When no pair is left, the tiles still on the layout may be
-shuffled where they lie, drawn from the deal so a replay draws the same.
-
-A solve is written as text: each pair its two slots in base 36 (`"0a1c"`), a
-shuffle `*`. `checkAwase` plays it on the deal and asks that the layout ends
-empty: a few thousand steps, no search, safe to run on a server.
-
-### Options and challenges
-
-The same deal can be played for something else. Hints, shuffles and undo can be given, limited or taken away, and seven
-challenges lay a goal and a clock over a deal. None of it changes a deal, so every one can still be cleared.
-
-```ts
-import { dailyAwase, generateAwase, readRun, runHint, runTake, startRun } from "@johnmorrisdotca/jarajara/awase";
-
-const deal = generateAwase(15, "medium", 12345);
-let run = startRun(deal, { challenge: "rush", hints: 3, shuffles: 1 });   // a game: plain data
-const hint = runHint(run);                                                // { run, pair } or null once the hints are spent
-run = runTake(hint!.run, ...hint!.pair, Date.now()) ?? run;               // the new game, or null where the rules say no
-readRun(run, Date.now());                                                 // { state, because, remainingMs, goal, multiplier, ... }
-dailyAwase("2026-10-01");                                                 // today's layout, level, seed and challenge, from the date alone
-```
-
-The seven challenges, what each asks and the numbers behind them, are in [docs/CHALLENGES.md](docs/CHALLENGES.md). A run has no clock of its own: every move is given `at`, milliseconds on any clock you keep, so a run is testable and a server may replay one. `<jarajara-layout challenge="spark" timer controls>` plays them, its clock counting down.
-The challenges come from the ideas of Mah's challenge modes (see [CREDITS.md](CREDITS.md)); the code, the numbers and the layouts are Jarajara's own.
-
-## Awase at a table
-
-```ts no-check
-import { computerPair, playAtTable, readTable, startTable } from "@johnmorrisdotca/jarajara/table";
-
-let table = startTable(generateAwase(15, "medium", 7), [{ name: "Ann" }, { name: "Computer", computer: true }]);
-const pair = computerPair(table)!;                 // the computer's choice for whoever is to move
-table = playAtTable(table, pair[0], pair[1])!.table;
-readTable(table);                                  // whose turn, the scores, the pairs taken, whether it is over
-```
-
-Two to four players share one layout and take turns, each taking one free
-pair. Every pair scores: the plain suit tiles one, the ones and nines two, a
-wind three, a dragon four, and a flower or season pair two and another turn.
-When the player to move has no pair, the tiles are shuffled and they go on.
-Most points when the layout is cleared wins. Everything is face up, so one
-device can be passed round with no cover screen.
-
-## Drawing
-
-```ts no-check
-import { layoutSvg, tileSvg, tileFaceSymbols, TILE_INK } from "@johnmorrisdotca/jarajara/faces";
-
-tileSvg("F");                                      // one tile, the red dragon, as a whole <svg>
-layoutSvg(15, cells, { chosen: 12, showFree: true }); // a layout, stacked, far to near, the chosen tile ringed
-```
-
-The faces are a Japanese-style set in plain strokes that read at thirty pixels, drawn as strings, so they go into any page or framework. A tile is a solid block, with thickness and a shadow, in Jarajara's own design or FluffyStuff's riichi tiles; backs, cloths, mirrored views, Find and hints are options of the same calls. [docs/DRAWING.md](docs/DRAWING.md) describes the block, the frame, the backs and cloths, every option of `layoutSvg`, and how hints and Find work.
-
-## Elements
-
-Seven custom elements put the tiles on any page, with no framework. Load them once and write the tags:
-
-```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/jarajara@1/dist/element-define.js"></script>
-
-<jarajara-tile code="east" size="large" flip></jarajara-tile>
-<jarajara-rack tiles="234m567p3456s11z77z" pick capacity="14"></jarajara-rack>
-<jarajara-layout size="15" controls timer show-free cloth="green"></jarajara-layout>
-```
-
-Or `import "@johnmorrisdotca/jarajara/element/define"` in a bundle; `@johnmorrisdotca/jarajara/element` holds the classes alone, to extend or to define under other names. Importing either on a server is safe. Tiles and boards are never text-selectable, every element keeps one steady box, and each speaks English, Japanese, Chinese or French (its own `lang`, or the page's, and it follows a language chooser).
-
-| Element | What it is |
-| --- | --- |
-| `<jarajara-tile code="F">` | One tile, face up or down, any design and back, turned by a tap with `flip` (and `sound`); `marked`; `spin()` |
-| `<jarajara-rack tiles="…">` | Tiles lined up in front of you: `hide()`, `show()`, `toggle(tiles?)`, `sort(order?)`, `group("suit" \| "kind")`, `ungroup()`, `unsort()`, `mixUp(seed?)`, `take(tile)`, `add(tile, at?)`, `replace()`, `lift()`, `lower()`, `mark()`, `unmark()`, `spin()`; a tap raises a tile with `pick` |
-| `<jarajara-layout size="15">` | A game of Awase to play on a stacked layout: free tiles, pick two to take, hint, shuffle, undo, a timer, limits on hints and shuffles, the seven challenges, matching tiles ringed, and the same layout lined up sorted by x, y and z |
-| `<jarajara-table players="3">` | Awase at a table of two to four, with computers in the seats that are not people's |
-| `<jarajara-viewer query="east">` | A tile looked up by its code, a name in English or Japanese, or hand notation, with what it is |
-| `<jarajara-group group="winds">` | A group of the set shown: a suit, `honours`, `bonus`, `terminals`, `simples`, … |
-| `<jarajara-set>` | The whole set as an inventory: 42 faces and their counts, or all 144 tiles; given `tiles`, it counts what a hand holds |
-
-Every attribute of every tag, its methods and its events are in [docs/ELEMENTS.md](docs/ELEMENTS.md), in a table for each tag, held to the code by a test.
-
-## Designs
-
-Jarajara's own tiles are the default and cost nothing extra. A second design is FluffyStuff's riichi tiles (public
-domain, CC0), regular and black, with their own backs and the red fives; they draw no flowers or seasons, so those stay
-Jarajara's own within them. Each is fetched the first time it is asked for, so a page that stays with the default never
-loads them.
-
-```html
-<jarajara-tile code="F" design="riichi"></jarajara-tile>
-<jarajara-layout size="9" design="riichi-black" red-fives></jarajara-layout>
-<jarajara-rack tiles="123m055p" design="riichi" red-fives></jarajara-rack>
-```
-
-```ts no-check
-import { loadTileDesign, tileSvg, layoutSvg } from "@johnmorrisdotca/jarajara/faces";
-
-const design = await loadTileDesign("riichi");     // or "riichi-black"; "jarajara" is always at hand
-tileSvg("e", { design, red: true });                // the red five of characters
-layoutSvg(9, cells, { design, redFives: true });   // the first five of each suit, in slot order, is red
-```
-
-`TILE_DESIGNS` lists them. A design's own back is named like the design (`back="riichi"`), and an element given a
-design and no `back` shows that design's own. Where the drawings come from and under what licence is in
-[CREDITS.md](CREDITS.md).
-
-## Sounds
-
-```ts
-import { createTileSounds } from "@johnmorrisdotca/jarajara/tile-sounds";
-
-const sounds = createTileSounds();            // nothing fetched, no audio context, until the first sound
-sounds.play("shuffle");                       // pick, place, flip, pair, shuffle, win
-sounds.play("place", { count: 13, delay: 900 });
-```
-
-Tile clacks cut from Kenney's Casino Audio (CC0), loaded the first time one is played; where they cannot be loaded or
-decoded, a short click made in the browser stands in, and a platform with no audio is silent without an error. Every
-element takes `sound` and is silent without it: every action of a tile and a rack (turned, spun, sorted, grouped, mixed, raised,
-lowered, marked, taken out, put in, dealt), and of a board a tile chosen, a hint, a pair taken, an undo, a shuffle and a cleared layout, a
-pair at a table. The recordings are `@johnmorrisdotca/jarajara/sounds`,
-tens of kilobytes as text.
-
-## Looking tiles up
-
-```ts
-import { findFace, findFaces, readTiles, writeNotation, setInventory, groupFaces, tileName } from "@johnmorrisdotca/jarajara";
-
-findFace("three circles")?.code;     // "l"
-findFace("三筒")?.code;              // "l"
-findFace("7z")?.code;                // "F", the red dragon, in the notation riichi hands are written in
-readTiles("123m456p east plum");     // ["a","b","c","m","n","o","B","I"]
-writeNotation(["a", "b", "c", "B"]); // "123m1z"
-tileName("B", "ja");                 // "東"
-setInventory();                      // 42 faces, each with how many of it the 144 tiles hold
-```
-
-The notation is `123m` characters, `123p` circles, `123s` bamboo, `1z`–`4z` the winds and `5z`–`7z` white, green and red dragons, and Jarajara's own `1f` flowers and `1t` seasons. `0m`, `0p` and `0s` read as fives.
-
-Tiles can also be [found by kind](docs/FACE-TAGS.md) with `findFaces`, `TAGS` and `facets`.
-
-## Sorting and grouping tiles
-
-```ts no-check
-import { arrangeTiles, groupTiles, mixTiles, sortSlots, readSlotKeys } from "@johnmorrisdotca/jarajara";
-
-arrangeTiles(hand, "suit");          // "suit", "rank", "kind", "code" or "dealt"
-groupTiles(hand, "kind");            // [numbers, honours, bonus tiles]
-mixTiles(hand, 42);                  // another order, the same one for the same seed
-sortSlots(layout, ["-z", "x", "y"]); // a layout's slots from the top of the stacks, then across
-```
-
-## The command line
+## The command line / コマンドライン
 
 ```sh
 npx @johnmorrisdotca/jarajara --help       # or: npm install -g @johnmorrisdotca/jarajara, then `jarajara`
@@ -773,83 +387,27 @@ npx @johnmorrisdotca/jarajara --help       # or: npm install -g @johnmorrisdotca
 
 For a terminal, a script or a teacher's handout: the same deals, checks and tiles as the functions, with nothing to write. Every deal comes from its seed, so the same command prints the same tiles on every machine. It has six commands: `layouts`, `deal`, `daily`, `check`, `play` and `tile`; and it speaks English, Japanese, Chinese and French. [docs/COMMAND-LINE.md](docs/COMMAND-LINE.md) shows each command's output and lists every command and option.
 
-## API
+## API / API リファレンス
 
 The [documentation](https://johnmorrisdotca.github.io/jarajara/docs/) includes bilingual guides, local search, signatures, parameters, return values and checked examples, built from source by `pnpm docs:site`. The [API index](https://johnmorrisdotca.github.io/jarajara/api.html) preserves export anchors.
 
-| Import | What it holds |
-| --- | --- |
-| `@johnmorrisdotca/jarajara` | the set (`MAHJONG_FACES`, `faceOf`, `tilesMatch`, `matchClass`, `bonusRuleOf`, `setPairs`, `pairPoints`), names and lookup (`faceWords`, `tileName`, `findFace`, `findFaces`, `readTiles`, `writeTiles`, `readNotation`, `writeNotation`, `TILE_GROUPS`, `groupFaces`, `setInventory`, `copiesOf`, `countTiles`), arranging (`arrangeTiles`, `arrangeIndexes`, `groupTiles`, `mixTiles`, `sortSlots`, `readSlotKeys`, `describeSlot`), the layouts (`MAHJONG_LAYOUTS`, `MORE_LAYOUTS`, `ALL_LAYOUTS`, `layoutFor`, `layoutExtent`), the board (`geometryOf`, `isFree`, `freeSlots`, `freePairs`, `blockedBy`, `canTake`, `takePair`, `tilesLeft`, `isCleared`, `hintFor`, `matchesOf`), dealing (`layPairs`, `pairsLeft`, `shuffleTiles`), games as text (`encodeMoves`, `decodeMoves`, `playSolve`, `dealFits`), `seededRandom` and `shuffled` |
-| `@johnmorrisdotca/jarajara/awase` | `generateAwase(size, level, seed)`, `checkAwase(size, givens, answer)`, `freshAwaseSeed(rule)`, `bonusRuleOfSeed`, `clearRate`; options and challenges: `AWASE_CHALLENGES`, `awaseRules`, `startRun`, `runTake`, `runShuffle`, `runUndo`, `runHint(run, chosen?)`, `runStart`, `runTick`, `runRemaining`, `runPairs`, `runMarked`, `readRun`, `dailyAwase` |
-| `@johnmorrisdotca/jarajara/table` | `startTable`, `readTable`, `tablePairs`, `playAtTable`, `takeAtTable`, `undoAtTable`, `computerPair`, `encodeTable`, `decodeTable`, `seatName`, `SEAT_WINDS` |
-| `@johnmorrisdotca/jarajara/faces` | `tileSvg`, `tileFaceSvg`, `tileFaceSymbols`, `faceWords`, `layoutSvg`, `layoutBox`, `layoutFrame`, `tileAt`, `TILE_BOX`, the block (`blockColours`, `blockSvg`, `shadowSvg`, `faceEdgeSvg`, `TILE_DEPTH`, `TILE_MIRRORS`), the backs (`tileBackSvg`, `tileBackFace`, `backBase`, `TILE_BACKS`), designs (`jarajaraDesign`, `loadTileDesign`, `TILE_DESIGNS`, `redFiveIndexes`), cloths (`JARAJARA_CLOTHS`, `CLOTHS`, `isCloth`, `clothVars`), and the colours `TILE_INK`, `TILE_BODY`, `TILE_MARKS` |
-| `@johnmorrisdotca/jarajara/tile-sounds` | `createTileSounds`, `TILE_SOUND_KINDS`, `MOST_SOUNDS_AT_ONCE`, `soundTimes` |
-| `@johnmorrisdotca/jarajara/sounds` | `TILE_SOUND_DATA`, the recordings as base64 AAC |
-| `@johnmorrisdotca/jarajara/designs/riichi` | `RIICHI`: the regular riichi tiles as drawings, over a hundred kilobytes |
-| `@johnmorrisdotca/jarajara/designs/riichi-black` | `RIICHI_BLACK`: the black riichi tiles as drawings, over a hundred kilobytes |
-| `@johnmorrisdotca/jarajara/element` | the element classes (`JarajaraTile`, `JarajaraRack`, `JarajaraLayout`, `JarajaraTable`, `JarajaraGroup`, `JarajaraSet`, `JarajaraViewer`), `hintPair`, `setPageSounds`, `MOST_SOUNDING`, `rackPlaces`, `rackWidth`, `ELEMENT_SIZES`, `STRINGS`, `followLanguage`, `languageOf`, `allowanceOf` |
-| `@johnmorrisdotca/jarajara/element/define` | defines the seven tags on the page, for its effect |
+See [the entry-point table](docs/guides/api-theming-and-limits.md#api--api-リファレンス).
 
-Every function is pure: it returns new values and never changes what it was
-given.
+[エントリーの一覧](docs/guides/api-theming-and-limits.md#api--api-リファレンス)をご覧ください。
 
-## Theming
+## Theming / 見た目の設定
 
-Nothing here is branded. The tiles are light objects and their colours are fixed, since a tile looks the same on any table (`TILE_INK`, `TILE_BODY` and `TILE_MARKS` hold them, to read); the table under them is the page's. The tags are themed by custom properties, which pass into their shadow roots, so a page sets only the ones it wants different, on the tag or above it:
+See [theming properties, cloth colours and element parts](docs/guides/api-theming-and-limits.md#theming--見た目の設定).
 
-| Property | What it styles | Default |
-| --- | --- | --- |
-| `--jarajara-tile-width` | the width of a tile in `<jarajara-tile>` and in the viewers, when no `size` or `width` says | `48px` |
-| `--jarajara-pad` | the padding between a cloth's rim and the board | `14px` |
-| `--jarajara-box` | the board's box, as a ratio, under `box` | the ratio `box` names |
-| `--jarajara-felt` | a cloth's felt | set by `cloth` |
-| `--jarajara-felt-deep` | a cloth's deep edge | set by `cloth` |
-| `--jarajara-felt-ink` | the ink written on a cloth, and its rim | `#f3efe4` |
-| `--jarajara-focus` | the ring round a tile, a rack's tile or a viewer's choice that has the keyboard | `#b5452c` |
-| `--jarajara-marker` | the dot of a marked tile | `#f2b134` |
-| `--jarajara-note` | the board's line of notes, such as "That tile is not free" | `#b5452c` |
-| `--jarajara-flip-ms` | how long a tile takes to turn over | `520ms` |
+[見た目の設定、卓布の色、要素のパーツ](docs/guides/api-theming-and-limits.md#theming--見た目の設定)をご覧ください。
 
-```css
-jarajara-layout { --jarajara-pad: 8px; --jarajara-note: #7a1f12; }
-jarajara-tile { --jarajara-tile-width: 64px; --jarajara-flip-ms: 300ms; }
-```
+## Limits / 上限と範囲
 
-A `cloth` is one choice of the three felt properties, which `clothVars(name)` gives as an object for a page that wants the felt without a tag:
+See [the supported ranges for layouts, seeds, moves and sounds](docs/guides/api-theming-and-limits.md#limits--上限と範囲).
 
-| Cloth | Felt | Deep edge | Ink |
-| --- | --- | --- | --- |
-| `green` | `#2f5d4a` | `#1f4135` | `#f3efe4` |
-| `blue` | `#2865a6` | `#1a4677` | `#f3efe4` |
-| `red` | `#a3342e` | `#7a231f` | `#f3efe4` |
-| `black` | `#2f3236` | `#1b1d20` | `#ece8dc` |
-| `wood` | `#e2ba7a` | `#c4954f` | `#2b1d0e` |
+[配置、シード、操作、音の対応範囲](docs/guides/api-theming-and-limits.md#limits--上限と範囲)をご覧ください。
 
-The buttons and the viewer's box are drawn light too, with dark text, whatever the page's theme; on a dark page the tags look best on a `cloth`. The demo's felt and cloth patches are the family's [`demo/family.css`](./demo/family.css). The parts of the tags carry `part` names (`back`, `board`, `button`, `clock`, `controls`, `face`, `frame`, `marker`, `rack`, `seats`, `status` and `tile`) for anything a property cannot reach.
-
-## Limits
-
-All of these are held by tests, and the ones with a name are exported.
-
-| Limit | Value | Where |
-| --- | --- | --- |
-| The set | 144 tiles in 42 faces | `MAHJONG_FACES`, `setInventory` |
-| Layouts | thirteen, 8 to 576 tiles, widths 4, 8 to 17, 20 and 26 | `ALL_LAYOUTS`, `layoutFor` |
-| Levels | `easy`, `medium`, `hard` | `generateAwase` |
-| A seed | a whole number from 1 to 2,147,483,647 | `SEED_MOST`, `freshAwaseSeed` |
-| Seeds for the identical rule | 1,500,000,000 to 1,599,999,999 | `AWASE_SAME_BLOCK`, `bonusRuleOfSeed` |
-| A table | 2 to 4 players, a name up to 20 characters | `AWASE_TABLE` |
-| Challenges | seven | `AWASE_CHALLENGES` |
-| A solve | each pair is its two slots in four base-36 characters, a shuffle is `*` | `encodeMoves`, `decodeMoves` |
-| What a check does | plays the moves once: a few thousand steps at most, no search | `checkAwase` |
-| Clicks at once | 12 from one element, and 8 from one call of the sound player | `MOST_SOUNDING`, `MOST_SOUNDS_AT_ONCE` |
-| A tile's width | at most 600 pixels, from `width` | `<jarajara-tile>`, the viewers |
-| The riichi designs | over a hundred kilobytes of drawings each, fetched when first asked for | `/designs/riichi`, `/designs/riichi-black` |
-| The recordings | tens of kilobytes as text, fetched when the first sound plays | `/sounds` |
-
-Making a deal plays five deals out (see [Awase](#awase)), so a server that only checks should never make one: `checkAwase` plays only the moves it is given.
-
-## Accessibility
+## Accessibility / アクセシビリティ
 
 - **Tiles and boards are named in English, Japanese, Chinese or French.** A single tile, a rack's tiles and the viewers' tiles have a name a screen reader says ("east wind", 東), and a layout is labelled with how many tiles are left. The board's line of how the game stands ("132 tiles left · 12 pairs you can take") and its notes ("That tile is not free") are a polite live region, so a change is spoken without moving focus.
 - **A tile is not told by its picture alone.** Every suit tile and wind carries its number or letter small in the corner, for a reader who does not count dots at a glance or read 東 as east, and with `show-free` a blocked tile is washed darker, which is a second sign beside the free tile's full colour.
@@ -860,15 +418,15 @@ Making a deal plays five deals out (see [Awase](#awase)), so a server that only 
 - **Not yet: playing a layout by keyboard.** A layout's tiles are played by pointer; moving between the free tiles and choosing one is on the [Roadmap](#roadmap). A page that needs it today can call `take(a, b)` and `hint()` from its own controls, as the demo's buttons do. Touch targets inside a layout are the tiles' own size, which depends on the board's box.
 - **Not yet: Japanese read by a native reader** (see [Languages](#languages)).
 
-## Browser support
+## Browser support / 対応ブラウザー
 
 The browser requirements, tested engines and server-safe entry points are detailed in [Browser support](docs/browser-support.md).
 
-## Languages
+## Languages / 対応言語
 
 English, Japanese, Chinese (`zh`) and French (`fr`). A tag speaks its own `lang`, or the nearest one above it, or the page's, and follows the page's language when it changes. The words of the tags are `STRINGS` (in `@johnmorrisdotca/jarajara/element`), the tiles' names are `faceWords` and `faceWordsJa` (`tileName(code, language)`), and the command line has its own words in `src/cliWords.ts`. **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every string of the tags and the command line is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md), made from the source by `pnpm docs:make` and held by a test, Chinese in [docs/strings-zh.md](./docs/strings-zh.md), French in [docs/strings-fr.md](./docs/strings-fr.md); a wrong one is a *Fix a translation* issue away: [open one](https://github.com/johnmorrisdotca/jarajara/issues/new?template=fix-a-translation.md).
 
-## Roadmap
+## Roadmap / 今後の予定
 
 Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/jarajara/issues):
 
@@ -878,11 +436,11 @@ Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/
 
 Left out on purpose: any account, ranking or storage. A page keeps its own games: `jarajara-take` and `jarajara-deal` hand over what is needed, `moves` is the game as text and `restore(moves)` plays it back. The first five layouts, and every deal made on them, never change.
 
-## Architecture
+## Architecture / 構成
 
 The [record and source-layout guide](docs/guides/records-and-seeds.md#source-layout) explains the architecture; [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) preserves the complete tree.
 
-## The name
+## The name / 名前について
 
 *Jarajara* (ジャラジャラ) is the sound of mahjong tiles being shuffled, the
 rattle of a hundred and forty-four of them washed together face down on the
@@ -890,7 +448,7 @@ table before a game. It is said in four beats, *ja-ra-ja-ra*. *Awase* (合わせ
 is "matching", "putting together", from *awaseru* (合わせる), to join two
 things into a pair.
 
-## Where it comes from, and where it is used
+## Where it comes from, and where it is used / 由来と利用例
 
 Jarajara was built for [Itsutsu](https://itsutsu.com), a site for board games, puzzles, card games and dice games
 played at your own pace. *Itsutsu* (五つ) is Japanese for "five", after five in a row, the game the site began
@@ -898,13 +456,13 @@ with. Its [Mahjong](https://itsutsu.com/games/mahjong) was made there, with its 
 two to four, and once the tiles and the solitaire stood alone it seemed worth sharing them. The deals and table games
 the site made before the move are made again, exactly, on every build.
 
-### Used by
+### Used by / 利用例
 
 - [Itsutsu](https://itsutsu.com), for its Mahjong: the tiles, the layouts, the deals, the check and the table.
 
 Using Jarajara in something? Open an *Add my project* issue and we will add you.
 
-### The family
+### The family / 関連パッケージ
 
 <!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
 Jarajara is one of thirty-two packages, each made for the same site, each at
@@ -970,7 +528,7 @@ Jarajara is one of thirty-two packages, each made for the same site, each at
 **This package is Jarajara.** The demos of all thirty-two share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 ```sh
 pnpm install
@@ -988,17 +546,17 @@ pnpm docs:make          # update the strings reference
 
 `pnpm check` で Biome の静的解析と Vitest のカバレッジ下限を確認します。`pnpm test:demo` では Playwright のスクリーンショット比較と axe の検査を実行します。
 
-## Contributing
+## Contributing / 貢献する
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development).
 
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make the check or a deal run for a very long time, or text that gets out of a drawing into the page, is for the [security policy](./SECURITY.md), not a public issue.
 
-## Changes
+## Changes / 変更履歴
 
 See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.9.0, adds Simplified Chinese.
 
-## Licence
+## Licence / ライセンス
 
 MIT, © John Morris. The tile faces are drawn for this package and are under
 the same licence. The riichi designs are FluffyStuff's (public domain) and the sounds Kenney's
