@@ -1,6 +1,6 @@
 # Jarajara's words, in English and Simplified Chinese
 
-Made from `src/ui/strings.ts` and `src/cliWords.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.
+Made from the source by `pnpm docs:make`. A test holds this list to the source.
 
 **The Simplified Chinese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown. The tiles' own
@@ -175,3 +175,19 @@ The usage text (`--help`) is a block of prose of its own, in `usage`, and is lef
 | `N` | summer (season) | 夏 |
 | `O` | autumn (season) | 秋 |
 | `P` | winter (season) | 冬 |
+
+## The face catalogue's tags
+
+| Tag | English | Simplified Chinese | English search words | Simplified Chinese search words |
+| --- | --- | --- | --- | --- |
+| `suited-tile` | Suited tile | 序数牌 | suited tiles / number tiles / numbered tiles / numbers | 数字牌 |
+| `dots` | Dots | 筒子 | dot / circle / circles / coins / pin | 饼子 / 筒牌 |
+| `bamboo` | Bamboo | 条子 | bamboos / sticks / sou | 索子 / 条牌 |
+| `characters` | Characters | 万子 | character / craks / man / wan | 万牌 / 万 |
+| `honour` | Honour | 字牌 | honours / honor / honors | 字类牌 |
+| `wind` | Wind | 风牌 | winds / wind honours / wind honors / direction tiles | 四风 / 风字牌 |
+| `dragon` | Dragon | 箭牌 | dragons / dragon honours / dragon honors | 三元牌 / 三箭 |
+| `bonus` | Bonus tile | 花牌和季节牌 | bonus tiles / flowers and seasons | 奖励牌 / 花季牌 |
+| `flower` | Flower | 花牌 | flowers / blossoms | 四花 |
+| `season` | Season | 季节牌 | seasons / four seasons | 四季 / 季牌 |
+| `red-five` | Red five | 红五 | red fives / red 5 / red 5s | 红色五 |

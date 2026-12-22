@@ -1,6 +1,6 @@
 # The command line
 
-Every command and option of `jarajara`, with the output it prints. Back to the [README](../README.md#the-command-line).
+Every command and option of `jarajara`, with the output it prints. Back to the [README](../README.md#the-command-line--コマンドライン).
 
 
 ```sh
@@ -53,7 +53,7 @@ Computer 3: 18 points, 10 pairs
 Winner: Computer 1.
 ```
 
-A deal is drawn one layer at a time, bottom first. A tile is a face letter (see [The tiles](../README.md#the-tiles)) where its top left corner is, two characters across and two lines down, so a tile set half a tile over sits half a tile over. `Tiles:` is the deal as `generateAwase` makes it and `One way to clear it:` its answer, which is what `check` takes.
+A deal is drawn one layer at a time, bottom first. A tile is a face letter (see [The tiles](guides/tiles-and-rules.md#the-tiles--牌)) where its top left corner is, two characters across and two lines down, so a tile set half a tile over sits half a tile over. `Tiles:` is the deal as `generateAwase` makes it and `One way to clear it:` its answer, which is what `check` takes.
 
 | Command | What it does |
 | --- | --- |
@@ -62,7 +62,7 @@ A deal is drawn one layer at a time, bottom first. A tile is a face letter (see 
 | `daily` | the day's game, `dailyAwase(date)`, with the `deal` command that makes it |
 | `check <moves>` | plays a solve on a deal (`--seed` and `--level`, or `--givens`) and says whether it clears it; `--stdin` reads the moves from standard input |
 | `play` | computers play Awase at a table to the end, with their points, and the game as `encodeTable` keeps it under `--json` |
-| `tile <name>` | looks a tile up by a name in English or Japanese, a code, hand notation, or the name of a group of tiles |
+| `tile <name>` | looks tiles up by name, code, notation or kind in any of the four languages |
 
 | Option | What it does |
 | --- | --- |
@@ -77,6 +77,8 @@ A deal is drawn one layer at a time, bottom first. A tile is a face letter (see 
 | `-j`, `--json` | print JSON, for a script |
 | `--lang` | `en`, `ja`, `zh` or `fr`; left out, the environment's (`LC_ALL`, `LC_MESSAGES`, `LANG`), then the system's |
 | `-h`, `--help`, `-v`, `--version` | the usage, and the version |
+
+`jarajara tile wind honours --json` lists the four winds with their `tags`, `honour` and `wind`.
 
 The exit code is 0 when all went well, 1 when what was asked for could not be done (a solve that does not clear its deal, a tile with no such name) and 2 when the command itself was wrong. It speaks English, Japanese, Chinese and French. The command line is `runCli(args, surroundings)` in `src/cli.ts`, a pure function from arguments to what to print and the code to exit with, which is how its tests run it; `bin/jarajara.mjs` hands it the real process, and `pnpm test:cli` runs the built command as a child process on whatever system it is on.
 

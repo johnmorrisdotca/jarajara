@@ -57,7 +57,7 @@ describe("the deals and games itsutsu.com made", () => {
           .join(" "),
       ).toBe(was.pairs);
     expect(
-      MAHJONG_FACES.map((face) => ({
+      MAHJONG_FACES.map(({ tags: _tags, ...face }) => ({
         ...face,
         points: pairPoints(face.code),
         group: matchClass(face.code, "group"),

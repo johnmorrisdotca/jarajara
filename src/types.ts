@@ -1,4 +1,5 @@
 import type { AwaseCheckCode } from "./check-reasons.ts";
+import type { TileTagId } from "./tile-tags.ts";
 
 /**
  * The vocabulary of Mahjong Solitaire: tiles on a stacked layout, taken off in
@@ -30,6 +31,18 @@ export type MahjongSuit = "characters" | "circles" | "bamboo" | "winds" | "drago
  * ```
  */
 export type MahjongFace = { code: string; suit: MahjongSuit; rank: number };
+
+/** A face from the catalogue, with its sorted tag ids and their parents.
+ *
+ * @example
+ * ```ts
+ * import { faceOf, type TaggedMahjongFace } from "@johnmorrisdotca/jarajara";
+ *
+ * const face: TaggedMahjongFace | null = faceOf("B");
+ * console.log(face?.tags);
+ * ```
+ */
+export type TaggedMahjongFace = MahjongFace & { readonly tags: readonly TileTagId[] };
 
 /**
  * How a flower or a season matches. `group`, the usual rule: any flower takes

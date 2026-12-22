@@ -228,6 +228,7 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
         ja: tileName(code, "ja"),
         suit: face.suit,
         rank: face.rank,
+        tags: face.tags,
         copies: copiesOf(code),
         notation: writeNotation([code]),
       };
@@ -235,7 +236,9 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
     if (json) return { code: 0, out: print({ tiles }), err: "" };
     return {
       code: 0,
-      out: tiles.map((tile) => `${words("tileLine", { ...tile, suit: SUIT_WORDS[tile.suit][language] })}\n`).join(""),
+      out: tiles
+        .map(({ tags: _tags, ...tile }) => `${words("tileLine", { ...tile, suit: SUIT_WORDS[tile.suit][language] })}\n`)
+        .join(""),
       err: "",
     };
   }

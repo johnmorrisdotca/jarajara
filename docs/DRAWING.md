@@ -1,6 +1,6 @@
 # Drawing the tiles
 
-The tiles, backs, designs and layouts as SVG text: the full description. Back to the [README](../README.md#drawing).
+The tiles, backs, designs and layouts as SVG text: the full description. Back to the [guide](guides/tiles-and-rules.md#drawing--描画).
 
 
 ```ts

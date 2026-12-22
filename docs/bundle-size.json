@@ -2,44 +2,44 @@
   "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 22891,
-      "gzip": 8241
+      "minified": 27942,
+      "gzip": 9841
     },
     "./awase": {
-      "minified": 21171,
-      "gzip": 7723
+      "minified": 25016,
+      "gzip": 8995
     },
     "./table": {
-      "minified": 12858,
-      "gzip": 4683
+      "minified": 16704,
+      "gzip": 5943
     },
     "./faces": {
-      "minified": 258946,
-      "gzip": 41854
+      "minified": 263118,
+      "gzip": 43353
     },
     "./element": {
-      "minified": 407722,
-      "gzip": 99079
+      "minified": 412565,
+      "gzip": 101142
     },
     "./element/define": {
-      "minified": 407311,
-      "gzip": 98873
+      "minified": 412154,
+      "gzip": 100913
     },
     "./designs/riichi": {
       "minified": 118108,
-      "gzip": 16759
+      "gzip": 16603
     },
     "./designs/riichi-black": {
       "minified": 115607,
-      "gzip": 16683
+      "gzip": 16540
     },
     "./tile-sounds": {
       "minified": 52583,
-      "gzip": 26741
+      "gzip": 26669
     },
     "./sounds": {
       "minified": 48980,
-      "gzip": 24501
+      "gzip": 24350
     }
   }
 }

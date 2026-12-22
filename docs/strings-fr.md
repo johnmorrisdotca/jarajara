@@ -1,6 +1,6 @@
 # Jarajara's words, in English and French
 
-Made from `src/ui/strings.ts` and `src/cliWords.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.
+Made from the source by `pnpm docs:make`. A test holds this list to the source.
 
 **The French has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown. The tiles' own
@@ -175,3 +175,19 @@ The usage text (`--help`) is a block of prose of its own, in `usage`, and is lef
 | `N` | summer (season) | été (saison) |
 | `O` | autumn (season) | automne (saison) |
 | `P` | winter (season) | hiver (saison) |
+
+## The face catalogue's tags
+
+| Tag | English | French | English search words | French search words |
+| --- | --- | --- | --- | --- |
+| `suited-tile` | Suited tile | Tuile numérotée | suited tiles / number tiles / numbered tiles / numbers | tuiles numérotées / tuiles de couleur |
+| `dots` | Dots | Cercles | dot / circle / circles / coins / pin | cercle / ronds |
+| `bamboo` | Bamboo | Bambous | bamboos / sticks / sou | bambou / tiges de bambou |
+| `characters` | Characters | Caractères | character / craks / man / wan | caractère / caracteres |
+| `honour` | Honour | Honneur | honours / honor / honors | honneurs / tuiles d’honneur |
+| `wind` | Wind | Vent | winds / wind honours / wind honors / direction tiles | vents / quatre vents |
+| `dragon` | Dragon | Dragon | dragons / dragon honours / dragon honors | dragons / trois dragons |
+| `bonus` | Bonus tile | Tuile bonus | bonus tiles / flowers and seasons | tuiles bonus / fleurs et saisons |
+| `flower` | Flower | Fleur | flowers / blossoms | fleurs / tuiles fleurs |
+| `season` | Season | Saison | seasons / four seasons | saisons / quatre saisons |
+| `red-five` | Red five | Cinq rouge | red fives / red 5 / red 5s | cinq rouges / 5 rouge / 5 rouges |

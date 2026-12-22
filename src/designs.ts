@@ -1,7 +1,10 @@
 import { tileBackFace } from "./backs.ts";
 import type { TileDesign } from "./design.types.ts";
 import { TILE_BODY, tileFaceSvg } from "./faces.ts";
+import { RED_FIVE_CODES } from "./tile-tags.ts";
 import { MAHJONG_FACES } from "./tiles.ts";
+
+export { RED_FIVE_CODES };
 
 /**
  * THE DESIGNS A TILE MAY BE DRAWN IN. `jarajara` is the package's own, drawn in plain strokes and always at hand;
@@ -88,16 +91,6 @@ export async function loadTileDesign(name: TileDesignName | string): Promise<Til
   if (name === "riichi-black") return (await import("./designs/riichi-black.ts")).RIICHI_BLACK;
   return null;
 }
-
-/** The codes of the fives of characters, circles and bamboo: the tiles a set may make red.
- *
- * @example
- * ```ts
- * import { RED_FIVE_CODES } from "@johnmorrisdotca/jarajara/faces";
- * console.log(RED_FIVE_CODES);
- * ```
- */
-export const RED_FIVE_CODES = ["e", "n", "w"] as const;
 
 /**
  * WHICH TILES OF A LIST ARE THE RED FIVES. A set holds one red five of each suit, drawn in place of one of its four

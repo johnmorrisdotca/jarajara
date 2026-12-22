@@ -1,5 +1,6 @@
+import { TAG_DEFINITIONS, TAGS, type TileTagId } from "./tile-tags.ts";
 import { EMPTY_SLOT, faceOf, isFaceCode, MAHJONG_FACES } from "./tiles.ts";
-import type { MahjongFace, MahjongSuit } from "./types.ts";
+import type { MahjongFace, MahjongSuit, TaggedMahjongFace } from "./types.ts";
 
 /**
  * WHAT A TILE IS CALLED, and finding one from what somebody typed. A face has an English name ("3 of circles",
@@ -18,6 +19,8 @@ import type { MahjongFace, MahjongSuit } from "./types.ts";
  * ```
  */
 export type TileLanguage = "en" | "ja" | "zh" | "fr";
+
+const TILE_LANGUAGES = ["en", "ja", "zh", "fr"] as const;
 
 const WIND_NAMES = ["east", "south", "west", "north"] as const;
 const DRAGON_NAMES = ["red", "green", "white"] as const;
@@ -214,7 +217,7 @@ export function isTileGroup(text: unknown): text is TileGroup {
  * console.log(groupFaces("dragons"));
  * ```
  */
-export function groupFaces(group: TileGroup): MahjongFace[] {
+export function groupFaces(group: TileGroup): TaggedMahjongFace[] {
   switch (group) {
     case "numbers":
       return MAHJONG_FACES.filter((face) => NUMBER_SUITS.includes(face.suit));
@@ -282,7 +285,7 @@ export function copiesOf(code: string): number {
  * console.log(setInventory().reduce((n,row)=>n+row.copies,0));
  * ```
  */
-export function setInventory(): { face: MahjongFace; copies: number }[] {
+export function setInventory(): { face: TaggedMahjongFace; copies: number }[] {
   return MAHJONG_FACES.map((face) => ({ face, copies: copiesOf(face.code) }));
 }
 
@@ -346,7 +349,7 @@ const NOTATION_SUITS: Record<string, MahjongSuit> = {
   t: "seasons",
 };
 
-const faceBy = (suit: MahjongSuit, rank: number): MahjongFace | null =>
+const faceBy = (suit: MahjongSuit, rank: number): TaggedMahjongFace | null =>
   MAHJONG_FACES.find((face) => face.suit === suit && face.rank === rank) ?? null;
 
 /** The names the honours and bonus tiles go by besides their English ones: Japanese readings and the kanji. */
@@ -418,6 +421,9 @@ function rankIn(token: string): number | null {
   return kanji === -1 ? null : kanji + 1;
 }
 
+const lookupWords = (text: string): string =>
+  text.toLowerCase().replace(/[-_()]+/g, " ").replace(/\s+/g, " ").trim();
+
 /**
  * The tile a text names, or null. It takes a face's code (`F`, case matters: one letter is a code); its English
  * name in any usual spelling ("3 of circles", "circles 3", "three circles", "east wind", "plum", "red dragon"); its
@@ -435,15 +441,12 @@ function rankIn(token: string): number | null {
  * console.log(findFace("red dragon"));
  * ```
  */
-export function findFace(text: string): MahjongFace | null {
+export function findFace(text: string): TaggedMahjongFace | null {
   if (typeof text !== "string") return null;
   const raw = text.trim();
   if (raw.length === 0) return null;
   if (raw.length === 1 && isFaceCode(raw)) return faceOf(raw);
-  const lower = raw
-    .toLowerCase()
-    .replace(/[-_()]+/g, " ")
-    .replace(/\s+/g, " ")
+  const lower = lookupWords(raw)
     .replace(/\b(tiles?|of the|the)\b/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -481,43 +484,119 @@ export function findFace(text: string): MahjongFace | null {
   return null;
 }
 
-/** Every tile a text names: the one face `findFace` finds, or, for the name of a group (`winds`, `honours`, `circles`), all of its faces.
+const GROUP_ALIASES: ReadonlyMap<string, TileGroup> = new Map([
+  ["wind", "winds"],
+  ["dragon", "dragons"],
+  ["flower", "flowers"],
+  ["season", "seasons"],
+  ["honour", "honours"],
+  ["honor", "honours"],
+  ["honors", "honours"],
+  ["circle", "circles"],
+  ["character", "characters"],
+  ["terminal", "terminals"],
+  ["simple", "simples"],
+  ["number", "numbers"],
+]);
+
+function namedGroup(text: string): TileGroup | undefined {
+  const group = text.trim().toLowerCase().replace(/[-_\s]+/g, " ");
+  return isTileGroup(group) ? group : GROUP_ALIASES.get(group);
+}
+
+const searchKey = (text: string): string =>
+  lookupWords(
+    text
+      .normalize("NFKC")
+      .replace(/[\u30a1-\u30f6]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) - 0x60))
+      .replace(/’/g, "'"),
+  );
+
+const TAG_SEARCH_TERMS = new Map(
+  TAG_DEFINITIONS.map(({ id, reading, search, ...labels }) => {
+    const names = TILE_LANGUAGES.flatMap((language) => [labels[language], ...search[language]]);
+    return [id, [id, reading, ...names].map(searchKey)] as const;
+  }),
+);
+
+const faceNames = (face: TaggedMahjongFace): string[] =>
+  TILE_LANGUAGES.map((language) => searchKey(tileName(face.code, language)));
+
+function facesNamed(text: string): readonly TaggedMahjongFace[] {
+  const one = findFace(text);
+  if (one !== null) return [one];
+  const group = namedGroup(text);
+  if (group !== undefined) return groupFaces(group);
+  const key = searchKey(text);
+  const exact = MAHJONG_FACES.filter((face) => faceNames(face).includes(key));
+  if (exact.length > 0) return exact;
+  const tags = TAGS.filter(({ id }) => TAG_SEARCH_TERMS.get(id)?.includes(key));
+  if (tags.length > 0) return MAHJONG_FACES.filter((face) => tags.some(({ id }) => face.tags.includes(id)));
+
+  const words = key.split(" ");
+  return MAHJONG_FACES.filter((face) => {
+    const terms = [...faceNames(face), ...face.tags.flatMap((id) => TAG_SEARCH_TERMS.get(id) ?? [])];
+    const known = new Set(terms.flatMap((term) => term.split(" ")));
+    return words.every(
+      (word) => known.has(word) || (Object.hasOwn(WORD_NUMBERS, word) && known.has(String(WORD_NUMBERS[word]))),
+    );
+  });
+}
+
+/** Structured filters for searching the face catalogue.
  *
- * @param text - The unknown text or encoded record to interpret.
- * @returns Every tile a text names: the one face `findFace` finds, or, for the name of a group (`winds`, `honours`, `circles`), all of its faces.
+ * @example
+ * ```ts
+ * import { findFaces, type FaceSearchOptions } from "@johnmorrisdotca/jarajara";
+ *
+ * const options: FaceSearchOptions = { tag: ["wind", "dragon"] };
+ * console.log(findFaces("", options).length);
+ * ```
+ */
+export type FaceSearchOptions = { readonly tag?: TileTagId | readonly TileTagId[] };
+
+function facesWithTags(faces: readonly TaggedMahjongFace[], tag: FaceSearchOptions["tag"]): TaggedMahjongFace[] {
+  const tags = typeof tag === "string" ? [tag] : tag;
+  return tags === undefined || tags.length === 0
+    ? [...faces]
+    : faces.filter((face) => tags.some((id) => face.tags.includes(id)));
+}
+
+/** The faces a text names, including kinds of tile in any of the catalogue's languages.
+ *
+ * @param text - An exact name, code, notation, group or words from tile names and tags. Use an empty string to filter by tag alone.
+ * @param options - One tag id or several that match any of them.
+ * @returns Exact face or group matches first, otherwise the faces matching the text by kind, in set order. An empty query without a tag gives no faces.
  * @example
  * ```ts
  * import { findFaces } from "@johnmorrisdotca/jarajara";
  *
- * console.log(findFaces("dragons"));
+ * console.log(findFaces("wind honours").map(({ code }) => code).join(""));
  * ```
  */
-export function findFaces(text: string): MahjongFace[] {
-  const one = findFace(text);
-  if (one !== null) return [one];
-  const name =
-    typeof text === "string"
-      ? text
-          .trim()
-          .toLowerCase()
-          .replace(/[-_\s]+/g, " ")
-      : "";
-  if (isTileGroup(name)) return groupFaces(name);
-  const singular: Record<string, TileGroup> = {
-    wind: "winds",
-    dragon: "dragons",
-    flower: "flowers",
-    season: "seasons",
-    honour: "honours",
-    honor: "honours",
-    honors: "honours",
-    circle: "circles",
-    character: "characters",
-    terminal: "terminals",
-    simple: "simples",
-    number: "numbers",
-  };
-  return singular[name] === undefined ? [] : groupFaces(singular[name]!);
+export function findFaces(text: string, options: FaceSearchOptions = {}): TaggedMahjongFace[] {
+  if (typeof text !== "string") return [];
+  if (text.trim() === "") return options.tag === undefined ? [] : facesWithTags(MAHJONG_FACES, options.tag);
+  return facesWithTags(facesNamed(text), options.tag);
+}
+
+/** How many matching faces carry each tag, including inherited tags.
+ *
+ * @param text - A face search query, or empty for the whole catalogue.
+ * @param options - The same optional tag filter as `findFaces`.
+ * @returns Counts by tag id, including zero counts. Each face contributes once per tag.
+ * @example
+ * ```ts
+ * import { facets } from "@johnmorrisdotca/jarajara";
+ *
+ * console.log(facets("wind honours").tags.honour);
+ * ```
+ */
+export function facets(text = "", options: FaceSearchOptions = {}): { tags: Readonly<Record<TileTagId, number>> } {
+  const faces = text.trim() === "" ? facesWithTags(MAHJONG_FACES, options.tag) : findFaces(text, options);
+  const tags = Object.fromEntries(TAGS.map(({ id }) => [id, 0])) as Record<TileTagId, number>;
+  for (const face of faces) for (const id of face.tags) tags[id] += 1;
+  return { tags };
 }
 
 /** One suit's letter in the hand notation, and which letter a face is written with. */
@@ -641,7 +720,7 @@ export function readTiles(text: string | null | undefined): string[] {
       continue;
     }
     // The name of a suit or a group is not a run of codes, however its letters spell.
-    if (word.length > 1 && (word.toLowerCase() in SUIT_WORDS_IN || findFaces(word).length > 1)) continue;
+    if (word.length > 1 && (word.toLowerCase() in SUIT_WORDS_IN || namedGroup(word) !== undefined)) continue;
     for (const letter of word) if (letter !== EMPTY_SLOT && isFaceCode(letter)) out.push(letter);
   }
   return out;
