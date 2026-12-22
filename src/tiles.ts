@@ -1,4 +1,5 @@
-import type { MahjongBonusRule, MahjongFace, MahjongSuit } from "./types.ts";
+import { tagsForFace } from "./tile-tags.ts";
+import type { MahjongBonusRule, MahjongSuit, TaggedMahjongFace } from "./types.ts";
 
 /**
  * THE SET: 144 tiles in 42 faces. Three suits of nine — characters 萬子,
@@ -40,10 +41,13 @@ export const EMPTY_SLOT = ".";
  * console.log(MAHJONG_FACES.length);
  * ```
  */
-export const MAHJONG_FACES: readonly MahjongFace[] = (() => {
-  const faces: MahjongFace[] = [];
+export const MAHJONG_FACES: readonly TaggedMahjongFace[] = (() => {
+  const faces: TaggedMahjongFace[] = [];
   for (const [suit, ranks] of SUIT_RANKS) {
-    for (let rank = 1; rank <= ranks; rank += 1) faces.push({ code: FACE_CODES[faces.length]!, suit, rank });
+    for (let rank = 1; rank <= ranks; rank += 1) {
+      const code = FACE_CODES[faces.length]!;
+      faces.push({ code, suit, rank, tags: tagsForFace(suit, code) });
+    }
   }
   return faces;
 })();
@@ -61,7 +65,7 @@ const BY_CODE = new Map(MAHJONG_FACES.map((face) => [face.code, face]));
  * console.log(faceOf("a"));
  * ```
  */
-export function faceOf(code: string): MahjongFace | null {
+export function faceOf(code: string): TaggedMahjongFace | null {
   return BY_CODE.get(code) ?? null;
 }
 

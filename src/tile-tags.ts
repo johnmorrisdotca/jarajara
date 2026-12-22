@@ -1,4 +1,5 @@
 import type { TileLanguage } from "./names.ts";
+import type { MahjongSuit } from "./types.ts";
 
 type TagLabels = Readonly<Record<TileLanguage, string>> & { readonly reading: string };
 type TagDefinition = TagLabels & {
@@ -207,3 +208,38 @@ export type TileTag = TagLabels & { readonly id: TileTagId; readonly parent?: Ti
  * ```
  */
 export const TAGS: readonly TileTag[] = TAG_DEFINITIONS.map(({ search: _search, ...tag }) => tag);
+
+const SUIT_TAGS: Readonly<Record<MahjongSuit, TileTagId>> = {
+  characters: "characters",
+  circles: "dots",
+  bamboo: "bamboo",
+  winds: "wind",
+  dragons: "dragon",
+  flowers: "flower",
+  seasons: "season",
+};
+
+const PARENT_TAGS = new Map(TAGS.map(({ id, parent }) => [id, parent]));
+
+/** The codes of the fives of characters, circles and bamboo: the tiles a set may make red.
+ *
+ * @example
+ * ```ts
+ * import { RED_FIVE_CODES } from "@johnmorrisdotca/jarajara/faces";
+ * console.log(RED_FIVE_CODES);
+ * ```
+ */
+export const RED_FIVE_CODES = ["e", "n", "w"] as const;
+
+/** Classify a catalogue face by its suit and whether it has a riichi red variant. */
+export function tagsForFace(suit: MahjongSuit, code: string): readonly TileTagId[] {
+  const tags = new Set<TileTagId>();
+  const add = (tag: TileTagId) => {
+    for (let id: TileTagId | undefined = tag; id !== undefined && !tags.has(id); id = PARENT_TAGS.get(id)) {
+      tags.add(id);
+    }
+  };
+  add(SUIT_TAGS[suit]);
+  if ((RED_FIVE_CODES as readonly string[]).includes(code)) add("red-five");
+  return [...tags].sort();
+}

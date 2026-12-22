@@ -228,6 +228,7 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
         ja: tileName(code, "ja"),
         suit: face.suit,
         rank: face.rank,
+        tags: face.tags,
         copies: copiesOf(code),
         notation: writeNotation([code]),
       };
