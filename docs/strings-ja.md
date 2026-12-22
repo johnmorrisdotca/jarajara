@@ -1,6 +1,6 @@
 # Jarajara's words, in English and Japanese
 
-Made from `src/ui/strings.ts` and `src/cliWords.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.
+Made from the source by `pnpm docs:make`. A test holds this list to the source.
 
 **The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown. The tiles' own
@@ -175,3 +175,19 @@ The usage text (`--help`) is a block of prose of its own, in `usage`, and is lef
 | `N` | summer (season) | 夏 |
 | `O` | autumn (season) | 秋 |
 | `P` | winter (season) | 冬 |
+
+## The face catalogue's tags
+
+| Tag | English | Japanese | English search words | Japanese search words |
+| --- | --- | --- | --- | --- |
+| `suited-tile` | Suited tile | 数牌 (すうぱい) | suited tiles / number tiles / numbered tiles / numbers | 数字の牌 / すーぱい / suupai |
+| `dots` | Dots | 筒子 (ぴんず) | dot / circle / circles / coins / pin | 筒 / ピン / pinzu |
+| `bamboo` | Bamboo | 索子 (そうず) | bamboos / sticks / sou | 索 / ソーズ / souzu |
+| `characters` | Characters | 萬子 (まんず) | character / craks / man / wan | 万子 / 萬 / まん / manzu |
+| `honour` | Honour | 字牌 (じはい) | honours / honor / honors | 文字の牌 / じぱい / jihai |
+| `wind` | Wind | 風牌 (かぜはい) | winds / wind honours / wind honors / direction tiles | 風の牌 / ふうはい / kazehai |
+| `dragon` | Dragon | 三元牌 (さんげんぱい) | dragons / dragon honours / dragon honors | 三元 / さんげん / sangenpai |
+| `bonus` | Bonus tile | 花牌と季節牌 (はなはいときせつはい) | bonus tiles / flowers and seasons | ボーナス牌 / ぼーなすはい |
+| `flower` | Flower | 花牌 (はなはい) | flowers / blossoms | 花 / はなぱい / hanahai |
+| `season` | Season | 季節牌 (きせつはい) | seasons / four seasons | 季節 / きせつぱい / kisetsuhai |
+| `red-five` | Red five | 赤い五 (あかいご) | red fives / red 5 / red 5s | 赤五 / あかご / 赤ウー / aka go / aka five |

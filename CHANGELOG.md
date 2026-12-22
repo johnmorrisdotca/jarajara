@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Face tags in English, Japanese, Simplified Chinese and French. Find wind honours, bonus tiles and red fives by name or tag, and count matching faces with `facets`.
+
 ## [1.10.0] - 2026-12-15
 
 ### Added

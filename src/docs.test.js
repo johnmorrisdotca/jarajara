@@ -30,6 +30,7 @@ import { AWASE_TABLE } from "./table.ts";
 import * as tableEntry from "./table-entry.ts";
 import * as tileSoundsEntry from "./tile-sounds.ts";
 import { MOST_SOUNDS_AT_ONCE } from "./tile-sounds.ts";
+import { TAG_DEFINITIONS } from "./tile-tags.ts";
 import { MAHJONG_FACES } from "./tiles.ts";
 import { STRINGS } from "./ui/strings.ts";
 import { VERSION } from "./version.ts";
@@ -447,7 +448,7 @@ describe("the README's promises", () => {
       const lines = [
         `# Jarajara's words, in English and ${name}`,
         "",
-        "Made from `src/ui/strings.ts` and `src/cliWords.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
+        "Made from the source by `pnpm docs:make`. A test holds this list to the source.",
         "",
         `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
         "open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown. The tiles' own",
@@ -479,6 +480,15 @@ describe("the README's promises", () => {
         ...setInventory().map(
           ({ face }) => `| \`${face.code}\` | ${tileName(face.code)} | ${tileName(face.code, code)} |`,
         ),
+        "",
+        "## The face catalogue's tags",
+        "",
+        `| Tag | English | ${name} | English search words | ${name} search words |`,
+        "| --- | --- | --- | --- | --- |",
+        ...TAG_DEFINITIONS.map((tag) => {
+          const label = code === "ja" ? `${tag.ja} (${tag.reading})` : tag[code];
+          return `| \`${tag.id}\` | ${cell(tag.en)} | ${cell(label)} | ${cell(tag.search.en.join(" / "))} | ${cell(tag.search[code].join(" / "))} |`;
+        }),
       ];
       const made = `${lines.join("\n")}\n`;
       if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);

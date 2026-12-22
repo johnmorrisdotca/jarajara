@@ -1,10 +1,8 @@
-// @vitest-environment happy-dom
 import { describe, expect, it } from "vitest";
 import { runCli } from "./cli.ts";
 import { RIICHI } from "./designs/riichi.ts";
 import { RIICHI_BLACK } from "./designs/riichi-black.ts";
-import "./element-define.ts";
-import type { JarajaraViewer } from "./element.ts";
+import { JarajaraViewer } from "./element.ts";
 import { RED_FIVE_CODES } from "./faces-entry.ts";
 import { faceOf, facets, findFace, findFaces, MAHJONG_FACES, readTiles, setInventory, TAGS } from "./index.ts";
 import { TAG_DEFINITIONS } from "./tile-tags.ts";
@@ -117,13 +115,18 @@ describe("face catalogue tags", () => {
   });
 
   it("finds kinds in the tile viewer and returns the same tags in command-line JSON", () => {
-    const viewer = document.createElement("jarajara-viewer") as JarajaraViewer;
+    const viewer = new JarajaraViewer();
+    let query = "";
+    viewer.setAttribute = (_attribute, value) => {
+      query = value;
+    };
+    viewer.getAttribute = () => query;
     expect(viewer.lookup("wind honours")).toBe(4);
     expect(viewer.found.join("")).toBe("BCDE");
     expect(viewer.lookup("flarblequonk")).toBe(0);
     const result = runCli(["tile", "bonus", "tiles", "--json"]);
     expect(result.code).toBe(0);
-    expect(JSON.parse(result.out)).toMatchObject({
+    expect(JSON.parse(result.out) as unknown).toMatchObject({
       tiles: findFaces("bonus tiles").map(({ code, tags }) => ({ code, tags })),
     });
   });

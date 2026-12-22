@@ -15,7 +15,8 @@ src/
 ├── element.ts        the "/element" entry: the custom element classes
 ├── element-define.ts the "/element/define" entry: defines the tags on the page
 ├── tiles.ts          the 144 tiles in 42 faces, matching, and what a pair scores
-├── names.ts          what each tile is called in English and Japanese, finding one by name, hand notation
+├── tile-tags.ts      the kinds of face, their translations and their assignments
+├── names.ts          tile names, lookup by name or kind, and hand notation
 ├── arrange.ts        sorting, grouping and mixing tiles; putting a layout's slots in order by x, y, z
 ├── layouts.ts        the five stacked layouts, Tiny to the Turtle, and every layout by size
 ├── layouts-more.ts   six more layouts, Jarajara's own: a pagoda, fortress, pyramid, bridge, butterfly and dragon
