@@ -16,13 +16,13 @@ letter so a whole layout is a string:
 
 | Letters / 文字 | Faces / 図柄 |
 | --- | --- |
-| `a`–`i` | characters 1–9<br>一萬〜九萬 |
-| `j`–`r` | circles 1–9<br>一筒〜九筒 |
-| `s`–`A` | bamboo 1–9<br>一索〜九索 |
-| `B`–`E` | east, south, west, north winds<br>風牌の東・南・西・北 |
-| `F`–`H` | red, green, white dragons<br>三元牌の中・發・白 |
-| `I`–`L` | plum, orchid, chrysanthemum, bamboo (flowers)<br>花牌の梅・蘭・菊・竹 |
-| `M`–`P` | spring, summer, autumn, winter (seasons)<br>季節牌の春・夏・秋・冬 |
+| `a`–`i` | characters 1–9 / 一萬〜九萬 |
+| `j`–`r` | circles 1–9 / 一筒〜九筒 |
+| `s`–`A` | bamboo 1–9 / 一索〜九索 |
+| `B`–`E` | east, south, west, north winds / 風牌の東・南・西・北 |
+| `F`–`H` | red, green, white dragons / 三元牌の中・發・白 |
+| `I`–`L` | plum, orchid, chrysanthemum, bamboo (flowers) / 花牌の梅・蘭・菊・竹 |
+| `M`–`P` | spring, summer, autumn, winter (seasons) / 季節牌の春・夏・秋・冬 |
 
 Two tiles match when they are the same face. The flowers and seasons match in
 one of two ways, the bonus rule: `group`, the usual, where any flower takes any
@@ -61,7 +61,7 @@ never change (itsutsu.com's kept games are made on them); the next six are
 Jarajara's own drawings of shapes anyone may draw, in `MORE_LAYOUTS`; and the
 last two are the mega layouts in `MEGA_LAYOUTS`, and `ALL_LAYOUTS` holds them all.
 
-亀は、このひとり遊びが初めて公開されたときから使われている配置です。配置のサイズは牌の枚数で表した横幅で、配置の識別子にもなっています。テスト用の小は、4組取ると空になります。`MAHJONG_LAYOUTS` には最初の5つの配置があり、itsutsu.com に保存された対局で使われるため変わりません。次の6つは、誰でも描ける形を Jarajara が独自に描いたもので、`MORE_LAYOUTS` にあります。最後の2つは大きな配置で、`MEGA_LAYOUTS` にあります。`ALL_LAYOUTS` にはすべてが入っています。
+亀は、このひとり遊びが初めて公開されたときから使われている配置です。配置のサイズは横に並ぶ牌の枚数（幅）で、配置の識別子にもなっています。テスト用の小は、4組取ると空になります。`MAHJONG_LAYOUTS` には最初の5つの配置があり、itsutsu.com に保存された対局で使われるため変わりません。次の6つは、誰でも描ける形を Jarajara が独自に描いたもので、`MORE_LAYOUTS` にあります。最後の2つは大きな配置で、`MEGA_LAYOUTS` にあります。`ALL_LAYOUTS` にはすべてが入っています。
 
 The two mega layouts are laid with more than one set of tiles. The **Wall** 長城
 is a stretch of the Great Wall: four tiles thick with a walkway along the top, a
@@ -79,7 +79,7 @@ plays its own answer out.
 
 2つの大きな配置には、牌一式を複数組使います。**長城**は万里の長城の一部です。厚さは牌4枚分で、上に通路があり、両端に見張り台、中央に5段の門楼があります。牌は288枚で2組分です。**宮殿**は、門のある壁が中庭を囲む配置です。壁の角と門の両側に塔があり、中央の大広間は6段に積み上がっています。牌は576枚で4組分です。どちらもほかの配置と同じように逆順に配るため、すべての牌を取れます。宮殿でもノートパソコンで0.1秒未満で配れます。通常のルールでは何組分の牌を使っても花牌・季節牌はそれぞれ1枚ずつなので、追加の各組のボーナス牌8枚は通常の牌4組になります。コンピューターだけの卓でも遊べ、宮殿では1手に数百分の1秒かかります。どの配置も同じ逆順の配り方で配って取り切れます。テストでは配置と難しさごとに複数のシードで配り、それぞれの解答を最後まで再生します。
 
-## Awase
+## Awase / 合わせ
 
 ```ts
 import { checkAwase, freshAwaseSeed, generateAwase } from "@johnmorrisdotca/jarajara/awase";
@@ -100,7 +100,7 @@ empty: a few thousand steps, no search, safe to run on a server.
 
 解答は文字列で書きます。各組の2つの位置は36進数（`"0a1c"`）、混ぜる操作は `*` です。`checkAwase` は配りに対して手を再生し、最後に配置が空かを確かめます。数千ステップで済み、探索しないため、サーバーで安全に実行できます。
 
-### Options and challenges / チャレンジとオプション
+### Options and challenges / オプションとチャレンジ
 
 The same deal can be played for something else. Hints, shuffles and undo can be given, limited or taken away, and seven
 challenges lay a goal and a clock over a deal. None of it changes a deal, so every one can still be cleared.
@@ -121,7 +121,7 @@ dailyAwase("2026-10-01");                                                 // tod
 The seven challenges, what each asks and the numbers behind them, are in [docs/CHALLENGES.md](../CHALLENGES.md). A run has no clock of its own: every move is given `at`, milliseconds on any clock you keep, so a run is testable and a server may replay one. `<jarajara-layout challenge="spark" timer controls>` plays them, its clock counting down.
 The challenges come from the ideas of Mah's challenge modes (see [CREDITS.md](../../CREDITS.md)); the code, the numbers and the layouts are Jarajara's own.
 
-7つのチャレンジの目標と設定値については、[docs/CHALLENGES.md](../CHALLENGES.md) をご覧ください。対局自体には時計がありません。各操作に、自分で管理する時計の時刻をミリ秒単位で `at` として渡すので、テストやサーバーでの再生ができます。`<jarajara-layout challenge="spark" timer controls>` で遊べ、時計は残り時間を表示します。チャレンジの発想は出典に記載のゲームのチャレンジモードが元になっています（[CREDITS.md](../../CREDITS.md) 参照）。コード、設定値、配置は Jarajara 独自のものです。
+7つのチャレンジの目標と設定値については、[docs/CHALLENGES.md](../CHALLENGES.md) をご覧ください。対局自体には時計がありません。各操作に、自分で管理する時計の時刻をミリ秒単位で `at` として渡すので、テストやサーバーでの再生ができます。`<jarajara-layout challenge="spark" timer controls>` で遊べ、時計は残り時間を表示します。チャレンジの発想は Mah のチャレンジモードが元になっています（[CREDITS.md](../../CREDITS.md) 参照）。コード、設定値、配置は Jarajara 独自のものです。
 
 ## Awase at a table / 卓で合わせ
 
@@ -154,7 +154,7 @@ layoutSvg(15, cells, { chosen: 12, showFree: true }); // a layout, stacked, far 
 
 The faces are a Japanese-style set in plain strokes that read at thirty pixels, drawn as strings, so they go into any page or framework. A tile is a solid block, with thickness and a shadow, in Jarajara's own design or FluffyStuff's riichi tiles; backs, cloths, mirrored views, Find and hints are options of the same calls. [docs/DRAWING.md](../DRAWING.md) describes the block, the frame, the backs and cloths, every option of `layoutSvg`, and how hints and Find work.
 
-牌の図柄は日本式で、30ピクセルでも読めるように線をすっきり描いています。文字列なので、どのページやフレームワークにも組み込めます。牌は厚みと影のある立体で、Jarajara 独自の絵柄か、クレジットにあるリーチ麻雀牌で描けます。同じ関数で、裏、卓布、反転した表示、「探す」、ヒントも指定できます。[docs/DRAWING.md](../DRAWING.md) では、牌の形、枠、裏、卓布、`layoutSvg` のすべてのオプション、ヒントと「探す」の動作を説明しています。
+牌の図柄は日本式で、30ピクセルでも読めるように線をすっきり描いています。文字列なので、どのページやフレームワークにも組み込めます。牌は厚みと影のある立体で、Jarajara 独自の絵柄か、FluffyStuff のリーチ麻雀牌で描けます。同じ関数で、裏、卓布、反転した表示、「探す」、ヒントも指定できます。[docs/DRAWING.md](../DRAWING.md) では、牌の形、枠、裏、卓布、`layoutSvg` のすべてのオプション、ヒントと「探す」の動作を説明しています。
 
 ## Elements / 要素
 
@@ -176,13 +176,13 @@ Or `import "@johnmorrisdotca/jarajara/element/define"` in a bundle; `@johnmorris
 
 | Element / 要素 | What it is / 内容 |
 | --- | --- |
-| `<jarajara-tile code="F">` | One tile, face up or down, any design and back, turned by a tap with `flip` (and `sound`); `marked`; `spin()`<br>牌1枚を、任意の絵柄や裏で表向き・裏向きにできます。`flip`（および `sound`）でタップ時に裏返せます。`marked` と `spin()` も使えます。 |
-| `<jarajara-rack tiles="…">` | Tiles lined up in front of you: `hide()`, `show()`, `toggle(tiles?)`, `sort(order?)`, `group("suit" \| "kind")`, `ungroup()`, `unsort()`, `mixUp(seed?)`, `take(tile)`, `add(tile, at?)`, `replace()`, `lift()`, `lower()`, `mark()`, `unmark()`, `spin()`; a tap raises a tile with `pick`<br>手元に牌を並べます。`hide()`、`show()`、`toggle(tiles?)`、`sort(order?)`、`group("suit" \| "kind")`、`ungroup()`、`unsort()`、`mixUp(seed?)`、`take(tile)`、`add(tile, at?)`、`replace()`、`lift()`、`lower()`、`mark()`、`unmark()`、`spin()` が使えます。`pick` を指定すると、タップで牌が持ち上がります。 |
-| `<jarajara-layout size="15">` | A game of Awase to play on a stacked layout: free tiles, pick two to take, hint, shuffle, undo, a timer, limits on hints and shuffles, the seven challenges, matching tiles ringed, and the same layout lined up sorted by x, y and z<br>積み重ねた配置で「合わせ」を遊べます。取れる牌を2枚選んで取る操作、ヒント、混ぜる、戻す、時計、ヒントと混ぜる回数の上限、7つのチャレンジがあります。同じ牌を枠で囲んだり、同じ配置を x、y、z の順に整列して表示したりもできます。 |
-| `<jarajara-table players="3">` | Awase at a table of two to four, with computers in the seats that are not people's<br>2〜4人の卓で「合わせ」を遊べます。人が座らない席にはコンピューターが入ります。 |
-| `<jarajara-viewer query="east">` | A tile looked up by its code, a name in English or Japanese, or hand notation, with what it is<br>牌をコード、英語や日本語の名前、手牌の表記で調べ、どんな牌かを表示します。 |
-| `<jarajara-group group="winds">` | A group of the set shown: a suit, `honours`, `bonus`, `terminals`, `simples`, …<br>牌一式の中から、萬子・筒子・索子のいずれかや、`honours`、`bonus`、`terminals`、`simples` などのグループを表示します。 |
-| `<jarajara-set>` | The whole set as an inventory: 42 faces and their counts, or all 144 tiles; given `tiles`, it counts what a hand holds<br>42種類の牌とそれぞれの枚数、または144枚すべてを一覧で表示します。`tiles` を渡すと手牌に含まれる牌を数えます。 |
+| `<jarajara-tile code="F">` | One tile, face up or down, any design and back, turned by a tap with `flip` (and `sound`); `marked`; `spin()` / 牌1枚を、任意の絵柄や裏で表向き・裏向きにできます。`flip`（および `sound`）でタップ時に裏返せます。`marked` と `spin()` も使えます。 |
+| `<jarajara-rack tiles="…">` | Tiles lined up in front of you: `hide()`, `show()`, `toggle(tiles?)`, `sort(order?)`, `group("suit" \| "kind")`, `ungroup()`, `unsort()`, `mixUp(seed?)`, `take(tile)`, `add(tile, at?)`, `replace()`, `lift()`, `lower()`, `mark()`, `unmark()`, `spin()`; a tap raises a tile with `pick` / 手元に牌を並べます。`hide()`、`show()`、`toggle(tiles?)`、`sort(order?)`、`group("suit" \| "kind")`、`ungroup()`、`unsort()`、`mixUp(seed?)`、`take(tile)`、`add(tile, at?)`、`replace()`、`lift()`、`lower()`、`mark()`、`unmark()`、`spin()` が使えます。`pick` を指定すると、タップで牌が持ち上がります。 |
+| `<jarajara-layout size="15">` | A game of Awase to play on a stacked layout: free tiles, pick two to take, hint, shuffle, undo, a timer, limits on hints and shuffles, the seven challenges, matching tiles ringed, and the same layout lined up sorted by x, y and z / 積み重ねた配置で「合わせ」を遊べます。取れる牌を2枚選んで取る操作、ヒント、混ぜる、戻す、時計、ヒントと混ぜる回数の上限、7つのチャレンジがあります。同じ牌を枠で囲んだり、同じ配置を x、y、z の順に整列して表示したりもできます。 |
+| `<jarajara-table players="3">` | Awase at a table of two to four, with computers in the seats that are not people's / 2〜4人の卓で「合わせ」を遊べます。人が座らない席にはコンピューターが入ります。 |
+| `<jarajara-viewer query="east">` | A tile looked up by its code, a name in English or Japanese, or hand notation, with what it is / 牌をコード、英語や日本語の名前、手牌の表記で調べ、どんな牌かを表示します。 |
+| `<jarajara-group group="winds">` | A group of the set shown: a suit, `honours`, `bonus`, `terminals`, `simples`, … / 牌一式の中から、萬子・筒子・索子のいずれかや、`honours`、`bonus`、`terminals`、`simples` などのグループを表示します。 |
+| `<jarajara-set>` | The whole set as an inventory: 42 faces and their counts, or all 144 tiles; given `tiles`, it counts what a hand holds / 42種類の牌とそれぞれの枚数、または144枚すべてを一覧で表示します。`tiles` を渡すと手牌に含まれる牌を数えます。 |
 
 Every attribute of every tag, its methods and its events are in [docs/ELEMENTS.md](../ELEMENTS.md), in a table for each tag, held to the code by a test.
 
@@ -195,7 +195,7 @@ domain, CC0), regular and black, with their own backs and the red fives; they dr
 Jarajara's own within them. Each is fetched the first time it is asked for, so a page that stays with the default never
 loads them.
 
-標準は Jarajara 独自の牌で、追加の読み込みはありません。もう1つはクレジットにあるリーチ麻雀牌（パブリックドメイン、CC0）で、通常版と黒があり、それぞれ専用の裏と赤五があります。花牌と季節牌の図柄はないため、その牌は Jarajara の絵柄のままです。各絵柄は初めて指定されたときに読み込むので、標準のままなら読み込みません。
+標準は Jarajara 独自の牌で、追加の読み込みはありません。もう1つは FluffyStuff のリーチ麻雀牌（パブリックドメイン、CC0）で、通常版と黒があり、それぞれ専用の裏と赤五があります。花牌と季節牌の図柄はないため、その牌は Jarajara の絵柄のままです。各絵柄は初めて指定されたときに読み込むので、標準のままなら読み込みません。
 
 ```html
 <jarajara-tile code="F" design="riichi"></jarajara-tile>
@@ -234,7 +234,7 @@ lowered, marked, taken out, put in, dealt), and of a board a tile chosen, a hint
 pair at a table. The recordings are `@johnmorrisdotca/jarajara/sounds`,
 tens of kilobytes as text.
 
-牌の音はクレジットにある音源集（CC0）から切り出したもので、最初に鳴らすときに読み込みます。読み込みやデコードができない場合は、ブラウザーで作る短いクリック音を使います。音を再生できない環境では、エラーを出さずに無音になります。どの要素も `sound` を指定すると音が鳴り、省くと無音です。牌や牌立ての操作（裏返す、回す、並べ替える、グループに分ける、混ぜる、持ち上げる、下ろす、印をつける、取り出す、加える、配る）のほか、盤で牌を選ぶ、ヒントを出す、組を取る、戻す、混ぜる、すべての牌を取る、卓で組を取る操作にも音があります。録音は `@johnmorrisdotca/jarajara/sounds` にあり、文字列で数十キロバイトです。
+牌の音は Kenney の Casino Audio（CC0）から切り出したもので、最初に鳴らすときに読み込みます。読み込みやデコードができない場合は、ブラウザーで作る短いクリック音を使います。音を再生できない環境では、エラーを出さずに無音になります。どの要素も `sound` を指定すると音が鳴り、省くと無音です。牌や牌立ての操作（裏返す、回す、並べ替える、グループに分ける、混ぜる、持ち上げる、下ろす、印をつける、取り出す、加える、配る）のほか、盤で牌を選ぶ、ヒントを出す、組を取る、戻す、混ぜる、すべての牌を取る、卓で組を取る操作にも音があります。録音は `@johnmorrisdotca/jarajara/sounds` にあり、文字列で数十キロバイトです。
 
 ## Looking tiles up / 牌を調べる
 

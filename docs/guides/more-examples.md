@@ -1,5 +1,5 @@
 ---
-title: More examples / さらに詳しい使用例
+title: More examples / その他の使用例
 section: how-to
 order: 11
 description: More recipes for Awase, SVG, hand notation, styling and the command line. / 合わせ、SVG、手牌の表記、見た目の設定、コマンドラインの使用例を紹介します。
@@ -218,8 +218,11 @@ Importing the main entry, `/awase` or `/table` on a server is safe: they touch n
 ### What a developer gets / 開発向けの特長
 
 - **Typed results**, with a doc comment on every export. Every function is pure and returns new values.
+
   **戻り値に型があります。** すべてのエクスポートに説明のコメントがあります。すべての関数は純粋で、新しい値を返します。
 - **No dependencies.** ES modules, an entry per concern, and `sideEffects` set so that only the define entry has an effect.
+
   **依存パッケージはありません。** ES モジュールで、用途ごとにエントリーがあり、登録用エントリーだけに副作用があるよう `sideEffects` を設定しています。
 - **Where it runs.** See [Browser support](../../README.md#browser-support--対応ブラウザー); on a server, Node 22 or later.
+
   **動作環境。** [対応ブラウザー](../../README.md#browser-support--対応ブラウザー)をご覧ください。サーバーでは Node 22 以降が必要です。

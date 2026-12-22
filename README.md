@@ -48,7 +48,7 @@ until the layout is clear. It is played at
 out of, and in [the demo](https://johnmorrisdotca.github.io/jarajara/), with
 nothing to install.
 
-Jarajara は牌を提供し、その牌で遊べます。最初のゲームは「合わせ」です。麻雀ソリティアや上海として知られるひとり遊びで、取れる牌の中から同じ組を2枚ずつ取り、配置の牌をすべて取ります。このパッケージの元になった [itsutsu.com](https://itsutsu.com/games/mahjong) と [デモ](https://johnmorrisdotca.github.io/jarajara/) で、インストールせずに遊べます。
+Jarajara は麻雀牌のパッケージで、ゲームはその牌を使って遊びます。最初のゲームは「合わせ」です。麻雀ソリティアや上海として知られるひとり遊びで、取れる牌の中から同じ組を2枚ずつ取り、配置の牌をすべて取ります。このパッケージの元になった [itsutsu.com](https://itsutsu.com/games/mahjong) と [デモ](https://johnmorrisdotca.github.io/jarajara/) で、インストールせずに遊べます。
 
 ## In 30 seconds / 30秒で試す
 
@@ -95,41 +95,56 @@ npx @johnmorrisdotca/jarajara deal --layout turtle --seed 12345
 - **Game sites and apps** that want tiles with the rules already right: a
   deal everybody plays alike from a seed, a finished game a server can check
   by playing it, and the faces drawn as text that goes into any page.
+
   **ゲームのサイトやアプリ**向けです。同じシードから全員に同じ牌を配り、サーバーで手を再生して完了した対局を確認できます。牌の図柄は、どのページにも置ける文字列として描きます。
 - **Anyone making a tile game of their own**, who wants the set, the free
   rule, the layouts and the drawing, and to write only the game.
+
   **自分で牌を使ったゲームを作る方**向けです。牌一式、取れる牌のルール、配置、描画がそろっているので、ゲームの部分だけを書けます。
 - **Pages that just want the tiles**: a tile, a rack to sort and mix, a table
   of the whole set or a tile looked up by name, as one tag each, in English or
   Japanese.
+
   **牌だけを表示したいページ**向けです。牌1枚、並べ替えたり混ぜたりできる牌立て、牌一式の一覧、名前で調べた牌を、それぞれ1つのタグで英語または日本語で表示できます。
 - **People at a terminal**, who want to deal, check or look something up without
   writing code: [the command line](#the-command-line--コマンドライン).
+
   **端末を使う方**向けです。[コマンドライン](#the-command-line--コマンドライン)から、コードを書かずに牌を配る、対局を確認する、牌を調べるといった操作ができます。
 
 ## Features / 特長
 
 - **The whole set.** 144 tiles in 42 faces, each written as one letter, so a layout is a string; names in four languages; hands written in the notation riichi players use (`123m456p`).
+
   **牌一式。** 42種類、144枚の牌があります。牌を1文字で表すので、配置は1つの文字列になります。名前は4言語に対応し、手牌はリーチ麻雀で使われる表記（`123m456p`）で書けます。
 - **Thirteen stacked layouts**, from a Dragon to a Palace of 576 tiles, each with the geometry of what lies on and beside every slot worked out once. The last two, the Wall (288 tiles) and the Palace (576), are dealt from two and four sets of tiles.
+
   **積み重ねた配置が13種類。** 龍から576枚の宮殿まであります。各位置の上や横に何があるかは一度だけ計算します。最後の2つ、長城（288枚）と宮殿（576枚）には、それぞれ2組分と4組分の牌を使います。
 - **Awase, always clearable.** A deal is laid in reverse from a seed, so every deal can be cleared, at three levels. A finished game is written as text and checked by playing it, with no search, so a server can trust it.
+
   **すべての牌を取れる「合わせ」。** シードから逆順に牌を配るので、どの配りでも、3段階のどの難しさでもすべての牌を取れます。完了した対局は文字列で書き、手を再生するだけで確認できます。探索が不要なので、サーバーで結果を確かめられます。
 - **Options, seven challenges and the day's game.** Hints, shuffles and undo given, limited or taken away; a clock and a goal laid over a deal; and `dailyAwase(date)`, the same game for everybody from the date alone.
+
   **オプション、7つのチャレンジ、今日の一局。** ヒント、混ぜる回数、戻す操作を使えるようにしたり、制限したり、なしにしたりできます。配りに時間と目標を設定でき、`dailyAwase(date)` では日付だけで全員に同じ一局が用意されます。
 - **Awase at a table** of two to four, with a computer in any seat.
+
   **卓で合わせ。** 2〜4人で遊べ、どの席にもコンピューターを入れられます。
 - **Solid tiles drawn as SVG text**, in two designs (Jarajara's own, and FluffyStuff's riichi tiles), with five backs and the family's five cloths; a layout seen from the other side, and Find, which lights every tile that matches the one you point at.
-  **立体の牌を SVG の文字列で描きます。** Jarajara 独自の牌と、末尾のクレジットにあるリーチ麻雀牌の2種類の絵柄、5種類の裏、シリーズ共通の5種類の卓布があります。配置を反対側から見たり、「探す」で指した牌と同じ牌をすべて明るくしたりできます。
+
+  **立体の牌を SVG の文字列で描きます。** Jarajara 独自の牌と、FluffyStuff のリーチ麻雀牌の2種類の絵柄、5種類の裏、シリーズ共通の5種類の卓布があります。配置を反対側から見たり、「探す」で指した牌と同じ牌をすべて明るくしたりできます。
 - **Seven custom elements**: `<jarajara-tile>`, `<jarajara-rack>`, `<jarajara-layout>`, `<jarajara-table>`, `<jarajara-viewer>`, `<jarajara-group>` and `<jarajara-set>`, with no framework needed and recipes for React, Vue, Svelte and Angular.
+
   **7つのカスタム要素。** `<jarajara-tile>`、`<jarajara-rack>`、`<jarajara-layout>`、`<jarajara-table>`、`<jarajara-viewer>`、`<jarajara-group>`、`<jarajara-set>` があります。フレームワークなしで使え、下で紹介する4つのフレームワークでの使用例もあります。
 - **Sounds, off until asked**: tile clacks, fetched the first time one plays.
+
   **音は指定するまで鳴りません。** 牌の音は、初めて鳴らすときに読み込みます。
 - **A command line** that deals, checks a solve, gives the day's game, looks tiles up and plays computers at a table.
+
   **コマンドライン。** 牌を配る、解答を確認する、今日の一局を表示する、牌を調べる、卓でコンピューター同士を対戦させる、といった操作ができます。
 - **English and Japanese** everywhere; **Chinese** and **French** in the tags and the command line.
+
   すべてが**英語と日本語**に対応し、タグとコマンドラインは**中国語**と**フランス語**にも対応しています。
 - **No dependencies**, and every function is pure: it returns new values and never changes what it was given.
+
   **依存パッケージはありません。** すべての関数は純粋です。渡された値は変えず、新しい値を返します。
 
 ### What's in it / 収録内容
@@ -208,7 +223,7 @@ Each picture is the real thing, drawn by the package's own tags and taken from [
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jarajara/main/docs/images/designs-desk-light.webp" alt="The designs panel of the demo on a desk: the choice of jarajara, riichi and riichi-black designs, the Torii layout and a rack of tiles on green felt beside the whole set of faces, and under them the code for the design and the sounds panel" width="400">
 </picture>
 <br><em><strong>Designs.</strong> Jarajara's own tiles, and FluffyStuff's riichi tiles in regular and black.</em>
-<br><em lang="ja"><strong>絵柄。</strong> Jarajara 独自の牌と、末尾のクレジットにある通常版と黒のリーチ麻雀牌です。</em>
+<br><em lang="ja"><strong>絵柄。</strong> Jarajara 独自の牌と、FluffyStuff のリーチ麻雀牌（通常版と黒）です。</em>
 </td>
 </tr>
 </table>
@@ -219,9 +234,9 @@ Each picture is the real thing, drawn by the package's own tags and taken from [
 
 ## Use it in your project / プロジェクトで使う
 
-Jarajara is four things, each usable without the others: **the rules** (the set, the layouts, free tiles, matching, dealing, Awase and the table, as plain functions over strings), **the drawing** (SVG text), **the tags** (custom elements that draw and play them in a page) and **the command line**. The table under [API](#api--api-リファレンス) says which entry holds which.
+Jarajara is four things, each usable without the others: **the rules** (the set, the layouts, free tiles, matching, dealing, Awase and the table, as plain functions over strings), **the drawing** (SVG text), **the tags** (custom elements that draw and play them in a page) and **the command line**. The [entry-point table](docs/guides/api-theming-and-limits.md#api--api-リファレンス) says which entry holds which.
 
-Jarajara は、別々に使える4つの部分から成ります。**ルール**（牌一式、配置、取れる牌、一致する牌、配り、合わせ、卓を、文字列を扱う関数として提供）、**描画**（SVG の文字列）、**タグ**（ページで描画し、遊べるカスタム要素）、**コマンドライン**です。[API](#api--api-リファレンス) の下にある表で、各エントリーの内容を確認できます。
+Jarajara は、別々に使える4つの部分から成ります。**ルール**（牌一式、配置、取れる牌、一致する牌、配り、合わせ、卓を、文字列を扱う関数として提供）、**描画**（SVG の文字列）、**タグ**（ページで描画し、遊べるカスタム要素）、**コマンドライン**です。どのエントリーに何があるかは、[エントリーの一覧](docs/guides/api-theming-and-limits.md#api--api-リファレンス)で確認できます。
 
 ### Install under another name / 別の名前でインストール
 
@@ -246,7 +261,7 @@ It is ES modules only, with its types included, and needs Node 22 or later outsi
 
 型を同梱した ES モジュール専用のパッケージです。ブラウザーの外では Node 22 以降が必要です。バンドラーを使わないページでは CDN からタグを読み込みます（`@1` はメジャーバージョンです）。
 
-### 3. A bundler, and a framework / 3. バンドラーとフレームワークを使う
+### A bundler, and a framework / バンドラーとフレームワークを使う
 
 `import "@johnmorrisdotca/jarajara/element/define"` once, in code that runs in the browser, and the seven tags are tags like any other. They draw inside a shadow root, speak through bubbling DOM events (`jarajara-take`, `jarajara-clear` and the rest, each with a `detail`), and are set by attributes, each read again when it changes.
 
@@ -317,13 +332,13 @@ In Next.js or any server-rendering framework, import the define entry from a cli
 
 React, Vue and Svelte set a **property** on a custom element that has one of the attribute's name, so `<jarajara-tile flip>` would be `tile.flip = true`. Four names are methods too (`flip` on a tile, `group` and `mark` on a rack, `undo` on a layout) and three are read-only values (`seed`, `cells` and `mirror` on a layout): assigning one sets the attribute, and the method still works, so these all do what they say in every framework. `pnpm test:frameworks` builds a page in each of the four and a plain one from the packed tarball, with a layout, a flippable tile and a listener, opens each in Chromium and WebKit, plays the layout to its end and taps the tile, and `e2e/properties.demo.mjs` holds the assignments.
 
-上の最初の3つのフレームワークは、カスタム要素に属性と同じ名前の**プロパティー**があると、それを設定します。たとえば `<jarajara-tile flip>` は `tile.flip = true` になります。そのうち4つの名前はメソッドにも使われ（牌の `flip`、牌立ての `group` と `mark`、配置の `undo`）、3つは読み取り専用の値です（配置の `seed`、`cells`、`mirror`）。代入すると属性が設定され、メソッドもそのまま使えるので、どのフレームワークでも意図どおりに動きます。`pnpm test:frameworks` は、配布用のアーカイブから4つのフレームワークと素のページに、配置、裏返せる牌、イベントリスナーを組み込みます。それぞれを2つのブラウザーエンジンで開き、最後まで遊んで牌をタップします。代入の動作は `e2e/properties.demo.mjs` で確認しています。
+React、Vue、Svelte は、カスタム要素に属性と同じ名前の**プロパティー**があると、それを設定します。たとえば `<jarajara-tile flip>` は `tile.flip = true` になります。そのうち4つの名前はメソッドにも使われ（牌の `flip`、牌立ての `group` と `mark`、配置の `undo`）、3つは読み取り専用の値です（配置の `seed`、`cells`、`mirror`）。代入すると属性が設定され、メソッドもそのまま使えるので、どのフレームワークでも意図どおりに動きます。`pnpm test:frameworks` は、配布用のアーカイブから4つのフレームワークと素のページに、配置、裏返せる牌、イベントリスナーを組み込みます。それぞれを2つのブラウザーエンジンで開き、最後まで遊んで牌をタップします。代入の動作は `e2e/properties.demo.mjs` で確認しています。
 
 ## Examples / 使用例
 
 Each example is a whole recipe: copy it and it works. The ones in TypeScript are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print. The tags have a complete reference of their own in [docs/ELEMENTS.md](docs/ELEMENTS.md).
 
-各例は、そのままコピーして動かせます。TypeScript の例は、CI でビルド済みのパッケージに対して実行しています（`pnpm test:readme`）。記載の出力は実際に表示されるものです。タグの詳しいリファレンスは [docs/ELEMENTS.md](docs/ELEMENTS.md) にあります。
+各例は、そのままコピーして動かせます。TypeScript の例は、CI でビルド済みのパッケージに対して実行しています（`pnpm test:readme`）。推測で書いた例はなく、記載の出力は実際に表示されるものです。タグの詳しいリファレンスは [docs/ELEMENTS.md](docs/ELEMENTS.md) にあります。
 
 ### A game on a page with no script of your own / 自分でスクリプトを書かずにページで遊ぶ
 
@@ -503,11 +518,12 @@ with. Its [Mahjong](https://itsutsu.com/games/mahjong) was made there, with its 
 two to four, and once the tiles and the solitaire stood alone it seemed worth sharing them. The deals and table games
 the site made before the move are made again, exactly, on every build.
 
-Jarajara は、ボードゲーム、パズル、カードゲーム、サイコロゲームを自分のペースで遊べるサイト [Itsutsu](https://itsutsu.com) のために作りました。*Itsutsu*（五つ）は日本語で「5つ」という意味で、サイトの最初のゲームである五目並べにちなんでいます。配置、配り、2〜4人の卓を備えた [Mahjong](https://itsutsu.com/games/mahjong) をそこで作り、牌とひとり遊びを切り出して使えるようになったので公開しました。切り出す前にサイトで作った配りと卓の対局は、ビルドのたびにまったく同じ形で再現されます。
+Jarajara は、ボードゲーム、パズル、カードゲーム、サイコロゲームを自分のペースで遊べるサイト [Itsutsu](https://itsutsu.com) のために作りました。*Itsutsu*（五つ）は日本語で「5つ」という意味で、サイトの最初のゲームである五目並べにちなんでいます。配置、配り、2〜4人の卓を備えた [Mahjong](https://itsutsu.com/games/mahjong) をそこで作り、牌とひとり遊びが単独で使える形になったので、公開することにしました。切り出す前にサイトで作った配りと卓の対局は、ビルドのたびにまったく同じ形で再現されます。
 
 ### Used by / 利用例
 
 - [Itsutsu](https://itsutsu.com), for its Mahjong: the tiles, the layouts, the deals, the check and the table.
+
   [Itsutsu](https://itsutsu.com) の Mahjong で、牌、配置、配り、解答の確認、卓に使っています。
 
 Using Jarajara in something? Open an *Add my project* issue and we will add you.
@@ -612,9 +628,9 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make the che
 
 ## Changes / 変更履歴
 
-See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.9.0, adds Simplified Chinese.
+See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.10.0, adds French.
 
-[CHANGELOG.md](./CHANGELOG.md) をご覧ください。直近のリリース 1.9.0 で簡体字中国語を追加しました。
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。直近のリリース 1.10.0 でフランス語を追加しました。
 
 ## Licence / ライセンス
 
@@ -622,4 +638,4 @@ MIT, © John Morris. The tile faces are drawn for this package and are under
 the same licence. The riichi designs are FluffyStuff's (public domain) and the sounds Kenney's
 (CC0): see [CREDITS.md](CREDITS.md).
 
-MIT ライセンスです。著作権者は上記のとおりです。牌の図柄はこのパッケージ用に描かれ、同じライセンスです。リーチ麻雀牌の絵柄はパブリックドメインで、音は CC0 です。それぞれの制作者は上記のとおりです。[CREDITS.md](CREDITS.md) をご覧ください。
+MIT ライセンスです（© John Morris）。牌の図柄はこのパッケージ用に描いたもので、同じライセンスです。リーチ麻雀牌の絵柄は FluffyStuff の作品（パブリックドメイン）、音は Kenney の作品（CC0）です。[CREDITS.md](CREDITS.md) をご覧ください。
