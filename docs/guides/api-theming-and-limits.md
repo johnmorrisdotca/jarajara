@@ -78,3 +78,31 @@ All of these are held by tests, and the ones with a name are exported.
 | The recordings | tens of kilobytes as text, fetched when the first sound plays | `/sounds` |
 
 Making a deal plays five deals out (see [Awase](#awase)), so a server that only checks should never make one: `checkAwase` plays only the moves it is given.
+
+## Accessibility / アクセシビリティ
+
+- **Tiles and boards are named in English, Japanese, Chinese or French.** A single tile, a rack's tiles and the viewers' tiles have a name a screen reader says ("east wind", 東), and a layout is labelled with how many tiles are left. The board's line of how the game stands ("132 tiles left · 12 pairs you can take") and its notes ("That tile is not free") are a polite live region, so a change is spoken without moving focus.
+- **A tile is not told by its picture alone.** Every suit tile and wind carries its number or letter small in the corner, for a reader who does not count dots at a glance or read 東 as east, and with `show-free` a blocked tile is washed darker, which is a second sign beside the free tile's full colour.
+- **The keyboard.** A flippable tile and a rack's tiles are keyboard controls: Tab to one, Enter or Space to turn it or pick it up, and the arrow keys to move along a rack. The buttons of a game (New deal, Undo, Hint, Shuffle, Flip) are native buttons at least 44 pixels high, and so are the demo's options.
+- **Reduced motion.** A tile turning, a rack rearranging, a spin and a pair lifting off are all skipped under `prefers-reduced-motion: reduce`.
+- **Colour and contrast.** The tiles are light objects with fixed colours, and every tile is drawn with a seam and a raised edge so that a row of tiles can be counted in every design, black ones included; the colour pairs of the felts have not been measured against WCAG contrast ratios.
+- **Sound is optional** and never the only sign of anything: off unless a page turns it on, and every move also changes the picture and the live line.
+- **Not yet: playing a layout by keyboard.** A layout's tiles are played by pointer; moving between the free tiles and choosing one is on the [Roadmap](#roadmap). A page that needs it today can call `take(a, b)` and `hint()` from its own controls, as the demo's buttons do. Touch targets inside a layout are the tiles' own size, which depends on the board's box.
+- **Not yet: Japanese read by a native reader** (see [Languages](#languages)).
+
+## Roadmap / 今後の予定
+
+Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/jarajara/issues):
+
+次の機能はまだありません。[イシュー](https://github.com/johnmorrisdotca/jarajara/issues)を歓迎します。
+
+- Playing a layout by keyboard: moving between the free tiles and choosing one.
+  キーボードで配置を遊ぶ機能です。取れる牌の間を移動して選べるようにします。
+- A board turned a quarter, and free rotation. `docs/LOOK.md` says what they would take.
+  盤を90度回したり、自由に回転させたりする機能です。必要な作業は `docs/LOOK.md` に書いてあります。
+- More layouts: [suggest one](https://github.com/johnmorrisdotca/jarajara/issues/new?template=suggest-a-layout.md).
+  配置の追加です。[新しい配置を提案できます](https://github.com/johnmorrisdotca/jarajara/issues/new?template=suggest-a-layout.md)。
+
+Left out on purpose: any account, ranking or storage. A page keeps its own games: `jarajara-take` and `jarajara-deal` hand over what is needed, `moves` is the game as text and `restore(moves)` plays it back. The first five layouts, and every deal made on them, never change.
+
+アカウント、ランキング、保存機能は意図して入れていません。対局はページ側で保存します。`jarajara-take` と `jarajara-deal` が必要な情報を渡し、`moves` が対局を文字列で表し、`restore(moves)` で再生できます。最初の5つの配置と、それらで作る配りは変わりません。

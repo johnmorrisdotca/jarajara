@@ -170,3 +170,38 @@ l  3 of circles  三筒  Circles 3, 4 in the set, written 3p
 Awase at a table of 3: Torii, medium, seed 5. 32 pairs taken, 0 shuffles.
 …
 ```
+
+## Integration notes / 組み込み方
+
+### 1. The API alone, on a server / 1. サーバーで API だけを使う
+
+```ts no-check
+import { generateAwase, checkAwase } from "@johnmorrisdotca/jarajara/awase";
+
+const { givens } = generateAwase(15, "medium", 12345);   // send `givens` to the browser; keep the seed and the answer
+checkAwase(15, givens, answerFromThePlayer);              // { ok: true } or { ok: false, reason, code }, with no search
+```
+
+Importing the main entry, `/awase` or `/table` on a server is safe: they touch no page. So are `/faces` (it makes strings) and `/element` (the classes extend nothing where there is no page).
+
+メインエントリー、`/awase`、`/table` はページに触れないので、サーバーでも安全に読み込めます。文字列を作る `/faces` や、ページがなければ何も継承しないクラスを持つ `/element` も同じです。
+
+### 2. One tag, no bundler / 2. バンドラーなしでタグを使う
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/jarajara@1/dist/element-define.js"></script>
+<jarajara-tile code="east" size="large" flip></jarajara-tile>
+<jarajara-layout id="game" size="15" controls></jarajara-layout>
+<script>
+  document.getElementById("game").addEventListener("jarajara-clear", (event) => console.log(event.detail.moves));
+</script>
+```
+
+### What a developer gets / 開発向けの特長
+
+- **Typed results**, with a doc comment on every export. Every function is pure and returns new values.
+  **戻り値に型があります。** すべてのエクスポートに説明のコメントがあります。すべての関数は純粋で、新しい値を返します。
+- **No dependencies.** ES modules, an entry per concern, and `sideEffects` set so that only the define entry has an effect.
+  **依存パッケージはありません。** ES モジュールで、用途ごとにエントリーがあり、登録用エントリーだけに副作用があるよう `sideEffects` を設定しています。
+- **Where it runs.** See [Browser support](#browser-support); on a server, Node 22 or later.
+  **動作環境。** [対応ブラウザー](#browser-support)をご覧ください。サーバーでは Node 22 以降が必要です。

@@ -5,6 +5,8 @@
 <p align="center"><strong>Mahjong tiles for JavaScript and TypeScript.</strong><br>
 The 144-tile set in 42 faces, drawn as SVG, with backs and cloths; custom elements for one tile, a rack, a layout to play, a table and viewers of the set; the stacked layouts tile games are played on; which tiles are free, which match, dealing and shuffling; a game written as text; Awase, the matching solitaire, alone or at a table of two to four with a computer player; and a command line. Seeded, and every deal can be cleared. No dependencies.</p>
 
+<p align="center" lang="ja"><strong>JavaScript と TypeScript で使える麻雀牌です。</strong><br>42種類、144枚の牌を、裏や卓布とともに SVG で描きます。牌1枚、牌立て、遊べる配置、卓、牌の一覧を表示するカスタム要素があります。牌を積み重ねた配置、取れる牌と一致する牌の判定、牌を配る・混ぜる機能、対局の文字列での記録もそろっています。組を取るひとり遊び「合わせ」は、ひとりでも、コンピューターが加わる2〜4人の卓でも遊べます。コマンドラインもあります。シードを使い、どの配りもすべての牌を取れます。依存パッケージはありません。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/jarajara/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/jarajara/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/jarajara"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/jarajara?color=2f5d4a"></a>
@@ -25,6 +27,7 @@ The 144-tile set in 42 faces, drawn as SVG, with backs and cloths; custom elemen
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jarajara/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, in English: the page header with the language chooser, the Docs and API reference links, five cloth patches and the Help switch, Awase on the Turtle, a layout of 144 solid mahjong tiles stacked five layers high, centred in a frame on a green cloth with six pairs already taken, the line 132 tiles left and 12 pairs you can take, the New deal, Undo, Hint, Shuffle and Flip buttons, and the layout, challenge and level options under it" width="600">
 </picture>
 <br><em>The demo on a desk: Awase on the Turtle, six pairs taken.</em>
+<br><em lang="ja">デスクトップで見るデモです。亀の配置で「合わせ」を遊び、6組取ったところです。</em>
 </td>
 <td align="center" valign="top">
 <picture>
@@ -32,6 +35,7 @@ The 144-tile set in 42 faces, drawn as SVG, with backs and cloths; custom elemen
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jarajara/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, in Japanese: Awase on Fuji with the free tiles lit and the blocked ones washed, the line 残り84枚・取れる組11, the buttons 新しく配る, 戻す, ヒント, 混ぜる and 反転, and under them the layout and challenge choices in Japanese" width="190">
 </picture>
 <br><em>On a phone, in Japanese, in the device's light or dark.</em>
+<br><em lang="ja">スマートフォンで見る日本語のデモです。端末の明るい表示と暗い表示に対応しています。</em>
 </td>
 </tr>
 </table>
@@ -43,6 +47,8 @@ until the layout is clear. It is played at
 [itsutsu.com](https://itsutsu.com/games/mahjong), which this package was taken
 out of, and in [the demo](https://johnmorrisdotca.github.io/jarajara/), with
 nothing to install.
+
+Jarajara は牌を提供し、その牌で遊べます。最初のゲームは「合わせ」です。麻雀ソリティアや上海として知られるひとり遊びで、取れる牌の中から同じ組を2枚ずつ取り、配置の牌をすべて取ります。このパッケージの元になった [itsutsu.com](https://itsutsu.com/games/mahjong) と [デモ](https://johnmorrisdotca.github.io/jarajara/) で、インストールせずに遊べます。
 
 ## In 30 seconds / 30秒で試す
 
@@ -69,12 +75,16 @@ checkAwase(15, deal.givens, deal.solution);        // { ok: true }: the deal's o
 
 And in a page, a game to play, with nothing else to set up:
 
+ページに置けば、ほかの準備なしで遊べます。
+
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/jarajara@1/dist/element-define.js"></script>
 <jarajara-layout size="15" level="medium" seed="12345" controls timer cloth="green"></jarajara-layout>
 ```
 
 Or from a terminal, with no code at all:
+
+コードを書かずに、端末からも使えます。
 
 ```sh
 npx @johnmorrisdotca/jarajara deal --layout turtle --seed 12345
@@ -85,31 +95,48 @@ npx @johnmorrisdotca/jarajara deal --layout turtle --seed 12345
 - **Game sites and apps** that want tiles with the rules already right: a
   deal everybody plays alike from a seed, a finished game a server can check
   by playing it, and the faces drawn as text that goes into any page.
+  **ゲームのサイトやアプリ**向けです。同じシードから全員に同じ牌を配り、サーバーで手を再生して完了した対局を確認できます。牌の図柄は、どのページにも置ける文字列として描きます。
 - **Anyone making a tile game of their own**, who wants the set, the free
   rule, the layouts and the drawing, and to write only the game.
+  **自分で牌を使ったゲームを作る方**向けです。牌一式、取れる牌のルール、配置、描画がそろっているので、ゲームの部分だけを書けます。
 - **Pages that just want the tiles**: a tile, a rack to sort and mix, a table
   of the whole set or a tile looked up by name, as one tag each, in English or
   Japanese.
+  **牌だけを表示したいページ**向けです。牌1枚、並べ替えたり混ぜたりできる牌立て、牌一式の一覧、名前で調べた牌を、それぞれ1つのタグで英語または日本語で表示できます。
 - **People at a terminal**, who want to deal, check or look something up without
   writing code: [the command line](#the-command-line).
+  **端末を使う方**向けです。[コマンドライン](#the-command-line)から、コードを書かずに牌を配る、対局を確認する、牌を調べるといった操作ができます。
 
 ## Features / 特長
 
 - **The whole set.** 144 tiles in 42 faces, each written as one letter, so a layout is a string; names in four languages; hands written in the notation riichi players use (`123m456p`).
+  **牌一式。** 42種類、144枚の牌があります。牌を1文字で表すので、配置は1つの文字列になります。名前は4言語に対応し、手牌はリーチ麻雀で使われる表記（`123m456p`）で書けます。
 - **Thirteen stacked layouts**, from a Dragon to a Palace of 576 tiles, each with the geometry of what lies on and beside every slot worked out once. The last two, the Wall (288 tiles) and the Palace (576), are dealt from two and four sets of tiles.
+  **積み重ねた配置が13種類。** 龍から576枚の宮殿まであります。各位置の上や横に何があるかは一度だけ計算します。最後の2つ、長城（288枚）と宮殿（576枚）には、それぞれ2組分と4組分の牌を使います。
 - **Awase, always clearable.** A deal is laid in reverse from a seed, so every deal can be cleared, at three levels. A finished game is written as text and checked by playing it, with no search, so a server can trust it.
+  **すべての牌を取れる「合わせ」。** シードから逆順に牌を配るので、どの配りでも、3段階のどの難しさでもすべての牌を取れます。完了した対局は文字列で書き、手を再生するだけで確認できます。探索が不要なので、サーバーで結果を確かめられます。
 - **Options, seven challenges and the day's game.** Hints, shuffles and undo given, limited or taken away; a clock and a goal laid over a deal; and `dailyAwase(date)`, the same game for everybody from the date alone.
+  **オプション、7つのチャレンジ、今日の一局。** ヒント、混ぜる回数、戻す操作を使えるようにしたり、制限したり、なしにしたりできます。配りに時間と目標を設定でき、`dailyAwase(date)` では日付だけで全員に同じ一局が用意されます。
 - **Awase at a table** of two to four, with a computer in any seat.
+  **卓で合わせ。** 2〜4人で遊べ、どの席にもコンピューターを入れられます。
 - **Solid tiles drawn as SVG text**, in two designs (Jarajara's own, and FluffyStuff's riichi tiles), with five backs and the family's five cloths; a layout seen from the other side, and Find, which lights every tile that matches the one you point at.
+  **立体の牌を SVG の文字列で描きます。** Jarajara 独自の牌と、末尾のクレジットにあるリーチ麻雀牌の2種類の絵柄、5種類の裏、シリーズ共通の5種類の卓布があります。配置を反対側から見たり、「探す」で指した牌と同じ牌をすべて明るくしたりできます。
 - **Seven custom elements**: `<jarajara-tile>`, `<jarajara-rack>`, `<jarajara-layout>`, `<jarajara-table>`, `<jarajara-viewer>`, `<jarajara-group>` and `<jarajara-set>`, with no framework needed and recipes for React, Vue, Svelte and Angular.
+  **7つのカスタム要素。** `<jarajara-tile>`、`<jarajara-rack>`、`<jarajara-layout>`、`<jarajara-table>`、`<jarajara-viewer>`、`<jarajara-group>`、`<jarajara-set>` があります。フレームワークなしで使え、下で紹介する4つのフレームワークでの使用例もあります。
 - **Sounds, off until asked**: tile clacks, fetched the first time one plays.
+  **音は指定するまで鳴りません。** 牌の音は、初めて鳴らすときに読み込みます。
 - **A command line** that deals, checks a solve, gives the day's game, looks tiles up and plays computers at a table.
+  **コマンドライン。** 牌を配る、解答を確認する、今日の一局を表示する、牌を調べる、卓でコンピューター同士を対戦させる、といった操作ができます。
 - **English and Japanese** everywhere; **Chinese** and **French** in the tags and the command line.
+  すべてが**英語と日本語**に対応し、タグとコマンドラインは**中国語**と**フランス語**にも対応しています。
 - **No dependencies**, and every function is pure: it returns new values and never changes what it was given.
+  **依存パッケージはありません。** すべての関数は純粋です。渡された値は変えず、新しい値を返します。
 
 ### What's in it / 収録内容
 
 Each picture is the real thing, drawn by the package's own tags and taken from [the demo](https://johnmorrisdotca.github.io/jarajara/) with `pnpm screenshots:readme`, in light and dark. The deal is the same seed every time.
+
+どの画像も、このパッケージのタグによる実際の表示を、`pnpm screenshots:readme` で[デモ](https://johnmorrisdotca.github.io/jarajara/)から撮ったものです。明るい表示と暗い表示があり、毎回同じシードで牌を配っています。
 
 <table>
 <tr>
@@ -119,6 +146,7 @@ Each picture is the real thing, drawn by the package's own tags and taken from [
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jarajara/main/docs/images/awase-desk-light.webp" alt="Awase on the Turtle on a desk, with the free tiles lit: a layout of solid ivory mahjong tiles with numerals, dots, bamboo, winds, dragons, flowers and seasons stacked five layers high on a green felt, the line 132 tiles left and 12 pairs you can take, the clock at 0:00, and the New deal, Undo, Hint, Shuffle and Flip buttons" width="400">
 </picture>
 <br><em><strong>Awase.</strong> Take two matching free tiles at a time until the layout is clear; every deal can be cleared.</em>
+<br><em lang="ja"><strong>合わせ。</strong> 取れる牌の中から同じ組を2枚ずつ取って、配置を空にします。どの配りもすべての牌を取れます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -126,6 +154,7 @@ Each picture is the real thing, drawn by the package's own tags and taken from [
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jarajara/main/docs/images/challenge-desk-light.webp" alt="The Spark challenge on the Torii on a desk: the gate-shaped layout of tiles with one tile ringed in gold, the line 58 tiles left and 9 pairs you can take, the line The spark is on south wind, the clock counting down from 3:00, and the New deal, Undo, Hint, Shuffle and Flip buttons" width="400">
 </picture>
 <br><em><strong>The challenges.</strong> Seven goals and clocks laid over a deal: here the spark must be passed on before time runs out.</em>
+<br><em lang="ja"><strong>チャレンジ。</strong> 配りに重ねる7つの目標と制限時間です。この例では、時間内に火花を移します。</em>
 </td>
 </tr>
 <tr>
@@ -135,6 +164,7 @@ Each picture is the real thing, drawn by the package's own tags and taken from [
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jarajara/main/docs/images/tiles-desk-light.webp" alt="The One tile panel of the demo on a desk: a box to pick a tile (east wind), a design (jarajara) and a back, the size buttons Small, Medium and Large with Large chosen, one large east wind tile on green felt, the code that makes it, and beside it The backs panel with jade, bamboo, blue, red, ink and riichi backs to choose from" width="400">
 </picture>
 <br><em><strong>One tile.</strong> Any tile, face up or down, in any design and back, turned by a tap.</em>
+<br><em lang="ja"><strong>牌1枚。</strong> どの牌でも、絵柄や裏を選んで表向き・裏向きで表示し、タップで裏返せます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -142,6 +172,7 @@ Each picture is the real thing, drawn by the package's own tags and taken from [
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jarajara/main/docs/images/rack-desk-light.webp" alt="The rack panel of the demo on a desk: a row of fourteen tiles in front of you on green felt, sorted and grouped by suit with gaps between the characters, circles, bamboo and honours, above rows of buttons to hide and show, turn, sort, group, take and add tiles, mark and spin them" width="400">
 </picture>
 <br><em><strong>A rack.</strong> A hand in front of you, to sort, group, mix, raise and mark.</em>
+<br><em lang="ja"><strong>牌立て。</strong> 手元に並べた手牌を並べ替え、グループに分け、混ぜ、持ち上げ、印をつけられます。</em>
 </td>
 </tr>
 <tr>
@@ -151,6 +182,7 @@ Each picture is the real thing, drawn by the package's own tags and taken from [
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jarajara/main/docs/images/set-desk-light.webp" alt="The set panel of the demo on a desk: a tile looked up by name, east wind with its code, suit, rank, copies in the set and points, a group of the four winds, and the whole set as an inventory of the 42 faces with how many of each, on green felt" width="400">
 </picture>
 <br><em><strong>The whole set.</strong> Look a tile up, show a group, or count the 42 faces and their copies.</em>
+<br><em lang="ja"><strong>牌一式。</strong> 牌を調べ、グループを表示し、42種類の図柄とそれぞれの枚数を確かめられます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -158,6 +190,7 @@ Each picture is the real thing, drawn by the package's own tags and taken from [
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jarajara/main/docs/images/layouts-desk-light.webp" alt="The layouts panel of the demo on a desk: small pictures of all thirteen layouts (Tiny, Torii, Fuji, Castle, Turtle, Pagoda, Fortress, Pyramid, Bridge, Butterfly, Dragon, Wall and Palace) with their tile counts, and under them one layout lined up as a grid of tiles sorted by layer" width="400">
 </picture>
 <br><em><strong>Thirteen layouts.</strong> From eight tiles to the Palace of 576, each with the geometry of what lies on and beside every slot.</em>
+<br><em lang="ja"><strong>13種類の配置。</strong> 8枚の配置から576枚の宮殿まであり、どの配置でも各位置の上や横に何があるかが決まっています。</em>
 </td>
 </tr>
 <tr>
@@ -167,6 +200,7 @@ Each picture is the real thing, drawn by the package's own tags and taken from [
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jarajara/main/docs/images/table-desk-light.webp" alt="The table panel of the demo on a desk: a choice of two, three or four players, and a table on green felt with the Torii layout, a header showing East and Computer 1 with their scores, and the line East, take a pair" width="400">
 </picture>
 <br><em><strong>A table.</strong> Awase for two to four, with a computer in any seat that is not a person's.</em>
+<br><em lang="ja"><strong>卓。</strong> 2〜4人用の「合わせ」です。人が座らない席にはコンピューターが入ります。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -174,15 +208,20 @@ Each picture is the real thing, drawn by the package's own tags and taken from [
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/jarajara/main/docs/images/designs-desk-light.webp" alt="The designs panel of the demo on a desk: the choice of jarajara, riichi and riichi-black designs, the Torii layout and a rack of tiles on green felt beside the whole set of faces, and under them the code for the design and the sounds panel" width="400">
 </picture>
 <br><em><strong>Designs.</strong> Jarajara's own tiles, and FluffyStuff's riichi tiles in regular and black.</em>
+<br><em lang="ja"><strong>絵柄。</strong> Jarajara 独自の牌と、末尾のクレジットにある通常版と黒のリーチ麻雀牌です。</em>
 </td>
 </tr>
 </table>
 
 [Rack builder and iframe guide](docs/ELEMENTS.md#embed-a-rack).
 
+[牌立てビルダーと iframe のガイド](docs/ELEMENTS.md#embed-a-rack)。
+
 ## Use it in your project / プロジェクトで使う
 
 Jarajara is four things, each usable without the others: **the rules** (the set, the layouts, free tiles, matching, dealing, Awase and the table, as plain functions over strings), **the drawing** (SVG text), **the tags** (custom elements that draw and play them in a page) and **the command line**. The table under [API](#api) says which entry holds which.
+
+Jarajara は、別々に使える4つの部分から成ります。**ルール**（牌一式、配置、取れる牌、一致する牌、配り、合わせ、卓を、文字列を扱う関数として提供）、**描画**（SVG の文字列）、**タグ**（ページで描画し、遊べるカスタム要素）、**コマンドライン**です。[API](#api) の下にある表で、各エントリーの内容を確認できます。
 
 ### Install under another name / 別の名前でインストール
 
@@ -205,31 +244,13 @@ yarn add @johnmorrisdotca/jarajara
 
 It is ES modules only, with its types included, and needs Node 22 or later outside a browser. A page with no bundler loads the tags from a CDN (`@1` is the major version).
 
-### 1. The API alone, on a server / 1. サーバーで API だけを使う
-
-```ts no-check
-import { generateAwase, checkAwase } from "@johnmorrisdotca/jarajara/awase";
-
-const { givens } = generateAwase(15, "medium", 12345);   // send `givens` to the browser; keep the seed and the answer
-checkAwase(15, givens, answerFromThePlayer);              // { ok: true } or { ok: false, reason, code }, with no search
-```
-
-Importing the main entry, `/awase` or `/table` on a server is safe: they touch no page. So are `/faces` (it makes strings) and `/element` (the classes extend nothing where there is no page).
-
-### 2. One tag, no bundler / 2. バンドラーなしでタグを使う
-
-```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/jarajara@1/dist/element-define.js"></script>
-<jarajara-tile code="east" size="large" flip></jarajara-tile>
-<jarajara-layout id="game" size="15" controls></jarajara-layout>
-<script>
-  document.getElementById("game").addEventListener("jarajara-clear", (event) => console.log(event.detail.moves));
-</script>
-```
+型を同梱した ES モジュール専用のパッケージです。ブラウザーの外では Node 22 以降が必要です。バンドラーを使わないページでは CDN からタグを読み込みます（`@1` はメジャーバージョンです）。
 
 ### 3. A bundler, and a framework / 3. バンドラーとフレームワークを使う
 
 `import "@johnmorrisdotca/jarajara/element/define"` once, in code that runs in the browser, and the seven tags are tags like any other. They draw inside a shadow root, speak through bubbling DOM events (`jarajara-take`, `jarajara-clear` and the rest, each with a `detail`), and are set by attributes, each read again when it changes.
+
+ブラウザーで動くコードで `import "@johnmorrisdotca/jarajara/element/define"` を一度実行すると、7つのタグをほかのタグと同じように使えます。タグはシャドウルート内に描画し、バブリングする DOM イベント（`jarajara-take`、`jarajara-clear` など。どれにも `detail` があります）で通知します。設定には属性を使い、属性が変わるたびに読み直します。
 
 ```jsx
 // React 19
@@ -292,21 +313,23 @@ export class Game {
 
 In Next.js or any server-rendering framework, import the define entry from a client component, so the tags are defined in the browser.
 
+サーバー側でレンダリングするフレームワークを使うときは、クライアントコンポーネントから登録用エントリーを読み込み、ブラウザーでタグが定義されるようにします。
+
 React, Vue and Svelte set a **property** on a custom element that has one of the attribute's name, so `<jarajara-tile flip>` would be `tile.flip = true`. Four names are methods too (`flip` on a tile, `group` and `mark` on a rack, `undo` on a layout) and three are read-only values (`seed`, `cells` and `mirror` on a layout): assigning one sets the attribute, and the method still works, so these all do what they say in every framework. `pnpm test:frameworks` builds a page in each of the four and a plain one from the packed tarball, with a layout, a flippable tile and a listener, opens each in Chromium and WebKit, plays the layout to its end and taps the tile, and `e2e/properties.demo.mjs` holds the assignments.
 
-### What a developer gets / 開発向けの特長
-
-- **Typed results**, with a doc comment on every export. Every function is pure and returns new values.
-- **No dependencies.** ES modules, an entry per concern, and `sideEffects` set so that only the define entry has an effect.
-- **Where it runs.** See [Browser support](#browser-support); on a server, Node 22 or later.
+上の最初の3つのフレームワークは、カスタム要素に属性と同じ名前の**プロパティー**があると、それを設定します。たとえば `<jarajara-tile flip>` は `tile.flip = true` になります。そのうち4つの名前はメソッドにも使われ（牌の `flip`、牌立ての `group` と `mark`、配置の `undo`）、3つは読み取り専用の値です（配置の `seed`、`cells`、`mirror`）。代入すると属性が設定され、メソッドもそのまま使えるので、どのフレームワークでも意図どおりに動きます。`pnpm test:frameworks` は、配布用のアーカイブから4つのフレームワークと素のページに、配置、裏返せる牌、イベントリスナーを組み込みます。それぞれを2つのブラウザーエンジンで開き、最後まで遊んで牌をタップします。代入の動作は `e2e/properties.demo.mjs` で確認しています。
 
 ## Examples / 使用例
 
 Each example is a whole recipe: copy it and it works. The ones in TypeScript are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print. The tags have a complete reference of their own in [docs/ELEMENTS.md](docs/ELEMENTS.md).
 
+各例は、そのままコピーして動かせます。TypeScript の例は、CI でビルド済みのパッケージに対して実行しています（`pnpm test:readme`）。記載の出力は実際に表示されるものです。タグの詳しいリファレンスは [docs/ELEMENTS.md](docs/ELEMENTS.md) にあります。
+
 ### A game on a page with no script of your own / 自分でスクリプトを書かずにページで遊ぶ
 
 Save this as a file and open it: the Turtle, dealt from a seed, with the buttons, the clock and the line that says how the game stands. The tags are defined when the module is imported, and `@1` is the major version.
+
+ファイルとして保存して開くと、シードから配った亀の配置に、ボタン、時計、進み具合が表示されます。モジュールを読み込むとタグが定義されます。`@1` はメジャーバージョンです。
 
 ```html
 <!doctype html>
@@ -325,6 +348,8 @@ Save this as a file and open it: the Turtle, dealt from a seed, with the buttons
 ### Deal on a server, and check what comes back / サーバーで配ってプレイヤーの手を確認する
 
 The server makes a deal, sends the tiles to the browser and keeps the answer. When the player sends a finished game, `checkAwase` plays it on the deal in a few thousand steps, with no search, and says whether it clears the layout and, if not, why.
+
+サーバーは牌を配り、ブラウザーに牌を送り、解答を手元に残します。プレイヤーが完了した対局を送ると、`checkAwase` は探索せずに数千ステップでその手を再生します。すべての牌を取れたか、取れなかった場合はその理由を返します。
 
 ```ts
 import { checkAwase, generateAwase } from "@johnmorrisdotca/jarajara/awase";
@@ -347,6 +372,8 @@ LssIdCCd 0704060500030102
 
 Tiles are found by a code, a name in English or Japanese, or the notation riichi players write hands in, and a hand is written back the same way.
 
+コード、英語や日本語の名前、リーチ麻雀で使う手牌の表記で、牌を調べられます。手牌も同じ表記で書き出せます。
+
 ```ts
 import { findFace, readTiles, setInventory, tileName, writeNotation } from "@johnmorrisdotca/jarajara";
 
@@ -365,6 +392,8 @@ l l F
 
 A rack lines tiles up in front of you. Give it a hand in notation, let a tap pick tiles up, and call its methods; each answers a promise that settles when the tiles have stopped moving.
 
+牌立ては手元に牌を並べます。手牌を表記で渡し、タップで牌を持ち上げたり、メソッドを呼んだりできます。各メソッドが返す Promise は、牌の動きが止まると処理が完了します。
+
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/jarajara@1/dist/element-define.js"></script>
 <jarajara-rack id="hand" tiles="234m567p3456s11z77z" pick capacity="14" cloth="green"></jarajara-rack>
@@ -379,6 +408,19 @@ See [more examples](docs/guides/more-examples.md).
 
 [その他の使用例](docs/guides/more-examples.md)をご覧ください。
 
+## Guides / ガイド
+
+| Guide / ガイド | What it covers / 内容 |
+| --- | --- |
+| [Getting started / はじめに](docs/guides/getting-started.md) | Installation and the first seeded deal.<br>インストールと、シードを使った最初の配りを説明します。 |
+| [More examples / その他の使用例](docs/guides/more-examples.md) | Integration notes and recipes for Awase, SVG, hands, styling and the terminal.<br>組み込み方と、合わせ、SVG、手牌、見た目の設定、端末で使える例です。 |
+| [Tiles, rules and elements / 牌・ルール・要素](docs/guides/tiles-and-rules.md) | The set, stacked layouts, scoring, drawing, custom elements, designs and sounds.<br>牌一式、積み重ねた配置、得点、描画、カスタム要素、絵柄、音を説明します。 |
+| [Solo play / ひとり遊び](docs/guides/play-awase.md) · [Shared table / 対戦卓](docs/guides/shared-table.md) | Challenges and scoring at a table for two to four.<br>チャレンジと2〜4人の卓での得点を説明します。 |
+| [Hands / 手牌](docs/guides/names-and-racks.md) · [Drawing / 描画](docs/guides/draw-and-designs.md) · [Embedding / 埋め込み](docs/guides/embed-and-sounds.md) | Notation, sorting, design selection, elements and sounds.<br>表記、並べ替え、絵柄の選択、要素、音を説明します。 |
+| [Stacked layouts / 積み重ねた配置](docs/guides/stacked-layouts.md) · [Records and seeds / 記録とシード](docs/guides/records-and-seeds.md) | Tile coordinates, replay and reproducible deals.<br>牌の座標、記録の再生、再現できる配りを説明します。 |
+| [API, theming and limits / API・見た目の設定・上限と範囲](docs/guides/api-theming-and-limits.md) | Entries, style properties, limits and accessibility.<br>エントリー、見た目の設定、上限と範囲、アクセシビリティをまとめています。 |
+| [Troubleshooting / 問題の確認](docs/guides/troubleshooting.md) · [Upgrading / 更新](docs/guides/upgrading.md) | Common problems, compatibility and migration.<br>よくある問題、互換性、移行について説明します。 |
+
 ## The command line / コマンドライン
 
 ```sh
@@ -387,9 +429,13 @@ npx @johnmorrisdotca/jarajara --help       # or: npm install -g @johnmorrisdotca
 
 For a terminal, a script or a teacher's handout: the same deals, checks and tiles as the functions, with nothing to write. Every deal comes from its seed, so the same command prints the same tiles on every machine. It has six commands: `layouts`, `deal`, `daily`, `check`, `play` and `tile`; and it speaks English, Japanese, Chinese and French. [docs/COMMAND-LINE.md](docs/COMMAND-LINE.md) shows each command's output and lists every command and option.
 
+端末、スクリプト、授業の配布資料で使えます。コードを書かずに、関数と同じ配り、確認、牌が使えます。どの配りもシードから作るので、同じコマンドはどのマシンでも同じ牌を表示します。コマンドは `layouts`、`deal`、`daily`、`check`、`play`、`tile` の6つで、英語、日本語、中国語、フランス語に対応しています。[docs/COMMAND-LINE.md](docs/COMMAND-LINE.md) では、各コマンドの出力例と、すべてのコマンドとオプションを確認できます。
+
 ## API / API リファレンス
 
 The [documentation](https://johnmorrisdotca.github.io/jarajara/docs/) includes bilingual guides, local search, signatures, parameters, return values and checked examples, built from source by `pnpm docs:site`. The [API index](https://johnmorrisdotca.github.io/jarajara/api.html) preserves export anchors.
+
+[ドキュメント](https://johnmorrisdotca.github.io/jarajara/docs/)には、2言語のガイド、ローカル検索、シグネチャ、引数、戻り値、動作を確認した例があります。`pnpm docs:site` でソースから作ります。[API の索引](https://johnmorrisdotca.github.io/jarajara/api.html)では、エクスポートへのアンカーが保たれます。
 
 See [the entry-point table](docs/guides/api-theming-and-limits.md#api--api-リファレンス).
 
@@ -409,36 +455,33 @@ See [the supported ranges for layouts, seeds, moves and sounds](docs/guides/api-
 
 ## Accessibility / アクセシビリティ
 
-- **Tiles and boards are named in English, Japanese, Chinese or French.** A single tile, a rack's tiles and the viewers' tiles have a name a screen reader says ("east wind", 東), and a layout is labelled with how many tiles are left. The board's line of how the game stands ("132 tiles left · 12 pairs you can take") and its notes ("That tile is not free") are a polite live region, so a change is spoken without moving focus.
-- **A tile is not told by its picture alone.** Every suit tile and wind carries its number or letter small in the corner, for a reader who does not count dots at a glance or read 東 as east, and with `show-free` a blocked tile is washed darker, which is a second sign beside the free tile's full colour.
-- **The keyboard.** A flippable tile and a rack's tiles are keyboard controls: Tab to one, Enter or Space to turn it or pick it up, and the arrow keys to move along a rack. The buttons of a game (New deal, Undo, Hint, Shuffle, Flip) are native buttons at least 44 pixels high, and so are the demo's options.
-- **Reduced motion.** A tile turning, a rack rearranging, a spin and a pair lifting off are all skipped under `prefers-reduced-motion: reduce`.
-- **Colour and contrast.** The tiles are light objects with fixed colours, and every tile is drawn with a seam and a raised edge so that a row of tiles can be counted in every design, black ones included; the colour pairs of the felts have not been measured against WCAG contrast ratios.
-- **Sound is optional** and never the only sign of anything: off unless a page turns it on, and every move also changes the picture and the live line.
-- **Not yet: playing a layout by keyboard.** A layout's tiles are played by pointer; moving between the free tiles and choosing one is on the [Roadmap](#roadmap). A page that needs it today can call `take(a, b)` and `hint()` from its own controls, as the demo's buttons do. Touch targets inside a layout are the tiles' own size, which depends on the board's box.
-- **Not yet: Japanese read by a native reader** (see [Languages](#languages)).
+See [keyboard controls, reduced motion, colour and sound](docs/guides/api-theming-and-limits.md#accessibility--アクセシビリティ).
+
+[キーボード操作、動きを減らす設定、色、音の説明](docs/guides/api-theming-and-limits.md#accessibility--アクセシビリティ)をご覧ください。
 
 ## Browser support / 対応ブラウザー
 
 The browser requirements, tested engines and server-safe entry points are detailed in [Browser support](docs/browser-support.md).
 
+ブラウザーの要件、動作を確認したエンジン、サーバーで安全に使えるエントリーは、[対応ブラウザー](docs/browser-support.md)に詳しく記載しています。
+
 ## Languages / 対応言語
 
 English, Japanese, Chinese (`zh`) and French (`fr`). A tag speaks its own `lang`, or the nearest one above it, or the page's, and follows the page's language when it changes. The words of the tags are `STRINGS` (in `@johnmorrisdotca/jarajara/element`), the tiles' names are `faceWords` and `faceWordsJa` (`tileName(code, language)`), and the command line has its own words in `src/cliWords.ts`. **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every string of the tags and the command line is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md), made from the source by `pnpm docs:make` and held by a test, Chinese in [docs/strings-zh.md](./docs/strings-zh.md), French in [docs/strings-fr.md](./docs/strings-fr.md); a wrong one is a *Fix a translation* issue away: [open one](https://github.com/johnmorrisdotca/jarajara/issues/new?template=fix-a-translation.md).
 
+英語、日本語、中国語（`zh`）、フランス語（`fr`）に対応しています。タグは、自分自身、最も近い親側の要素、ページの順に `lang` を参照し、ページの言語が変わればそれに従います。タグの文言は `@johnmorrisdotca/jarajara/element` の `STRINGS`、牌の名前は `faceWords` と `faceWordsJa`（`tileName(code, language)`）、コマンドラインの文言は `src/cliWords.ts` にあります。**日本語は収録していますが、まだ母語話者の確認を受けていません。修正を歓迎します。** タグとコマンドラインの文言は、すべて英語と並べて日本語は [docs/strings-ja.md](./docs/strings-ja.md)、中国語は [docs/strings-zh.md](./docs/strings-zh.md)、フランス語は [docs/strings-fr.md](./docs/strings-fr.md) に載せています。`pnpm docs:make` でソースから生成し、テストで確認します。誤りを見つけたら *Fix a translation* の[イシューを作成してください](https://github.com/johnmorrisdotca/jarajara/issues/new?template=fix-a-translation.md)。
+
 ## Roadmap / 今後の予定
 
-Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/jarajara/issues):
+See [the roadmap](docs/guides/api-theming-and-limits.md#roadmap--今後の予定) for planned controls and layouts.
 
-- Playing a layout by keyboard: moving between the free tiles and choosing one.
-- A board turned a quarter, and free rotation. `docs/LOOK.md` says what they would take.
-- More layouts: [suggest one](https://github.com/johnmorrisdotca/jarajara/issues/new?template=suggest-a-layout.md).
-
-Left out on purpose: any account, ranking or storage. A page keeps its own games: `jarajara-take` and `jarajara-deal` hand over what is needed, `moves` is the game as text and `restore(moves)` plays it back. The first five layouts, and every deal made on them, never change.
+[今後の予定](docs/guides/api-theming-and-limits.md#roadmap--今後の予定)では、追加予定の操作や配置を紹介します。
 
 ## Architecture / 構成
 
 The [record and source-layout guide](docs/guides/records-and-seeds.md#source-layout) explains the architecture; [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) preserves the complete tree.
+
+[記録とソース構成のガイド](docs/guides/records-and-seeds.md#source-layout)で構成を説明しています。全体のツリーは [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
 
 ## The name / 名前について
 
@@ -448,6 +491,8 @@ table before a game. It is said in four beats, *ja-ra-ja-ra*. *Awase* (合わせ
 is "matching", "putting together", from *awaseru* (合わせる), to join two
 things into a pair.
 
+*Jarajara*（ジャラジャラ）は、対局の前に144枚の麻雀牌を裏返し、卓の上で混ぜるときに鳴る音です。*ja-ra-ja-ra* と4拍で発音します。*Awase*（合わせ）は、2つのものを1組にする「合わせる」から来た言葉で、そろえることや組み合わせることを指します。
+
 ## Where it comes from, and where it is used / 由来と利用例
 
 Jarajara was built for [Itsutsu](https://itsutsu.com), a site for board games, puzzles, card games and dice games
@@ -456,11 +501,16 @@ with. Its [Mahjong](https://itsutsu.com/games/mahjong) was made there, with its 
 two to four, and once the tiles and the solitaire stood alone it seemed worth sharing them. The deals and table games
 the site made before the move are made again, exactly, on every build.
 
+Jarajara は、ボードゲーム、パズル、カードゲーム、サイコロゲームを自分のペースで遊べるサイト [Itsutsu](https://itsutsu.com) のために作りました。*Itsutsu*（五つ）は日本語で「5つ」という意味で、サイトの最初のゲームである五目並べにちなんでいます。配置、配り、2〜4人の卓を備えた [Mahjong](https://itsutsu.com/games/mahjong) をそこで作り、牌とひとり遊びを切り出して使えるようになったので公開しました。切り出す前にサイトで作った配りと卓の対局は、ビルドのたびにまったく同じ形で再現されます。
+
 ### Used by / 利用例
 
 - [Itsutsu](https://itsutsu.com), for its Mahjong: the tiles, the layouts, the deals, the check and the table.
+  [Itsutsu](https://itsutsu.com) の Mahjong で、牌、配置、配り、解答の確認、卓に使っています。
 
 Using Jarajara in something? Open an *Add my project* issue and we will add you.
+
+Jarajara を使ったプロジェクトがあれば、*Add my project* のイシューを作成してください。ここに追加します。
 
 ### The family / 関連パッケージ
 
@@ -550,14 +600,22 @@ pnpm docs:make          # update the strings reference
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development).
 
+[CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。コマンドは[開発](#development)に記載しています。
+
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make the check or a deal run for a very long time, or text that gets out of a drawing into the page, is for the [security policy](./SECURITY.md), not a public issue.
+
+[行動規範](./CODE_OF_CONDUCT.md)に従ってください。解答の確認や配りが極端に長くかかる方法や、描画内の文字列がページに漏れ出す問題は、公開イシューではなく[セキュリティポリシー](./SECURITY.md)に沿って報告してください。
 
 ## Changes / 変更履歴
 
 See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.9.0, adds Simplified Chinese.
+
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。直近のリリース 1.9.0 で簡体字中国語を追加しました。
 
 ## Licence / ライセンス
 
 MIT, © John Morris. The tile faces are drawn for this package and are under
 the same licence. The riichi designs are FluffyStuff's (public domain) and the sounds Kenney's
 (CC0): see [CREDITS.md](CREDITS.md).
+
+MIT ライセンスです。著作権者は上記のとおりです。牌の図柄はこのパッケージ用に描かれ、同じライセンスです。リーチ麻雀牌の絵柄はパブリックドメインで、音は CC0 です。それぞれの制作者は上記のとおりです。[CREDITS.md](CREDITS.md) をご覧ください。
