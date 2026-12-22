@@ -185,7 +185,7 @@ describe("the command line", () => {
 
   it("looks a tile up by name, code or notation, and a hand tile by tile", () => {
     expect(parse("tile", "three", "circles").tiles).toEqual([
-      { code: "l", en: "3 of circles", ja: "三筒", suit: "circles", rank: 3, copies: 4, notation: "3p" },
+      { code: "l", en: "3 of circles", ja: "三筒", suit: "circles", rank: 3, tags: ["dots", "suited-tile"], copies: 4, notation: "3p" },
     ]);
     expect(parse("tile", "東").tiles[0].code).toBe("B");
     expect(parse("tile", "plum").tiles[0]).toMatchObject({ copies: 1, notation: "1f" });
