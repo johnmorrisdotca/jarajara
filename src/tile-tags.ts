@@ -167,7 +167,7 @@ export const TAG_DEFINITIONS = [
     fr: "Cinq rouge",
     search: {
       en: ["red fives", "red 5", "red 5s"],
-      ja: ["赤五", "あかご", "赤ウー", "aka go", "aka five"],
+      ja: ["赤五", "赤ウー", "aka go", "aka five"],
       zh: ["红色五"],
       fr: ["cinq rouges", "5 rouge", "5 rouges"],
     },

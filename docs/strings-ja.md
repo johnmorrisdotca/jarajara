@@ -190,4 +190,4 @@ The usage text (`--help`) is a block of prose of its own, in `usage`, and is lef
 | `bonus` | Bonus tile | 花牌と季節牌 (はなはいときせつはい) | bonus tiles / flowers and seasons | ボーナス牌 / ぼーなすはい |
 | `flower` | Flower | 花牌 (はなはい) | flowers / blossoms | 花 / はなぱい / hanahai |
 | `season` | Season | 季節牌 (きせつはい) | seasons / four seasons | 季節 / きせつぱい / kisetsuhai |
-| `red-five` | Red five | 赤い五 (あかいご) | red fives / red 5 / red 5s | 赤五 / あかご / 赤ウー / aka go / aka five |
+| `red-five` | Red five | 赤い五 (あかいご) | red fives / red 5 / red 5s | 赤五 / 赤ウー / aka go / aka five |

@@ -628,9 +628,9 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make the che
 
 ## Changes / 変更履歴
 
-See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.10.0, adds French.
+See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.11.0, finds tiles by kind.
 
-[CHANGELOG.md](./CHANGELOG.md) をご覧ください。直近のリリース 1.10.0 でフランス語を追加しました。
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。直近のリリース 1.11.0 で、種類から牌を探せるようになりました。
 
 ## Licence / ライセンス
 
