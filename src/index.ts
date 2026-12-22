@@ -15,6 +15,7 @@ export * from "./moves.ts";
 export * from "./names.ts";
 export type { Random } from "./random.ts";
 export { seededRandom, shuffled } from "./random.ts";
+export { TAGS, type TileTag, type TileTagId } from "./tile-tags.ts";
 export * from "./tiles.ts";
 export type * from "./types.ts";
 export { VERSION } from "./version.ts";
