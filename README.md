@@ -596,6 +596,8 @@ pnpm screenshots:readme # update the README pictures
 pnpm docs:make          # update the strings reference
 ```
 
+`pnpm check` runs static analysis and checks the test coverage floor. `pnpm test:demo` compares screenshots and runs accessibility checks.
+
 `pnpm check` で Biome の静的解析と Vitest のカバレッジ下限を確認します。`pnpm test:demo` では Playwright のスクリーンショット比較と axe の検査を実行します。
 
 ## Contributing / 貢献する

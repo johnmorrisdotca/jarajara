@@ -514,7 +514,7 @@ describe("the README's promises", () => {
     ])
       expect(existsSync(file), file).toBe(true);
     expect(readme).toContain("issues/new?template=fix-a-translation.md");
-    expect(readme).toContain("issues/new?template=suggest-a-layout.md");
+    expect(section("Roadmap", 2, referenceGuide)).toContain("issues/new?template=suggest-a-layout.md");
     expect(readFileSync(".github/ISSUE_TEMPLATE/fix-a-translation.md", "utf8")).toContain("docs/strings-ja.md");
   });
 
