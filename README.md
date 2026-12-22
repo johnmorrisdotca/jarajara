@@ -104,8 +104,8 @@ npx @johnmorrisdotca/jarajara deal --layout turtle --seed 12345
   Japanese.
   **牌だけを表示したいページ**向けです。牌1枚、並べ替えたり混ぜたりできる牌立て、牌一式の一覧、名前で調べた牌を、それぞれ1つのタグで英語または日本語で表示できます。
 - **People at a terminal**, who want to deal, check or look something up without
-  writing code: [the command line](#the-command-line).
-  **端末を使う方**向けです。[コマンドライン](#the-command-line)から、コードを書かずに牌を配る、対局を確認する、牌を調べるといった操作ができます。
+  writing code: [the command line](#the-command-line--コマンドライン).
+  **端末を使う方**向けです。[コマンドライン](#the-command-line--コマンドライン)から、コードを書かずに牌を配る、対局を確認する、牌を調べるといった操作ができます。
 
 ## Features / 特長
 
@@ -219,9 +219,9 @@ Each picture is the real thing, drawn by the package's own tags and taken from [
 
 ## Use it in your project / プロジェクトで使う
 
-Jarajara is four things, each usable without the others: **the rules** (the set, the layouts, free tiles, matching, dealing, Awase and the table, as plain functions over strings), **the drawing** (SVG text), **the tags** (custom elements that draw and play them in a page) and **the command line**. The table under [API](#api) says which entry holds which.
+Jarajara is four things, each usable without the others: **the rules** (the set, the layouts, free tiles, matching, dealing, Awase and the table, as plain functions over strings), **the drawing** (SVG text), **the tags** (custom elements that draw and play them in a page) and **the command line**. The table under [API](#api--api-リファレンス) says which entry holds which.
 
-Jarajara は、別々に使える4つの部分から成ります。**ルール**（牌一式、配置、取れる牌、一致する牌、配り、合わせ、卓を、文字列を扱う関数として提供）、**描画**（SVG の文字列）、**タグ**（ページで描画し、遊べるカスタム要素）、**コマンドライン**です。[API](#api) の下にある表で、各エントリーの内容を確認できます。
+Jarajara は、別々に使える4つの部分から成ります。**ルール**（牌一式、配置、取れる牌、一致する牌、配り、合わせ、卓を、文字列を扱う関数として提供）、**描画**（SVG の文字列）、**タグ**（ページで描画し、遊べるカスタム要素）、**コマンドライン**です。[API](#api--api-リファレンス) の下にある表で、各エントリーの内容を確認できます。
 
 ### Install under another name / 別の名前でインストール
 
@@ -483,6 +483,8 @@ The [record and source-layout guide](docs/guides/records-and-seeds.md#source-lay
 
 [記録とソース構成のガイド](docs/guides/records-and-seeds.md#source-layout)で構成を説明しています。全体のツリーは [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
 
+<a name="the-name"></a>
+
 ## The name / 名前について
 
 *Jarajara* (ジャラジャラ) is the sound of mahjong tiles being shuffled, the
@@ -598,9 +600,9 @@ pnpm docs:make          # update the strings reference
 
 ## Contributing / 貢献する
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development).
+See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development--開発).
 
-[CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。コマンドは[開発](#development)に記載しています。
+[CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。コマンドは[開発](#development--開発)に記載しています。
 
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make the check or a deal run for a very long time, or text that gets out of a drawing into the page, is for the [security policy](./SECURITY.md), not a public issue.
 

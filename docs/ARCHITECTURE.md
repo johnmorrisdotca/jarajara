@@ -1,6 +1,6 @@
 # Architecture
 
-Every source file of the package and what it does. Back to the [README](../README.md#architecture).
+Every source file of the package and what it does. Back to the [README](../README.md#architecture--構成).
 
 
 The rules are plain functions over strings, with no DOM; the drawing is a

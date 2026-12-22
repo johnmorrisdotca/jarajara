@@ -41,15 +41,19 @@ const readme = readFileSync("README.md", "utf8");
 const elementsDoc = readFileSync("docs/ELEMENTS.md", "utf8");
 const commandLineDoc = readFileSync("docs/COMMAND-LINE.md", "utf8");
 const challengesDoc = readFileSync("docs/CHALLENGES.md", "utf8");
+const tilesGuide = readFileSync("docs/guides/tiles-and-rules.md", "utf8");
+const referenceGuide = readFileSync("docs/guides/api-theming-and-limits.md", "utf8");
 
 /** A README section's text, from its heading (of the level given) to the next heading of the same or a higher level. */
 const section = (heading, level = 2, text = readme) => {
   const mark = "#".repeat(level);
-  const from = text.indexOf(`\n${mark} ${heading}\n`);
-  if (from < 0) throw new Error(`no “${mark} ${heading}” in the text`);
-  const after = text.slice(from + 5);
-  const next = after.search(new RegExp(`\\n#{1,${level}} `));
-  return text.slice(from, next < 0 ? undefined : from + 5 + next);
+  const prefix = `${mark} ${heading}`;
+  const lines = text.split("\n");
+  const from = lines.findIndex((line) => line === prefix || line.startsWith(`${prefix} / `));
+  if (from < 0) throw new Error(`no “${prefix}” in the text`);
+  const nextHeading = new RegExp(`^#{1,${level}} `);
+  const next = lines.findIndex((line, index) => index > from && nextHeading.test(line));
+  return lines.slice(from, next < 0 ? undefined : next).join("\n");
 };
 
 /** The cells of every table row in a piece of text, header and rule rows left out. */
@@ -79,16 +83,17 @@ describe("the documents", () => {
     expect(readFileSync("CHANGELOG.md", "utf8")).toContain("## [Unreleased]");
   });
 
-  it("name in the README every entry package.json exports, and no other", () => {
+  it("name in the README and the reference guide every entry package.json exports, and no other", () => {
+    const text = `${readme}\n${referenceGuide}`;
     const exported = Object.keys(pkg.exports)
       .filter((key) => key !== ".")
       .map((key) => `${pkg.name}/${key.slice(2)}`);
-    for (const entry of exported) expect(readme, entry).toContain(`\`${entry}\``);
-    for (const named of readme.matchAll(/`(@johnmorrisdotca\/jarajara\/[\w/-]+)`/g))
+    for (const entry of exported) expect(text, entry).toContain(`\`${entry}\``);
+    for (const named of text.matchAll(/`(@johnmorrisdotca\/jarajara\/[\w/-]+)`/g))
       expect(exported, named[1]).toContain(named[1]);
   });
 
-  it("name in the README's API table only names that an entry exports", () => {
+  it("name in the guide's API table only names that an entry exports", () => {
     const names = new Set([
       ...Object.keys(everything),
       ...Object.keys(awaseEntry),
@@ -99,7 +104,7 @@ describe("the documents", () => {
     ]);
     // The recordings and the designs are entries of their own that a test would have to load whole; they are named in the table by what they hold.
     const outside = new Set(["TILE_SOUND_DATA", "RIICHI", "RIICHI_BLACK"]);
-    for (const row of rows(section("API")).slice(1)) {
+    for (const row of rows(section("API", 2, referenceGuide)).slice(1)) {
       for (const match of row[1].matchAll(/`([A-Za-z_][\w]*)(?:\(|`)/g))
         expect(names.has(match[1]) || outside.has(match[1]), match[1]).toBe(true);
     }
@@ -153,7 +158,7 @@ describe("the documents", () => {
   });
 
   it("list the layouts, their tiles and layers, the faces, and the challenges", () => {
-    const table = rows(section("The layouts"));
+    const table = rows(section("The layouts", 2, tilesGuide));
     for (const layout of ALL_LAYOUTS) {
       const row = table.find((cells) => cells[0] === String(layout.size));
       expect(row, layout.key).toBeDefined();
@@ -344,7 +349,7 @@ describe("the README's promises", () => {
     // Two are worked out by the tags themselves from the tile's width and the rack's length: not for a page to set.
     for (const inner of ["w", "across"]) found.delete(inner);
     const table = Object.fromEntries(
-      rows(section("Theming"))
+      rows(section("Theming", 2, referenceGuide))
         .filter((row) => row[0].startsWith("`--jarajara-"))
         .map((row) => [row[0].replace(/`/g, "").replace("--jarajara-", ""), row]),
     );
@@ -356,7 +361,7 @@ describe("the README's promises", () => {
           name,
         ).toBe(true);
     const cloths = Object.fromEntries(
-      rows(section("Theming"))
+      rows(section("Theming", 2, referenceGuide))
         .filter((row) => /^`(green|blue|red|black|wood)`$/.test(row[0]))
         .map((row) => [row[0].replace(/`/g, ""), row]),
     );
@@ -368,12 +373,12 @@ describe("the README's promises", () => {
         [...readFileSync(file, "utf8").matchAll(/part="([a-z-]+)"/g)].map((match) => match[1]),
       ),
     );
-    const named = [...section("Theming").matchAll(/`part` names \(([^)]+)\)/g)][0][1];
+    const named = [...section("Theming", 2, referenceGuide).matchAll(/`part` names \(([^)]+)\)/g)][0][1];
     expect([...named.matchAll(/`([a-z-]+)`/g)].map((match) => match[1]).sort()).toEqual([...parts].sort());
   });
 
   it("states the limits as the code has them", () => {
-    const limits = section("Limits");
+    const limits = section("Limits", 2, referenceGuide);
     expect(limits).toContain(`from 1 to ${SEED_MOST.toLocaleString("en-US")}`);
     expect(limits).toContain(
       `${AWASE_SAME_BLOCK.from.toLocaleString("en-US")} to ${(AWASE_SAME_BLOCK.from + AWASE_SAME_BLOCK.size - 1).toLocaleString("en-US")}`,

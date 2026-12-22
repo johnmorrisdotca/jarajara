@@ -77,7 +77,7 @@ All of these are held by tests, and the ones with a name are exported.
 | The riichi designs | over a hundred kilobytes of drawings each, fetched when first asked for | `/designs/riichi`, `/designs/riichi-black` |
 | The recordings | tens of kilobytes as text, fetched when the first sound plays | `/sounds` |
 
-Making a deal plays five deals out (see [Awase](#awase)), so a server that only checks should never make one: `checkAwase` plays only the moves it is given.
+Making a deal plays five deals out (see [Awase](tiles-and-rules.md#awase)), so a server that only checks should never make one: `checkAwase` plays only the moves it is given.
 
 ## Accessibility / アクセシビリティ
 
@@ -87,8 +87,8 @@ Making a deal plays five deals out (see [Awase](#awase)), so a server that only 
 - **Reduced motion.** A tile turning, a rack rearranging, a spin and a pair lifting off are all skipped under `prefers-reduced-motion: reduce`.
 - **Colour and contrast.** The tiles are light objects with fixed colours, and every tile is drawn with a seam and a raised edge so that a row of tiles can be counted in every design, black ones included; the colour pairs of the felts have not been measured against WCAG contrast ratios.
 - **Sound is optional** and never the only sign of anything: off unless a page turns it on, and every move also changes the picture and the live line.
-- **Not yet: playing a layout by keyboard.** A layout's tiles are played by pointer; moving between the free tiles and choosing one is on the [Roadmap](#roadmap). A page that needs it today can call `take(a, b)` and `hint()` from its own controls, as the demo's buttons do. Touch targets inside a layout are the tiles' own size, which depends on the board's box.
-- **Not yet: Japanese read by a native reader** (see [Languages](#languages)).
+- **Not yet: playing a layout by keyboard.** A layout's tiles are played by pointer; moving between the free tiles and choosing one is on the [Roadmap](#roadmap--今後の予定). A page that needs it today can call `take(a, b)` and `hint()` from its own controls, as the demo's buttons do. Touch targets inside a layout are the tiles' own size, which depends on the board's box.
+- **Not yet: Japanese read by a native reader** (see [Languages](../../README.md#languages--対応言語)).
 
 ## Roadmap / 今後の予定
 
