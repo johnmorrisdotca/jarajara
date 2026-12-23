@@ -341,6 +341,7 @@ const VIEWER_STYLE = `
 .picks button { border: 2px solid transparent; background: transparent; padding: 2px; border-radius: 8px; cursor: pointer; }
 .picks button[aria-pressed="true"] { border-color: var(--jarajara-focus, #b5452c); }
 .picks jarajara-tile { pointer-events: none; }
+:where(button,select,summary,label,input[type=range],input[type=checkbox],input[type=radio],[role=button],[role=tab]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 `;
 
 /**
