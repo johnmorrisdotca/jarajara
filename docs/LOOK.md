@@ -1,6 +1,6 @@
 # How Jarajara's tiles look, and why
 
-Checked 2026-10-01. The owner's note on the demo as it was at 1.3.0: the board was huge next to the rest of the family, the
+Checked 2026-10-01. The demo as it was at 1.3.0: the board was huge next to the rest of the family, the
 tiles read as floating cards, they flipped like cards, the "every layout" gallery was cards of every height, and the
 options did not look like the family's. This is what the established mahjong solitaires do, what was taken from that, and
 what Jarajara does now.
@@ -90,7 +90,7 @@ the covered ones dim) is not relied on anywhere in this change.
   light falls on a little lighter and the other darker. Each layer is lifted by the same 5 units, up and right, which is
   the direction the thickness shows from, so the stacks read as stacks. A soft shadow of three widening layers falls the way the
   thickness shows and **reaches further the higher the tile** (`shadowSvg`).
-- **Every design shows where each tile ends** (the owner, on riichi black: "almost just a sheet of black"). Round every face is a seam
+- **Every design shows where each tile ends**, so that even the black riichi tiles are not a flat sheet of black. Round every face is a seam
   that stands out from it, the design's own `rim` if that does (at least 0.28 of lightness apart), otherwise darker on a light face and
   lighter on a dark one, and a raised-edge line just inside it. The back plate is the design's `colours.body`.
 - **Turning is a block tipping over.** The elements build the tile as a real 3D block: a face and a back a thickness apart and
