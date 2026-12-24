@@ -6,6 +6,18 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The demo's "Put the rack on your own page" panel, with tested examples in `examples/` and a guide, "Use it in your project".
+- Japanese versions of the guides on the API and theming, more examples, and tiles and rules. Each guide is now in one language.
+
+### Changed
+
+- On the demo's Japanese pages the tile sets, backs and other choices are labelled in Japanese.
+- The computer player's name and the command line's Japanese help spell コンピューター with the long mark.
+- The demo and its builder say what each page is, credit the drawings and sounds, and keep the same header rows in English and Japanese. The embed page carries a credit line.
+- The header, footer, documentation site and README family list come from Kazoku UI.
+
 ## [1.11.1] - 2026-12-23
 
 ### Fixed

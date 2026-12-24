@@ -89,14 +89,16 @@ export function sideways(page) {
 
 /** What a page owes a phone: no sideways scroll, nothing poking out, every target a fingertip wide, and no complaint from the console. */
 export async function fits(page, errors) {
-  const found = await page.evaluate(() => {
+  // A finger needs 44px; where a mouse points, the family's rows are 30px.
+  const least = test.info().project.use.hasTouch === true ? 43.5 : 29.5;
+  const found = await page.evaluate((least) => {
     const all = (s) => [...document.querySelectorAll(s)];
     const box = (e) => e.getBoundingClientRect();
     return {
       pageWidth: document.documentElement.scrollWidth,
       windowWidth: window.innerWidth,
       small: all("main button, main input, main select, nav a, footer .family a")
-        .filter((e) => box(e).width > 0 && !e.hidden && (box(e).height < 43.5 || box(e).width < 43.5))
+        .filter((e) => box(e).width > 0 && !e.hidden && (box(e).height < least || box(e).width < least))
         .map((e) => `${e.dataset.testid ?? e.textContent}: ${Math.round(box(e).width)}x${Math.round(box(e).height)}`),
       wide: all("main *")
         .filter(
@@ -104,9 +106,9 @@ export async function fits(page, errors) {
         )
         .map((e) => `${e.tagName} ${e.className}`),
     };
-  });
+  }, least);
   expect(found.pageWidth, "the page is no wider than the window").toBe(found.windowWidth);
   expect(found.wide, "nothing pokes out sideways").toEqual([]);
-  expect(found.small, "every target is at least 44px").toEqual([]);
+  expect(found.small, "every target is big enough").toEqual([]);
   expect(errors, "the page complained of nothing").toEqual([]);
 }

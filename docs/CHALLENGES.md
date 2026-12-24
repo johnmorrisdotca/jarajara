@@ -1,6 +1,6 @@
 # Challenges
 
-From [the section on options and challenges](guides/tiles-and-rules.md#options-and-challenges--オプションとチャレンジ): what each of the seven challenges asks.
+From [the section on options and challenges](guides/tiles-and-rules.md#options-and-challenges): what each of the seven challenges asks.
 
 ### Options and challenges
 

@@ -27,6 +27,7 @@ for (const { name, path, ready } of views) {
       await expect(page.locator(ready).first()).toBeVisible();
       await page.evaluate(async () => {
         await document.fonts.ready;
+        await Promise.all(document.getAnimations().map(({ finished }) => finished));
       });
     });
 
@@ -58,7 +59,10 @@ for (const { name, path, ready } of views) {
     });
 
     test("matches the desktop screenshot", async ({ page }, testInfo) => {
-      test.skip(process.platform !== "linux" || testInfo.project.name !== "chromium-desk", "Linux Chromium baseline");
+      test.skip(
+        process.platform !== "linux" || process.arch !== "arm64" || testInfo.project.name !== "chromium-desk",
+        "Linux arm64 Chromium baseline, the processor CI uses",
+      );
       await expect(page).toHaveScreenshot(`${name}.png`);
     });
   });

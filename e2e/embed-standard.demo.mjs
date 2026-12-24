@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { serve } from "./demo.mjs";
+import { speak } from "./header.mjs";
 
 test("the rack builder covers all attributes, writes host formats and restores its link", async ({ page }) => {
   const errors = [];
@@ -13,7 +14,7 @@ test("the rack builder covers all attributes, writes host formats and restores i
     await expect(page.locator("#bld-code")).not.toHaveText("");
   }
   await expect(page.locator("#bld-code")).toContainText("/embed/?tiles=");
-  await page.locator('[data-lang="ja"]').click();
+  await speak(page, "ja");
   await expect(page.locator("#bld-maker-says")).toContainText("手牌");
   await page.reload();
   await expect(page.locator("#bld-stage jarajara-rack")).toBeVisible();

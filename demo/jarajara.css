@@ -1,7 +1,7 @@
 /* Jarajara's own look, after family.css: the board on its cloth, the options under it as Suido and Tsunagi lay theirs, and the tabbed panels. */
 :root {
-  --intro-room: 11rem;
-  --intro-room-wide: 5.5rem;
+  --intro-room: 8rem;
+  --intro-room-wide: 5.25rem;
   --pad: 14px;
 }
 .setup {
@@ -459,9 +459,55 @@ div.gallery-card {
   }
 }
 
-/* Keep navigation width stable across languages. */
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
-  justify-content: center;
-  flex: none;
+kazoku-page-header {
+  margin-bottom: 12px;
+}
+.embed-own {
+  margin-top: 20px;
+  display: grid;
+  gap: 10px;
+}
+.embed-own > * {
+  min-width: 0;
+}
+.embed-own h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.embed-own p {
+  margin: 0;
+}
+.embed-own kazoku-embed-panel {
+  --kazoku-preview-width: 58%;
+}
+.embed-options {
+  display: grid;
+  gap: 8px;
+}
+.embed-options .fam-seg button {
+  min-width: 44px;
+}
+
+/* The header keeps the same rows and height in both languages. */
+header .intro {
+  flex: 1 1 0;
+}
+header .name a {
+  white-space: nowrap;
+}
+@media (max-width: 1099px) {
+  header .intro {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 480px) {
+  header nav a {
+    padding: 0 2px;
+  }
+}
+@media (max-width: 599px) {
+  kazoku-page-header {
+    display: block;
+    min-height: 5.75rem;
+  }
 }

@@ -32,7 +32,7 @@ export function initDesigns(ctx) {
       button.type = "button";
       button.dataset.design = name;
       button.setAttribute("data-testid", `design-${name}`);
-      button.textContent = name;
+      button.textContent = ctx.word("designNames")[name] ?? name;
       button.addEventListener("click", () => {
         chosen = name;
         draw();
@@ -45,5 +45,9 @@ export function initDesigns(ctx) {
     draw();
   });
   draw();
+  ctx.onLang(() => {
+    for (const button of picks.children)
+      button.textContent = ctx.word("designNames")[button.dataset.design] ?? button.dataset.design;
+  });
   ctx.cloth([layout]);
 }

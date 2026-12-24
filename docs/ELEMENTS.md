@@ -1,6 +1,6 @@
 # The elements
 
-Seven custom elements put the tiles on any page: every attribute, method and event. Back to the [guide](guides/tiles-and-rules.md#elements--要素).
+Seven custom elements put the tiles on any page: every attribute, method and event. Back to the [guide](guides/tiles-and-rules.md#elements).
 
 
 Seven custom elements put the tiles on any page, with no framework. Load them once and write the tags:

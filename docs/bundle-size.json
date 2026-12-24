@@ -1,29 +1,47 @@
 {
-  "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
+  "measured": "esbuild 0.28.2, bundled with splitting, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 27942,
-      "gzip": 9841
+      "minified": 27921,
+      "gzip": 9836
     },
     "./awase": {
-      "minified": 25016,
-      "gzip": 8995
+      "minified": 24995,
+      "gzip": 8991
     },
     "./table": {
-      "minified": 16704,
-      "gzip": 5943
+      "minified": 16683,
+      "gzip": 5938
     },
     "./faces": {
-      "minified": 263118,
-      "gzip": 43353
+      "minified": 29108,
+      "gzip": 10675,
+      "chunks": {
+        "count": 2,
+        "minified": 233715,
+        "gzip": 33143,
+        "largestGzip": 16603
+      }
     },
     "./element": {
-      "minified": 412565,
-      "gzip": 101142
+      "minified": 129263,
+      "gzip": 42602,
+      "chunks": {
+        "count": 4,
+        "minified": 283360,
+        "gzip": 57930,
+        "largestGzip": 24377
+      }
     },
     "./element/define": {
-      "minified": 412154,
-      "gzip": 100913
+      "minified": 128852,
+      "gzip": 42385,
+      "chunks": {
+        "count": 4,
+        "minified": 283360,
+        "gzip": 57930,
+        "largestGzip": 24377
+      }
     },
     "./designs/riichi": {
       "minified": 118108,
@@ -34,8 +52,14 @@
       "gzip": 16540
     },
     "./tile-sounds": {
-      "minified": 52583,
-      "gzip": 26669
+      "minified": 3386,
+      "gzip": 1722,
+      "chunks": {
+        "count": 1,
+        "minified": 48980,
+        "gzip": 24350,
+        "largestGzip": 24350
+      }
     },
     "./sounds": {
       "minified": 48980,
