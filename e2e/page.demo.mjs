@@ -2,6 +2,7 @@
 import { expect, test } from "@playwright/test";
 
 import { at, open, sideways, tap } from "./demo.mjs";
+import { inMenu, speak } from "./header.mjs";
 
 test("every panel is on the page and nothing scrolls sideways", async ({ page }) => {
   const errors = await open(page);
@@ -35,7 +36,7 @@ test("every panel is on the page and nothing scrolls sideways", async ({ page })
 
 test("switching to Japanese changes the page's words and the elements' own", async ({ page }) => {
   const errors = await open(page);
-  await tap(page, "button[data-lang='ja']");
+  await speak(page, "ja");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator("#play-title")).toHaveText("合わせ（一人遊び）");
   await expect(page.locator(at("one-tile"))).toHaveAttribute("aria-label", "東");
@@ -43,7 +44,7 @@ test("switching to Japanese changes the page's words and the elements' own", asy
   expect(await page.locator(at("game")).evaluate((el) => el.shadowRoot.querySelector(".line").textContent)).toMatch(
     /^残り\d+枚/,
   );
-  await tap(page, "button[data-lang='en']");
+  await speak(page, "en");
   await expect(page.locator(at("one-tile"))).toHaveAttribute("aria-label", "east wind");
   expect(errors).toEqual([]);
 });
@@ -51,7 +52,7 @@ test("switching to Japanese changes the page's words and the elements' own", asy
 test("the header's cloth patches lay every table on the cloth chosen", async ({ page }) => {
   const errors = await open(page);
   for (const name of ["red", "black", "wood", "green"]) {
-    await tap(page, `button[data-cloth="${name}"]`);
+    await inMenu(page, `button[data-cloth="${name}"]`);
     for (const id of ["game", "inspect", "table-demo", "design-layout"])
       await expect(page.locator(at(id))).toHaveAttribute("cloth", name);
   }

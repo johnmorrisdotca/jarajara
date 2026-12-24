@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 
 import { TILE_SOUND_KINDS } from "../dist/tile-sounds.js";
 import { at, bare, fits, open, tap } from "./demo.mjs";
+import { speak } from "./header.mjs";
 
 /** Count every audio context made, every sound started and every recording decoded. */
 async function listen(page) {
@@ -163,7 +164,7 @@ test("an element makes no sound without `sound`, and a tile turned with it does"
 test("the page fits a phone and a desk, with every target a fingertip wide, in either language", async ({ page }) => {
   const errors = await open(page);
   await fits(page, errors);
-  await tap(page, "button[data-lang='ja']");
+  await speak(page, "ja");
   await expect(page.locator("#sounds-title")).toHaveText("音");
   await expect(page.locator(at("sound-pair"))).toHaveText("一組");
   await fits(page, errors);

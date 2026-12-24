@@ -2,6 +2,7 @@
 import { expect, test } from "@playwright/test";
 
 import { at, bare, open, sideways, tap } from "./demo.mjs";
+import { inMenu } from "./header.mjs";
 
 /** Press a tile as a tap reaches it, whatever lies over its middle: the tile's own `<g>` takes the click, as it does from a finger on its visible part. */
 const press = (page, selector, slot) => page.locator(selector).locator(`[data-slot="${slot}"]`).dispatchEvent("click");
@@ -196,7 +197,7 @@ test("the demo's game keeps its layout, level and moves between visits, and its 
       level: el.getAttribute("level"),
     })),
   ).toEqual({ ...state, size: "8", level: "hard" });
-  await tap(page, '[data-cloth="wood"]');
+  await inMenu(page, '[data-cloth="wood"]');
   await expect(page.locator(at("game"))).toHaveAttribute("cloth", "wood");
   expect(await sideways(page)).toBe(false);
   expect(errors).toEqual([]);
