@@ -3,6 +3,7 @@ import "./dist/element-define.js";
 import { initBacks } from "./backs.js";
 import { initChallenges } from "./challenges.js";
 import { initDesigns } from "./designs.js";
+import { mountPanel } from "./embed-panel.js";
 import { initLayouts } from "./layouts.js";
 import { initPlay } from "./play.js";
 import { initRack } from "./rack.js";
@@ -108,6 +109,9 @@ function initTabs() {
   }
   window.addEventListener("hashchange", () => open(location.hash));
 }
+
+const follow = mountPanel(ctx.word);
+ctx.dealt = follow;
 
 initPlay(ctx);
 initTabs();

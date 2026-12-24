@@ -1,9 +1,21 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "files": {
+    "includes": [
+      "**",
+      "!scripts/api.mjs",
+      "!scripts/check-standard.mjs",
+      "!scripts/release-notes.mjs",
+      "!src/docs-site.test.js",
+      "!src/family.test.js",
+      "!src/readme.test.js",
+      "!e2e/docs-site.demo.mjs",
+      "!examples"
+    ]
+  },
   "formatter": { "lineWidth": 120 },
   "linter": {
-    "includes": ["**", "!scripts/api.mjs", "!scripts/docs-site.mjs", "!scripts/family-template.mjs"],
     "rules": {
       "a11y": { "preset": "recommended" },
       "complexity": { "noImportantStyles": "off" },
@@ -29,7 +41,7 @@
   },
   "overrides": [
     {
-      "includes": ["demo/body.html", "demo/builder.html"],
+      "includes": ["demo/index.html", "demo/builder.html"],
       "linter": {
         "rules": {
           "a11y": {

@@ -1,9 +1,9 @@
-// Builds the static demo for GitHub Pages into ./site: the page, written here from the family's
-// shared header and footer, with the family's stylesheet, Jarajara's own, the page's script and the
-// compiled library beside it.
-import { appendFileSync, cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+// Builds the static demo for GitHub Pages into ./site: the pages of demo/ with the family's header and footer and the page
+// frame, the family's stylesheet, Jarajara's own, the page's script and the compiled library beside it.
+import { appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import process from "node:process";
 
-import { API_CSS, apiPage } from "./api.mjs";
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
   FAMILY_EMBED_BUILDER_WORDS,
   FAMILY_SCRIPT,
@@ -12,7 +12,11 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
-} from "./family-template.mjs";
+} from "@johnmorrisdotca/kazoku-ui/family-template";
+import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { build } from "esbuild";
+
+import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "jarajara";
@@ -34,71 +38,108 @@ const uses = [
 ];
 const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/** The page's body: the panels, with the lines of use filled in, and what a release adds in its own place. */
-const body = readFileSync("demo/body.html", "utf8")
-  .replace("__UNREVIEWED__", familyUnreviewed({ id }))
-  .replace("__USES__", uses.map((line) => `<li><code>${escapeHtml(line)}</code></li>`).join("\n            "))
-  .trimEnd();
-
-const page = `<!doctype html>
-<html lang="en">
-  <head>
-    ${familyHead({
-      id,
-      title: "Jarajara ジャラジャラ — Mahjong tiles and mahjong solitaire",
-      description:
-        "Play Awase, the mahjong matching solitaire, and see the tiles, racks, layouts and tables Jarajara draws on any page. Jarajara is the open-source mahjong tile library it is built on, in English and Japanese.",
-      ogTitle: "Jarajara ジャラジャラ — Mahjong tiles and mahjong solitaire",
-      ogDescription:
-        "Take the tiles away two at a time, two that match and that are both free, until the layout is clear.",
-    })}
-    ${thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT })}
-    <link rel="icon" href="${ICON}" />
-    <link rel="stylesheet" href="family.css" />
-    <link rel="stylesheet" href="jarajara.css" />
-  </head>
-  <body>
-    <main>
-      ${familyHeader({
-        id,
-        links: [
-          { href: "docs/index.html", say: "pageDocs" },
-          { href: "api.html", say: "pageApi" },
-        ],
-      })}
-${body}
-      ${familyFooter({ id })}
-    </main>
-    <script>${FAMILY_SCRIPT}</script>
-    <script type="module" src="page.js"></script>
-  </body>
-</html>
-`;
+const HEADER = {
+  en: {
+    name: "Jarajara ジャラジャラ",
+    what: "Mahjong tiles and solitaire",
+    description: "Play the matching solitaire and try the tiles.",
+  },
+  ja: {
+    name: "ジャラジャラ Jarajara",
+    what: "麻雀牌と麻雀ソリティア",
+    description: "牌を合わせる一人遊びと、麻雀牌の表示を試せます。",
+  },
+};
+const BUILDER_HEADER = {
+  en: { name: "Jarajara ジャラジャラ", what: "Embed builder", description: "Choose tiles and copy the code for your page." },
+  ja: {
+    name: "ジャラジャラ Jarajara",
+    what: "埋め込みコードの作成",
+    description: "牌を選んで、ページに入れるコードをコピーできます。",
+  },
+};
+const API_HEADER = {
+  en: {
+    name: "Jarajara ジャラジャラ",
+    what: "API reference",
+    description: "Every export of the Jarajara package, made from the source.",
+  },
+  ja: {
+    name: "ジャラジャラ Jarajara",
+    what: "API リファレンス（英語）",
+    description: "パッケージのすべてのエクスポートを、ソースから作っています。",
+  },
+};
+const credits = () =>
+  pageCreditsHtml(
+    {
+      en: [
+        "Jarajara draws its own tiles (MIT). The riichi tiles are FluffyStuff's (public domain), and the sounds are from Kenney's Casino Audio (CC0).",
+      ],
+      ja: [
+        "Jarajara の標準の牌は独自の絵です（MIT）。リーチ牌は FluffyStuff 作（パブリックドメイン）、音は Kenney の Casino Audio（CC0）です。",
+      ],
+    },
+    { href: "https://github.com/johnmorrisdotca/jarajara/blob/main/CREDITS.md" },
+  );
+const PARTS_SCRIPTS = `<script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="page-frame.js"></script>`;
+const filled = (html, frame) => html.replace(/<!--frame:([a-z]+)-->/g, (_match, key) => frame[key]);
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
-for (const file of readdirSync("demo").filter((name) => /\.(css|js)$/.test(name)))
-  cpSync(`demo/${file}`, `site/${file}`);
+cpSync("demo", "site", { recursive: true });
+cpSync("dist", "site/dist", { recursive: true });
+cpSync(familyCssPath(), "site/family.css");
 // The light theme's muted text needs more contrast on the page. The dark theme has more specific selectors.
 appendFileSync("site/family.css", "\n:root { --muted: #646961; }\n");
-cpSync("dist", "site/dist", { recursive: true });
-writeFileSync("site/index.html", page);
+
+const parts = {
+  "<!--family:head-->": familyHead({
+    id,
+    title: "Jarajara ジャラジャラ — Mahjong tiles and mahjong solitaire",
+    description:
+      "Play Awase, the mahjong matching solitaire, and see the tiles, racks, layouts and tables Jarajara draws on any page. Jarajara is the open-source mahjong tile library it is built on, in English and Japanese.",
+    ogTitle: "Jarajara ジャラジャラ — Mahjong tiles and mahjong solitaire",
+    ogDescription:
+      "Take the tiles away two at a time, two that match and that are both free, until the layout is clear.",
+  }),
+  "<!-- family:thumbnail -->": thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT }),
+  "<!-- family:header -->": familyHeader({
+    id,
+    links: [
+      { href: "docs/index.html", say: "pageDocs" },
+      { href: "api.html", say: "pageApi" },
+    ],
+  }),
+  "<!-- family:unreviewed -->": familyUnreviewed({ id }),
+  "<!-- page:uses -->": uses.map((line) => `<li><code>${escapeHtml(line)}</code></li>`).join("\n            "),
+  "<!-- family:footer -->": familyFooter({ id }),
+  "<!-- family:script -->": `<script>${FAMILY_SCRIPT}</script>`,
+};
+let page = readFileSync("demo/index.html", "utf8");
+for (const [mark, part] of Object.entries(parts)) {
+  if (!page.includes(mark)) throw new Error(`demo/index.html has no ${mark}`);
+  page = page.replace(mark, () => part);
+}
+writeFileSync("site/index.html", filled(page, { header: pageHeaderHtml(HEADER), credits: credits() }));
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
 // The API reference, made from the source: every export of every entry point.
 writeFileSync("site/api.css", API_CSS);
-writeFileSync("site/api.html", apiPage({ id, name: "Jarajara", icon: ICON }));
-console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
+writeFileSync(
+  "site/api.html",
+  filled(apiPage({ id, name: "Jarajara", icon: ICON }), { header: pageHeaderHtml(API_HEADER), credits: credits() }),
+);
 
-cpSync("demo/embed", "site/embed", { recursive: true });
 writeFileSync(
   "site/family-embed-builder.js",
   `export const FAMILY_EMBED_BUILDER_WORDS = ${JSON.stringify(FAMILY_EMBED_BUILDER_WORDS)};\nexport ${familyEmbedBuilder.toString()};\n`,
 );
 const builderParts = {
-  builderHead: familyHead({
+  head: familyHead({
     id,
-    title: "Jarajara · build a rack of tiles",
+    title: "Jarajara ジャラジャラ — Mahjong tiles and mahjong solitaire · Embed builder",
     description: "Arrange mahjong tiles, preview them and copy the embed code.",
   }),
   builderHeader: familyHeader({
@@ -111,9 +152,36 @@ const builderParts = {
   }),
   unreviewed: familyUnreviewed({ id }),
   footer: familyFooter({ id }),
-  script: `<script>${FAMILY_SCRIPT}</script>`,
+  script: `<script>${FAMILY_SCRIPT}</script>
+    ${PARTS_SCRIPTS}`,
 };
 writeFileSync(
   "site/builder.html",
-  readFileSync("demo/builder.html", "utf8").replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => builderParts[key]),
+  filled(
+    readFileSync("demo/builder.html", "utf8").replace(
+      /<!-- ?family:([A-Za-z]+) ?-->/g,
+      (_match, key) => builderParts[key],
+    ),
+    { header: pageHeaderHtml(BUILDER_HEADER), credits: credits() },
+  ),
 );
+
+// The embed page carries the small credit line.
+writeFileSync(
+  "site/embed/index.html",
+  filled(readFileSync("site/embed/index.html", "utf8"), {
+    credits: pageCreditsHtml(
+      { en: ["Tiles from the Jarajara package (MIT)."], ja: ["Jarajara パッケージの麻雀牌です（MIT）。"] },
+      { href: "https://johnmorrisdotca.github.io/jarajara/", embed: true },
+    ),
+  }),
+);
+
+const bundle = (options) => build({ bundle: true, format: "esm", minify: true, logLevel: "silent", ...options });
+await bundle({
+  stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
+  outfile: "site/page-frame.js",
+});
+// "Put the rack on your own page": Kazoku UI's embed panel, filled with this package's choices and code.
+await bundle({ entryPoints: ["demo/embed-panel.js"], outfile: "site/embed-panel.js", external: ["./dist/*"] });
+console.log("site/ is ready: serve it, or let the Pages workflow publish it.");

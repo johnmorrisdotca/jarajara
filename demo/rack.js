@@ -5,6 +5,7 @@ import { tileName } from "./dist/index.js";
 const HANDS = ["234m567p3456s11z77z", "1199m1199p119s123z", "345m678p2345s5566z", "112233m445566p77z"];
 
 export function initRack(ctx) {
+  const dealt = ctx.dealt;
   const rack = document.getElementById("rack");
   const note = document.getElementById("rack-note");
   let hand = 0;
@@ -24,6 +25,7 @@ export function initRack(ctx) {
         : `<jarajara-rack tiles="${HANDS[hand % HANDS.length]}" capacity="14" pick></jarajara-rack>`,
     );
     say("");
+    dealt(HANDS[hand % HANDS.length]);
   };
 
   press("rack-hide", () => {
