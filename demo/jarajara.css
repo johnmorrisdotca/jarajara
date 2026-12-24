@@ -477,6 +477,9 @@ kazoku-page-header {
 .embed-own p {
   margin: 0;
 }
+.embed-own kazoku-embed-panel {
+  --kazoku-preview-width: 58%;
+}
 .embed-options {
   display: grid;
   gap: 8px;
