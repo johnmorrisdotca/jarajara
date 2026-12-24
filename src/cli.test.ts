@@ -212,7 +212,7 @@ describe("the command line", () => {
     expect(text).toMatch(/Computer 1: \d+ points, \d+ pairs\n/);
     expect(text).toMatch(/(Winner|Tied): Computer \d/);
     expect(run("play", "--players", "2", "--layout", "8", "--seed", "5", "--lang", "ja").out).toContain(
-      "コンピュータ1",
+      "コンピューター1",
     );
     expect(run("play", "-l", "8", "-s", "5").out).toContain("table of 2");
   });

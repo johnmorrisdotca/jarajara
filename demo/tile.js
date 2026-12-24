@@ -25,7 +25,7 @@ export function initTile(ctx) {
       ...designs.map((name) =>
         Object.assign(document.createElement("option"), {
           value: name,
-          textContent: name,
+          textContent: ctx.word("designNames")[name] ?? name,
           selected: name === state.design,
         }),
       ),
@@ -35,7 +35,7 @@ export function initTile(ctx) {
       ...backs.map((name) =>
         Object.assign(document.createElement("option"), {
           value: name,
-          textContent: name === "" ? (ctx.word("designOwn") ?? "own") : name,
+          textContent: name === "" ? (ctx.word("designOwn") ?? "own") : (ctx.word("backNames")[name] ?? name),
           selected: name === state.back,
         }),
       ),

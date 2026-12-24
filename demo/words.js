@@ -3,8 +3,7 @@ export const WORDS = {
   en: {
     pageDocs: "Docs",
     pageApi: "API reference",
-    pitch:
-      "Mahjong tiles for JavaScript and TypeScript, and the elements to put them on any page: a tile, a rack, a layout to play, a table, and viewers of the whole set. Below is Awase, the matching solitaire.",
+    pitch: "Mahjong tiles and mahjong solitaire for any page.",
     name: "Jarajara (ジャラジャラ) is the rattle of mahjong tiles being shuffled.",
     nameLink: "About the name",
     playTitle: "Awase, the matching solitaire",
@@ -166,14 +165,18 @@ export const WORDS = {
     moreText:
       "The page above is the package itself: the deal, the rules, the shuffle, the drawing and the elements. Each line below is all it takes.",
     foot: "Every deal is laid in reverse, so every deal can be cleared. Your game stays on this device.",
+    embedTitle: "Put the rack on your own page",
+    embedText: "Choose the tiles below, then copy the code for your page.",
+    designNames: {},
+    backNames: {},
+    chipNames: {},
   },
   ja: {
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
-    pitch:
-      "JavaScriptとTypeScriptのための麻雀牌と、それをどのページにも置けるエレメントです。牌一枚、牌立て、遊べる配置、卓、そして牌の一覧。下は「合わせ」、牌を二枚ずつ取り除く一人遊びです。",
+    pageApi: "API",
+    pitch: "どのページにも置ける麻雀牌と麻雀ソリティアです。",
     name: "「ジャラジャラ」は、麻雀牌を混ぜるときの音です。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
     playTitle: "合わせ（一人遊び）",
     layout: "配置",
     level: "難しさ",
@@ -316,12 +319,33 @@ export const WORDS = {
     layers: "段",
     tableTitle: "卓で合わせ",
     tableNote:
-      "<jarajara-table> は、二人から四人が一つの配置を囲みます。取った組は得点になり、花牌や季節牌の組はもう一度取れ、残りの席はコンピュータが打ちます。",
+      "<jarajara-table> は、二人から四人が一つの配置を囲みます。取った組は得点になり、花牌や季節牌の組はもう一度取れ、残りの席はコンピューターが打ちます。",
     playersWord: "人数",
     newDeal: "新しく配る",
     moreTitle: "使い方",
     moreText:
       "上のページは、このパッケージそのもの（配り方、ルール、混ぜ方、描き方、エレメント）で動いています。下の各行がそれぞれ必要なコードのすべてです。",
     foot: "どの配りも逆順に並べているので、必ず完成できます。遊びの続きはこの端末に残ります。",
+    embedTitle: "牌立てをあなたのページに置く",
+    embedText: "下で牌を選び、ページに入れるコードをコピーしてください。",
+    designNames: { jarajara: "ジャラジャラ", riichi: "リーチ牌", "riichi-black": "黒のリーチ牌" },
+    backNames: {
+      jade: "ひすい",
+      bamboo: "竹",
+      blue: "青",
+      red: "赤",
+      ink: "墨",
+      riichi: "リーチ牌",
+      "riichi-black": "黒のリーチ牌",
+    },
+    chipNames: {
+      east: "東",
+      "red dragon": "中",
+      plum: "梅",
+      winds: "風牌",
+      haku: "白",
+      "characters-9": "九萬",
+      spring: "春",
+    },
   },
 };

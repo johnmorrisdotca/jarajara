@@ -117,7 +117,7 @@ export function initPlay(ctx) {
     segment(
       document.getElementById("game-design"),
       ["jarajara", ...DESIGNS.filter((name) => name !== "jarajara")],
-      (name) => name,
+      (name) => ctx.word("designNames")[name] ?? name,
       state.design,
       (name) => {
         state.design = name;

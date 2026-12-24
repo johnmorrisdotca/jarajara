@@ -11,7 +11,8 @@ export function initViewers(ctx) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "fam-button";
-      button.textContent = text;
+      button.dataset.chip = text;
+      button.textContent = ctx.word("chipNames")[text] ?? text;
       button.addEventListener("click", () => {
         viewer.lookup(text);
         ctx.show(
@@ -91,5 +92,7 @@ export function initViewers(ctx) {
   ctx.onLang(() => {
     fill();
     refresh();
+    for (const button of chips.children)
+      button.textContent = ctx.word("chipNames")[button.dataset.chip] ?? button.dataset.chip;
   });
 }

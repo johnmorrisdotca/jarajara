@@ -133,7 +133,7 @@ Options:
   deal               合わせの配牌を段ごとに表示
   daily              今日のゲーム：配置、難しさ、シード、チャレンジ
   check <手順>       手順を配牌に当てはめ、すべて取れるか確かめる
-  play               コンピュータ同士が卓で最後まで合わせる
+  play               コンピューター同士が卓で最後まで合わせる
   tile <名前>        名前、コード、手牌表記で牌を調べる
 
 オプション：
@@ -181,7 +181,7 @@ Options:
     checkLeft: "牌が残っています",
     played: "{n}人の合わせ：{name}、{level}、シード{seed}。{pairs}組を取り、{shuffles}回混ぜました。",
     seatLine: "{name}：{points}点、{pairs}組",
-    seatName: "コンピュータ{n}",
+    seatName: "コンピューター{n}",
     winner: "勝ち：{names}。",
     winners: "同点：{names}。",
     tileNone: "その名前の牌はありません。",

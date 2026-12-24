@@ -103,7 +103,7 @@ The usage text (`--help`) is a block of prose of its own, in `usage`, and is lef
 | `checkLeft` | tiles are left on the layout | 牌が残っています |
 | `played` | Awase at a table of {n}: {name}, {level}, seed {seed}. {pairs} pairs taken, {shuffles} shuffles. | {n}人の合わせ：{name}、{level}、シード{seed}。{pairs}組を取り、{shuffles}回混ぜました。 |
 | `seatLine` | {name}: {points} points, {pairs} pairs | {name}：{points}点、{pairs}組 |
-| `seatName` | Computer {n} | コンピュータ{n} |
+| `seatName` | Computer {n} | コンピューター{n} |
 | `winner` | Winner: {names}. | 勝ち：{names}。 |
 | `winners` | Tied: {names}. | 同点：{names}。 |
 | `tileNone` | no tile is called that. | その名前の牌はありません。 |

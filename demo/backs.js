@@ -11,6 +11,8 @@ export function initBacks(ctx) {
   const designs = {};
   let chosen = "jade";
   let useColour = false;
+  const label = (name) => ctx.word("backNames")[name] ?? name;
+  const title = (name) => (ctx.lang() === "ja" ? `裏：${label(name)}` : `${name} back`);
   const options = () => ({
     ...(brought.includes(chosen) ? { design: designs[chosen] } : {}),
     // A colour and a mark are for the backs drawn here; a design's own is as it was drawn.
@@ -20,7 +22,7 @@ export function initBacks(ctx) {
   const draw = () => {
     for (const button of picks.children) button.setAttribute("aria-pressed", String(button.dataset.back === chosen));
     const how = options();
-    show.innerHTML = tileBackSvg(chosen, { ...how, title: `${chosen} back` }) ?? "";
+    show.innerHTML = tileBackSvg(chosen, { ...how, title: title(chosen) }) ?? "";
     const given = Object.entries(how)
       .filter(([key]) => key !== "design")
       .map(([key, value]) => `${key}: ${JSON.stringify(value)}`);
@@ -36,7 +38,7 @@ export function initBacks(ctx) {
     one.className = "back-pick";
     one.dataset.back = name;
     one.setAttribute("data-testid", `back-${name}`);
-    one.innerHTML = `<span class="back-swatch"></span><span>${name}</span>`;
+    one.innerHTML = `<span class="back-swatch"></span><span>${label(name)}</span>`;
     one.addEventListener("click", () => {
       chosen = name;
       useColour = false;
@@ -65,4 +67,8 @@ export function initBacks(ctx) {
   });
   mark.addEventListener("input", draw);
   draw();
+  ctx.onLang(() => {
+    for (const one of picks.children) one.lastElementChild.textContent = label(one.dataset.back);
+    draw();
+  });
 }

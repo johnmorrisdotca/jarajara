@@ -3,6 +3,9 @@ import { VERSION } from "./dist/index.js";
 import "./dist/element-define.js";
 import { choices, validTiles } from "./embed-options.js";
 import { FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder } from "./family-embed-builder.js";
+import { WORDS } from "./words.js";
+
+const { designNames: DESIGN_NAMES, backNames: BACK_NAMES } = WORDS.ja;
 
 const words = {
   en: {
@@ -22,7 +25,7 @@ const words = {
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
+    pageApi: "API",
     pitch: "麻雀牌の手牌を並べ、表示を確認して、ページに埋め込むコードをコピーできます。",
     name: "「ジャラジャラ」は、麻雀牌がぶつかり合う音です。",
     nameLink: "名前について",
@@ -55,7 +58,7 @@ const options = [
     "choice",
     ["Display size", "Small, medium or large tiles."],
     ["表示の大きさ", "小・中・大の牌を選びます。"],
-    { choices: choices.size, default: "medium" },
+    { choices: choices.size, default: "medium", choiceLabels: { ja: { small: "小", medium: "中", large: "大" } } },
   ),
   row(
     "width",
@@ -69,17 +72,22 @@ const options = [
     "choice",
     ["Order", "Keep the deal, or sort the rack."],
     ["並べ方", "配られた順番のまま、または並べ替えます。"],
-    { choices: choices.order, default: "dealt" },
+    {
+      choices: choices.order,
+      default: "dealt",
+      choiceLabels: { ja: { dealt: "配った順", suit: "種類順", rank: "数の順", kind: "分類順", code: "コード順" } },
+    },
   ),
   row("group", "choice", ["Group", "Leave gaps between suits or kinds."], ["区切り", "種類ごとに隙間を空けます。"], {
     choices: choices.group,
+    choiceLabels: { ja: { suit: "種類", kind: "分類" } },
   }),
   row(
     "pick",
     "choice",
     ["Pick on tap", "Lift tiles with a tap or keyboard. One allows one lifted tile."],
-    ["選ぶ操作", "タップやキー操作で牌を持ち上げます。「one」を選ぶと1枚だけ選べます。"],
-    { choices: ["on", "one", "off"] },
+    ["選ぶ操作", "タップやキー操作で牌を持ち上げます。「1枚」を選ぶと1枚だけ選べます。"],
+    { choices: ["on", "one", "off"], choiceLabels: { ja: { on: "あり", one: "1枚", off: "なし" } } },
   ),
   row(
     "capacity",
@@ -91,13 +99,14 @@ const options = [
   row("design", "choice", ["Design", "The artwork used for the faces."], ["デザイン", "牌の表に使う絵柄です。"], {
     choices: choices.design,
     default: "jarajara",
+    choiceLabels: { ja: DESIGN_NAMES },
   }),
   row(
     "back",
     "choice",
     ["Back", "A built-in back or a design's own back."],
     ["裏面", "標準の裏面、またはデザインの裏面です。"],
-    { choices: choices.back },
+    { choices: choices.back, choiceLabels: { ja: BACK_NAMES } },
   ),
   row(
     "back-colour",
@@ -107,20 +116,21 @@ const options = [
   ),
   row("cloth", "choice", ["Cloth", "A cloth beneath the rack."], ["テーブルの色", "手牌の下に敷く布です。"], {
     choices: choices.cloth,
+    choiceLabels: { ja: { green: "緑", blue: "青", red: "赤", black: "黒", wood: "木" } },
   }),
   row(
     "lang",
     "choice",
     ["Language", "The language of the spoken tile names."],
     ["言語", "読み上げる牌の名前の言語です。"],
-    { choices: choices.lang },
+    { choices: choices.lang, choiceLabels: { ja: { en: "英語", ja: "日本語", zh: "中国語", fr: "フランス語" } } },
   ),
   row(
     "theme",
     "choice",
     ["Theme", "Light, dark or the device's preference."],
     ["配色", "明るい配色・暗い配色、または端末の設定に合わせます。"],
-    { choices: choices.theme, default: "auto" },
+    { choices: choices.theme, default: "auto", choiceLabels: { ja: { auto: "自動", light: "明るい", dark: "暗い" } } },
   ),
   row(
     "label",
