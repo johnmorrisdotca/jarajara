@@ -2,7 +2,7 @@
 export const WORDS = {
   en: {
     pageDocs: "Docs",
-    pageApi: "API reference",
+    pageApi: "API",
     pitch: "Mahjong tiles and mahjong solitaire for any page.",
     name: "Jarajara (ジャラジャラ) is the rattle of mahjong tiles being shuffled.",
     nameLink: "About the name",
@@ -257,7 +257,7 @@ export const WORDS = {
     designOwn: "絵柄の標準",
     designsTitle: "絵柄",
     designsNote:
-      "Jarajaraの標準の牌と、FluffyStuffのリーチ麻雀牌（パブリックドメイン）の通常と黒。それぞれの裏と赤五つき。初めて使うときに読み込みます。リーチ牌には花牌と季節牌がないため、それらはJarajaraの絵のままです。",
+      "Jarajaraの標準の牌と、FluffyStuffのリーチ麻雀牌（パブリックドメイン）の通常と黒。それぞれの裏と赤五つき。初めて使うときに読み込みます。リーチ麻雀の牌には花牌と季節牌がないため、それらはJarajaraの絵のままです。",
     soundsTitle: "音",
     soundsNote:
       "本物の録音から作った牌の音です。頼まれるまで鳴らず、最初の一つが鳴るまで何も読み込みません。ボタンで音を聞くか、「音」スイッチで遊びながら聞けます。",
@@ -275,7 +275,7 @@ export const WORDS = {
     turnRaised: "上げた牌を裏返す",
     sortWord: "整列",
     groupSuit: "種類でまとめる",
-    groupKind: "分類でまとめる",
+    groupKind: "数牌・字牌でまとめる",
     ungroup: "まとまりを閉じる",
     unsort: "配った順",
     mix: "混ぜる",
@@ -326,17 +326,17 @@ export const WORDS = {
     moreText:
       "上のページは、このパッケージそのもの（配り方、ルール、混ぜ方、描き方、エレメント）で動いています。下の各行がそれぞれ必要なコードのすべてです。",
     foot: "どの配りも逆順に並べているので、必ず完成できます。遊びの続きはこの端末に残ります。",
-    embedTitle: "牌立てをあなたのページに置く",
+    embedTitle: "牌立てを自分のページに入れる",
     embedText: "下で牌を選び、ページに入れるコードをコピーしてください。",
-    designNames: { jarajara: "ジャラジャラ", riichi: "リーチ牌", "riichi-black": "黒のリーチ牌" },
+    designNames: { jarajara: "ジャラジャラ", riichi: "リーチ麻雀", "riichi-black": "リーチ麻雀（黒）" },
     backNames: {
       jade: "ひすい",
       bamboo: "竹",
       blue: "青",
       red: "赤",
       ink: "墨",
-      riichi: "リーチ牌",
-      "riichi-black": "黒のリーチ牌",
+      riichi: "リーチ麻雀",
+      "riichi-black": "リーチ麻雀（黒）",
     },
     chipNames: {
       east: "東",

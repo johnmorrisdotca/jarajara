@@ -11,7 +11,7 @@ const words = {
   en: {
     ...FAMILY_EMBED_BUILDER_WORDS.en,
     pageDocs: "Docs",
-    pageApi: "API reference",
+    pageApi: "API",
     pitch: "Arrange a rack of mahjong tiles, preview it, and copy the code for your page.",
     name: "Jarajara is the Japanese sound of mahjong tiles rattling together.",
     nameLink: "About the name",
@@ -75,18 +75,18 @@ const options = [
     {
       choices: choices.order,
       default: "dealt",
-      choiceLabels: { ja: { dealt: "配った順", suit: "種類順", rank: "数の順", kind: "分類順", code: "コード順" } },
+      choiceLabels: { ja: { dealt: "配った順", suit: "種類順", rank: "数字順", kind: "数牌・字牌順", code: "コード順" } },
     },
   ),
-  row("group", "choice", ["Group", "Leave gaps between suits or kinds."], ["区切り", "種類ごとに隙間を空けます。"], {
+  row("group", "choice", ["Group", "Leave gaps between suits or kinds."], ["区切り", "種類、または数牌・字牌の区切りに隙間を空けます。"], {
     choices: choices.group,
-    choiceLabels: { ja: { suit: "種類", kind: "分類" } },
+    choiceLabels: { ja: { suit: "種類", kind: "数牌・字牌" } },
   }),
   row(
     "pick",
     "choice",
     ["Pick on tap", "Lift tiles with a tap or keyboard. One allows one lifted tile."],
-    ["選ぶ操作", "タップやキー操作で牌を持ち上げます。「1枚」を選ぶと1枚だけ選べます。"],
+    ["選ぶ操作", "タップやキー操作で牌を持ち上げます。「1枚」を選ぶと、一度に持ち上げられるのは1枚だけです。"],
     { choices: ["on", "one", "off"], choiceLabels: { ja: { on: "あり", one: "1枚", off: "なし" } } },
   ),
   row(
@@ -116,7 +116,7 @@ const options = [
   ),
   row("cloth", "choice", ["Cloth", "A cloth beneath the rack."], ["テーブルの色", "手牌の下に敷く布です。"], {
     choices: choices.cloth,
-    choiceLabels: { ja: { green: "緑", blue: "青", red: "赤", black: "黒", wood: "木" } },
+    choiceLabels: { ja: { green: "緑", blue: "青", red: "赤", black: "黒", wood: "木目" } },
   }),
   row(
     "lang",

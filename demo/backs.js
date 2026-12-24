@@ -12,7 +12,7 @@ export function initBacks(ctx) {
   let chosen = "jade";
   let useColour = false;
   const label = (name) => ctx.word("backNames")[name] ?? name;
-  const title = (name) => (ctx.lang() === "ja" ? `裏：${label(name)}` : `${name} back`);
+  const title = (name) => (ctx.lang() === "ja" ? `牌の裏：${label(name)}` : `${name} back`);
   const options = () => ({
     ...(brought.includes(chosen) ? { design: designs[chosen] } : {}),
     // A colour and a mark are for the backs drawn here; a design's own is as it was drawn.

@@ -67,7 +67,7 @@ const API_HEADER = {
   ja: {
     name: "ジャラジャラ Jarajara",
     what: "API リファレンス（英語）",
-    description: "パッケージのすべてのエクスポートを、ソースから作っています。",
+    description: "全エクスポートの一覧です。ソースから作っています。",
   },
 };
 const credits = () =>
@@ -77,7 +77,7 @@ const credits = () =>
         "Jarajara draws its own tiles (MIT). The riichi tiles are FluffyStuff's (public domain), and the sounds are from Kenney's Casino Audio (CC0).",
       ],
       ja: [
-        "Jarajara の標準の牌は独自の絵です（MIT）。リーチ牌は FluffyStuff 作（パブリックドメイン）、音は Kenney の Casino Audio（CC0）です。",
+        "Jarajara の標準の牌は独自の絵です（MIT）。リーチ麻雀の牌は FluffyStuff 作（パブリックドメイン）、音は Kenney の Casino Audio（CC0）です。",
       ],
     },
     { href: "https://github.com/johnmorrisdotca/jarajara/blob/main/CREDITS.md" },
