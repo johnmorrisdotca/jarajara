@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.11.2] - 2026-12-24
+
 ### Added
 
 - The demo's "Put the rack on your own page" panel, with tested examples in `examples/` and a guide, "Use it in your project".
