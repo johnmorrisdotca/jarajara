@@ -1,17 +1,15 @@
 ---
-title: More examples / その他の使用例
+title: More examples
 section: how-to
 order: 11
-description: More recipes for Awase, SVG, hand notation, styling and the command line. / 合わせ、SVG、手牌の表記、見た目の設定、コマンドラインの使用例を紹介します。
+description: More recipes for Awase, SVG, hand notation, styling and the command line.
 ---
 
-## Recipes / 使用例
+## Recipes
 
-### Play a deal to the end / 最後まで遊ぶ
+### Play a deal to the end
 
 Everything the tags do is a function of strings. A deal is cells, one letter a slot; the geometry of what lies on and beside every slot is worked out once; `hintFor` is the pair that lifts the layers highest; `takePair` is the next cells.
-
-タグの動作はすべて文字列を扱う関数で行います。配った牌は、位置ごとに1文字を割り当てた `cells` です。各位置の上や横に何があるかは一度だけ計算します。`hintFor` は最も上の段を崩せる組を返し、`takePair` は組を取った後の `cells` を返します。
 
 ```ts
 import { geometryOf, hintFor, isCleared, layoutFor, takePair, tilesLeft } from "@johnmorrisdotca/jarajara";
@@ -31,11 +29,9 @@ console.log(pairs, "pairs taken;", tilesLeft(cells), "tiles left; cleared:", isC
 72 pairs taken; 0 tiles left; cleared: true
 ```
 
-### Keep a game as text, and play it back / 対局を文字列で保存して再生する
+### Keep a game as text, and play it back
 
 A solve is each pair as its two slots in base 36, and a shuffle as `*`. `decodeMoves` reads it, `playSolve` plays it on a deal, and `encodeMoves` writes it again.
-
-解答は、組ごとに2つの位置を36進数で書き、混ぜる操作を `*` で表します。`decodeMoves` で読み取り、`playSolve` で配りに対して再生し、`encodeMoves` で再び文字列にできます。
 
 ```ts
 import { decodeMoves, encodeMoves, playSolve } from "@johnmorrisdotca/jarajara";
@@ -54,11 +50,9 @@ console.log(decodeMoves("0g", 8));                              // not a pair of
 null
 ```
 
-### The game of the day / 今日の一局
+### The game of the day
 
 `dailyAwase` makes the same game for everybody from the date alone: the layout, the level, the seed and the challenge.
-
-`dailyAwase` は日付だけで、全員に同じ配置、難しさ、シード、チャレンジを用意します。
 
 ```ts
 import { dailyAwase } from "@johnmorrisdotca/jarajara/awase";
@@ -78,11 +72,9 @@ console.log(dailyAwase("2026-10-01").seed === dailyAwase("2026-10-01").seed);
 true
 ```
 
-### Awase at a table, played by computers / コンピューター同士で卓を囲んで合わせを遊ぶ
+### Awase at a table, played by computers
 
 Two to four players share one layout and take turns; a computer is a seat with `computer: true`. Here two seats play a whole game of the Torii, one pair each turn, until the layout is clear.
-
-2〜4人で同じ配置を使い、順番に遊びます。コンピューターの席は `computer: true` で指定します。以下では2席が鳥居の配置で、手番ごとに1組ずつ取り、すべての牌を取り切るまで遊びます。
 
 ```ts
 import { generateAwase } from "@johnmorrisdotca/jarajara/awase";
@@ -103,11 +95,9 @@ console.log(turns, "turns; scores", result.scores, "pairs", result.pairs, "winne
 32 turns; scores [ 25, 30 ] pairs [ 16, 16 ] winners [ 1 ]
 ```
 
-### The tiles as SVG text, on a server / サーバーで牌を SVG の文字列として描く
+### The tiles as SVG text, on a server
 
 The faces are strings, so a server, a build step or an email can draw them. A tile is one `<svg>`, and a layout is one `<svg>` with every tile in it, stacked far to near.
-
-牌の図柄は文字列なので、サーバー、ビルドの工程、メールでも描けます。1枚の牌は1つの `<svg>` です。配置も1つの `<svg>` で、すべての牌を奥から手前へ重ねて描きます。
 
 ```ts
 import { layoutSvg, tileSvg } from "@johnmorrisdotca/jarajara/faces";
@@ -124,11 +114,9 @@ true true
 true 144 tiles drawn
 ```
 
-### Sort, group and mix a hand / 手牌を並べ替え、分け、混ぜる
+### Sort, group and mix a hand
 
 `arrangeTiles` puts a hand in an order, `groupTiles` splits it, and `mixTiles` shuffles it from a seed, the same for the same seed.
-
-`arrangeTiles` で手牌を並べ、`groupTiles` でグループに分け、`mixTiles` でシードを使って混ぜます。同じシードなら同じ並びになります。
 
 ```ts
 import { arrangeTiles, groupTiles, mixTiles, readTiles } from "@johnmorrisdotca/jarajara";
@@ -143,11 +131,9 @@ abnAF | abnA / F
 nbAaF true
 ```
 
-### A table of three, in a page / ページに3人用の卓を置く
+### A table of three, in a page
 
 `players` is how many sit down, `people` how many of the seats are people's, and the rest are computers; every pair taken is an event.
-
-`players` は卓につく人数、`people` はそのうち人が座る席の数です。残りはコンピューターが座ります。1組取るたびにイベントが発生します。
 
 ```html
 <jarajara-table players="3" people="1" names="Ann" size="10" cloth="blue" delay="500"></jarajara-table>
@@ -156,22 +142,18 @@ nbAaF true
 </script>
 ```
 
-### A look of your own / 見た目を変える
+### A look of your own
 
 The tags are themed by custom properties, which pass into their shadow roots, and the felt is one of the family's five cloths.
-
-タグの見た目は、シャドウルートにも渡るカスタムプロパティーで設定します。フェルトは、シリーズで共通の5種類の卓布から選べます。
 
 ```css
 jarajara-layout { --jarajara-pad: 8px; --jarajara-note: #7a1f12; }
 jarajara-tile { --jarajara-tile-width: 64px; --jarajara-flip-ms: 300ms; }
 ```
 
-### Deal, check and play from a terminal / 端末で配る・確認する・遊ぶ
+### Deal, check and play from a terminal
 
 `jarajara` deals, checks a solve, gives the day's game, looks tiles up and plays computers at a table, in four languages, from the same seeds as the functions. The whole reference is in [docs/COMMAND-LINE.md](../COMMAND-LINE.md).
-
-`jarajara` は牌を配る、解答を確認する、今日の一局を表示する、牌を調べる、卓でコンピューター同士を対戦させる、といった操作ができます。4言語に対応し、関数と同じシードを使えます。詳しくは [docs/COMMAND-LINE.md](../COMMAND-LINE.md) をご覧ください。
 
 ```sh
 npx @johnmorrisdotca/jarajara deal --layout 4 --seed 7
@@ -189,9 +171,9 @@ Awase at a table of 3: Torii, medium, seed 5. 32 pairs taken, 0 shuffles.
 …
 ```
 
-## Integration notes / 組み込み方
+## Integration notes
 
-### 1. The API alone, on a server / 1. サーバーで API だけを使う
+### 1. The API alone, on a server
 
 ```ts no-check
 import { generateAwase, checkAwase } from "@johnmorrisdotca/jarajara/awase";
@@ -202,9 +184,7 @@ checkAwase(15, givens, answerFromThePlayer);              // { ok: true } or { o
 
 Importing the main entry, `/awase` or `/table` on a server is safe: they touch no page. So are `/faces` (it makes strings) and `/element` (the classes extend nothing where there is no page).
 
-メインエントリー、`/awase`、`/table` はページに触れないので、サーバーでも安全に読み込めます。文字列を作る `/faces` や、ページがなければ何も継承しないクラスを持つ `/element` も同じです。
-
-### 2. One tag, no bundler / 2. バンドラーなしでタグを使う
+### 2. One tag, no bundler
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/jarajara@1/dist/element-define.js"></script>
@@ -215,14 +195,8 @@ Importing the main entry, `/awase` or `/table` on a server is safe: they touch n
 </script>
 ```
 
-### What a developer gets / 開発向けの特長
+### What a developer gets
 
 - **Typed results**, with a doc comment on every export. Every function is pure and returns new values.
-
-  **戻り値に型があります。** すべてのエクスポートに説明のコメントがあります。すべての関数は純粋で、新しい値を返します。
 - **No dependencies.** ES modules, an entry per concern, and `sideEffects` set so that only the define entry has an effect.
-
-  **依存パッケージはありません。** ES モジュールで、用途ごとにエントリーがあり、登録用エントリーだけに副作用があるよう `sideEffects` を設定しています。
 - **Where it runs.** See [Browser support](../../README.md#browser-support--対応ブラウザー); on a server, Node 22 or later.
-
-  **動作環境。** [対応ブラウザー](../../README.md#browser-support--対応ブラウザー)をご覧ください。サーバーでは Node 22 以降が必要です。

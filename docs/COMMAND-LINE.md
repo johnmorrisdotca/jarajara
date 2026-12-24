@@ -53,7 +53,7 @@ Computer 3: 18 points, 10 pairs
 Winner: Computer 1.
 ```
 
-A deal is drawn one layer at a time, bottom first. A tile is a face letter (see [The tiles](guides/tiles-and-rules.md#the-tiles--牌)) where its top left corner is, two characters across and two lines down, so a tile set half a tile over sits half a tile over. `Tiles:` is the deal as `generateAwase` makes it and `One way to clear it:` its answer, which is what `check` takes.
+A deal is drawn one layer at a time, bottom first. A tile is a face letter (see [The tiles](guides/tiles-and-rules.md#the-tiles)) where its top left corner is, two characters across and two lines down, so a tile set half a tile over sits half a tile over. `Tiles:` is the deal as `generateAwase` makes it and `One way to clear it:` its answer, which is what `check` takes.
 
 | Command | What it does |
 | --- | --- |
