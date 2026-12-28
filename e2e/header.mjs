@@ -21,3 +21,11 @@ export async function inMenu(page, selector) {
   await press(page, `header kazoku-menu.fam-menu ${selector}`);
   await page.keyboard.press("Escape");
 }
+
+/** The page links stand in the header on a desk and in the Menu on a phone: the one that can be pressed. */
+export async function pageLink(page, find) {
+  const link = page.locator("header nav > a").and(find);
+  if (await link.isVisible()) return link;
+  await page.locator("header kazoku-menu.fam-menu .opener").click();
+  return page.locator("header kazoku-menu.fam-menu a").and(find);
+}

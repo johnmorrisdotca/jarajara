@@ -1,7 +1,5 @@
-/* Jarajara's own look, after family.css: the board on its cloth, the options under it as Suido and Tsunagi lay theirs, and the tabbed panels. */
+/* Jarajara's own look, after family.css: the board on its cloth, the options under it and the parts of the Tiles tab. */
 :root {
-  --intro-room: 8rem;
-  --intro-room-wide: 5.25rem;
   --pad: 14px;
 }
 .setup {
@@ -84,17 +82,13 @@ select.fam-field {
   min-height: 2.6em;
 }
 
-/* The panels under the game: one at a time, in tabs. */
-.more-panels {
-  margin-top: 20px;
+/* The parts of the Tiles tab: one at a time, chosen from the row above. */
+.parts {
+  display: grid;
+  gap: 16px;
 }
-.more-panels .fam-tabs {
-  flex-wrap: wrap;
-}
-.more-panels .fam-tabs button {
-  flex: 1 1 auto;
-  padding: 0 14px;
-  white-space: nowrap;
+.parts > .fam-seg {
+  justify-self: start;
 }
 .pane {
   gap: 18px;
@@ -416,6 +410,16 @@ div.gallery-card {
   align-content: start;
   min-width: 0;
 }
+.challenges,
+.using {
+  margin-top: 28px;
+  display: grid;
+  gap: 12px;
+}
+.challenges > *,
+.using > * {
+  min-width: 0;
+}
 .challenge-list {
   list-style: none;
   margin: 0;
@@ -459,11 +463,7 @@ div.gallery-card {
   }
 }
 
-kazoku-page-header {
-  margin-bottom: 12px;
-}
 .embed-own {
-  margin-top: 20px;
   display: grid;
   gap: 10px;
 }
@@ -486,28 +486,4 @@ kazoku-page-header {
 }
 .embed-options .fam-seg button {
   min-width: 44px;
-}
-
-/* The header keeps the same rows and height in both languages. */
-header .intro {
-  flex: 1 1 0;
-}
-header .name a {
-  white-space: nowrap;
-}
-@media (max-width: 1099px) {
-  header .intro {
-    flex-basis: 100%;
-  }
-}
-@media (max-width: 480px) {
-  header nav a {
-    padding: 0 2px;
-  }
-}
-@media (max-width: 599px) {
-  kazoku-page-header {
-    display: block;
-    min-height: 5.75rem;
-  }
 }

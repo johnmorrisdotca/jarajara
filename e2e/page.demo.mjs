@@ -61,26 +61,33 @@ test("the header's cloth patches lay every table on the cloth chosen", async ({ 
   expect(errors).toEqual([]);
 });
 
-test("the panels under the game are tabs: one at a time, by tap or arrow key, and a link into one opens it", async ({
-  page,
-}) => {
+test("the Tiles tab shows one part at a time, and an address inside a part opens it", async ({ page }) => {
   const errors = await open(page, "?tabs=one");
-  const shown = () =>
-    page.locator('#more [role="tabpanel"]:not([hidden])').evaluateAll((panes) => panes.map((pane) => pane.id));
+  const shown = () => page.locator("#tiles .pane:visible").evaluateAll((panes) => panes.map((pane) => pane.id));
+  await tap(page, "#tab-tiles");
   expect(await shown()).toEqual(["pane-tiles"]);
   await tap(page, at("tab-rack"));
   expect(await shown()).toEqual(["pane-rack"]);
   await expect(page.locator(at("rack"))).toBeVisible();
-  await page.locator(at("tab-rack")).press("ArrowRight");
-  expect(await shown()).toEqual(["pane-set"]);
-  await page.locator(at("tab-set")).press("ArrowLeft");
-  expect(await shown()).toEqual(["pane-rack"]);
   await page.evaluate(() => {
     location.hash = "#table-panel";
   });
   await expect.poll(shown).toEqual(["pane-table"]);
-  await expect(page.locator(at("tab-table"))).toHaveAttribute("aria-selected", "true");
-  await expect(page.locator(at("tab-tiles"))).toHaveAttribute("aria-selected", "false");
+  await expect(page.locator(at("tab-table"))).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(at("tab-tiles"))).toHaveAttribute("aria-pressed", "false");
+  await page.goto("/?lang=en#rack-panel");
+  await expect.poll(shown).toEqual(["pane-rack"]);
+  await expect(page.locator("#rack-title")).toBeInViewport();
   expect(await sideways(page)).toBe(false);
+  expect(errors).toEqual([]);
+});
+
+test("a layout tapped in the gallery opens in the game", async ({ page }) => {
+  const errors = await open(page, "?tabs=one");
+  await tap(page, "#tab-tiles");
+  await tap(page, at("tab-layouts"));
+  await tap(page, "#gallery .gallery-card >> nth=1");
+  await expect(page.locator("#play")).toBeVisible();
+  await expect(page.locator("#layouts [aria-pressed=true]")).toHaveCount(1);
   expect(errors).toEqual([]);
 });

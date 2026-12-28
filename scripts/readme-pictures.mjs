@@ -29,8 +29,9 @@ const scrollTo = (selector) => (page) =>
     .locator(selector)
     .evaluate((element) => window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - 16));
 
-/** Open one of the page's tabs, and wait for its panel to show. */
+/** Open one part of the page's Tiles tab, and wait for it to show. */
 const tab = (name) => async (page) => {
+  await page.locator("#tab-tiles").click();
   await page.locator(`[data-testid="tab-${name}"]`).click();
   await page.locator(`#pane-${name}`).waitFor({ state: "visible" });
 };
@@ -92,6 +93,7 @@ await takePictures({
       ...kept({ size: 8 }),
       ready: READY,
       target: "#pane-tiles",
+      prepare: tab("tiles"),
     },
     // A hand in a rack, sorted and grouped.
     {

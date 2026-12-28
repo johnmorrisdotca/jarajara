@@ -89,8 +89,8 @@ export function sideways(page) {
 
 /** What a page owes a phone: no sideways scroll, nothing poking out, every target a fingertip wide, and no complaint from the console. */
 export async function fits(page, errors) {
-  // A finger needs 44px; where a mouse points, the family's rows are 30px.
-  const least = test.info().project.use.hasTouch === true ? 43.5 : 29.5;
+  // A finger needs 44px; where a mouse points, the family's footer links are 27px.
+  const least = test.info().project.use.hasTouch === true ? 43.5 : 23.5;
   const found = await page.evaluate((least) => {
     const all = (s) => [...document.querySelectorAll(s)];
     const box = (e) => e.getBoundingClientRect();

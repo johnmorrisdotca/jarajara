@@ -7,6 +7,7 @@ import { serve } from "./demo.mjs";
 
 const views = [
   { name: "awase", path: "/?lang=en&help=off", ready: "#game .board svg" },
+  { name: "tiles", path: "/?lang=en&help=off#tiles", ready: "#one-tile" },
   { name: "rack-builder", path: "/builder.html?lang=en", ready: 'html[data-ready="true"]' },
   { name: "documentation", path: "/docs/index.html", ready: "main h1" },
 ];
@@ -36,7 +37,7 @@ for (const { name, path, ready } of views) {
       const { violations } = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();
-      if (name === "awase") {
+      if (name === "tiles") {
         const tile = page.getByRole("button", { name: "east wind", exact: true }).and(page.locator("#one-tile"));
         await expect(tile).toHaveAccessibleName("east wind");
         await expect(tile.locator(".face svg")).toHaveAttribute("aria-hidden", "true");
@@ -45,7 +46,7 @@ for (const { name, path, ready } of views) {
       for (const { id, nodes } of violations) {
         for (const { target } of nodes) {
           // The East glyph is part of the decorative tile face. Axe reads the SVG text as a visible button label.
-          if (name === "awase" && id === "label-content-name-mismatch" && target.join(" ") === "#one-tile") continue;
+          if (name === "tiles" && id === "label-content-name-mismatch" && target.join(" ") === "#one-tile") continue;
           failures.push(`${id}: ${target.join(" > ")}`);
         }
       }
@@ -58,6 +59,7 @@ for (const { name, path, ready } of views) {
       expect(failures).toEqual([]);
     });
 
+    if (name === "tiles") return;
     test("matches the desktop screenshot", async ({ page }, testInfo) => {
       test.skip(
         process.platform !== "linux" || process.arch !== "arm64" || testInfo.project.name !== "chromium-desk",
