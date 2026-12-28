@@ -73,48 +73,40 @@ ctx.show = (id, text) => {
   document.getElementById(id).textContent = text;
 };
 
-/** The tabs under the game: one panel at a time, by tap or arrow keys, and a link to anything inside a panel (`#rack-panel`) opens its tab. */
-function initTabs() {
-  const tabs = [...document.querySelectorAll('#tabs [role="tab"]')];
-  const panes = new Map(tabs.map((tab) => [tab.dataset.tab, document.getElementById(`pane-${tab.dataset.tab}`)]));
-  const select = (name, focus = false) => {
-    for (const tab of tabs) {
-      const on = tab.dataset.tab === name;
-      tab.setAttribute("aria-selected", String(on));
-      tab.tabIndex = on ? 0 : -1;
-      panes.get(tab.dataset.tab).hidden = !on;
-      if (on && focus) tab.focus();
+/** The parts of the Tiles tab: one at a time, and a link to anything inside a part (`#rack-panel`) opens it. */
+function initParts() {
+  const picks = [...document.querySelectorAll("#parts [data-part]")];
+  const panes = new Map(picks.map((pick) => [pick.dataset.part, document.getElementById(`pane-${pick.dataset.part}`)]));
+  const select = (name) => {
+    for (const pick of picks) {
+      const on = pick.dataset.part === name;
+      pick.setAttribute("aria-pressed", String(on));
+      panes.get(pick.dataset.part).hidden = !on;
     }
   };
-  tabs.forEach((tab, at) => {
-    tab.addEventListener("click", () => select(tab.dataset.tab));
-    tab.addEventListener("keydown", (event) => {
-      const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-      if (step === 0) return;
-      event.preventDefault();
-      select(tabs[(at + step + tabs.length) % tabs.length].dataset.tab, true);
-    });
-  });
-  const open = (id) => {
-    const found = id === "" ? null : document.getElementById(id.replace(/^#/, ""));
-    const pane = found?.closest('[role="tabpanel"]');
-    if (pane !== null && pane !== undefined) select(pane.id.replace(/^pane-/, ""));
+  for (const pick of picks) pick.addEventListener("click", () => select(pick.dataset.part));
+  const open = () => {
+    const found = document.getElementById(location.hash.slice(1));
+    const pane = found?.closest(".pane");
+    if (!pane) return;
+    select(pane.id.replace(/^pane-/, ""));
+    found.scrollIntoView();
   };
   select("tiles");
-  open(location.hash);
-  // `?tabs=all` lays every panel out one under another, for a browser test or a printout.
+  open();
+  // `?tabs=all` lays the page's tabs and every part out one under another, for a browser test or a printout.
   if (new URLSearchParams(location.search).get("tabs") === "all") {
+    for (const page of document.querySelectorAll(".fam-page:not(#more)")) page.hidden = false;
     for (const pane of panes.values()) pane.hidden = false;
-    for (const tab of tabs) tab.setAttribute("aria-selected", "true");
   }
-  window.addEventListener("hashchange", () => open(location.hash));
+  window.addEventListener("hashchange", open);
 }
 
 const follow = mountPanel(ctx.word);
 ctx.dealt = follow;
 
 initPlay(ctx);
-initTabs();
+initParts();
 initTile(ctx);
 initRack(ctx);
 initViewers(ctx);
@@ -126,8 +118,7 @@ initSounds(ctx);
 initChallenges(ctx);
 
 function docsLink(lang) {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
 }
 docsLink(language.lang);

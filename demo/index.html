@@ -10,8 +10,9 @@
   <body>
     <main>
       <!-- family:header -->
-      <!--frame:header-->
-      <section class="play" aria-labelledby="play-title" id="play">
+      <!--family:tabs-->
+      <!--tab:play-->
+      <section class="play" aria-labelledby="play-title">
         <h2 id="play-title" class="fam-sr" data-say="playTitle"></h2>
         <jarajara-layout id="game" data-testid="game" size="15" controls timer cloth="green" find flippable box="landscape"></jarajara-layout>
         <div class="opts">
@@ -59,18 +60,17 @@
           <p class="how wide-row" id="aids-note" data-say="howTo"></p>
         </div>
       </section>
-      <!-- family:unreviewed -->
-      <div class="fam-panels more-panels" id="more">
-        <div class="fam-tabs" role="tablist" id="tabs" data-say-label="moreTitle">
-          <button type="button" role="tab" id="tab-tiles" data-tab="tiles" data-testid="tab-tiles" data-say="tabTiles" aria-selected="true"></button>
-          <button type="button" role="tab" id="tab-rack" data-tab="rack" data-testid="tab-rack" data-say="tabRack" aria-selected="false"></button>
-          <button type="button" role="tab" id="tab-set" data-tab="set" data-testid="tab-set" data-say="tabSet" aria-selected="false"></button>
-          <button type="button" role="tab" id="tab-layouts" data-tab="layouts" data-testid="tab-layouts" data-say="tabLayouts" aria-selected="false"></button>
-          <button type="button" role="tab" id="tab-table" data-tab="table" data-testid="tab-table" data-say="tabTable" aria-selected="false"></button>
-          <button type="button" role="tab" id="tab-designs" data-tab="designs" data-testid="tab-designs" data-say="tabDesigns" aria-selected="false"></button>
-          <button type="button" role="tab" id="tab-rules" data-tab="rules" data-testid="tab-rules" data-say="tabRules" aria-selected="false"></button>
+      <!--tab:tiles-->
+      <div class="parts">
+        <div class="fam-seg" role="group" id="parts" data-say-label="partsWord">
+          <button type="button" data-part="tiles" data-testid="tab-tiles" data-say="tabTiles" aria-pressed="true"></button>
+          <button type="button" data-part="rack" data-testid="tab-rack" data-say="tabRack" aria-pressed="false"></button>
+          <button type="button" data-part="set" data-testid="tab-set" data-say="tabSet" aria-pressed="false"></button>
+          <button type="button" data-part="layouts" data-testid="tab-layouts" data-say="tabLayouts" aria-pressed="false"></button>
+          <button type="button" data-part="table" data-testid="tab-table" data-say="tabTable" aria-pressed="false"></button>
+          <button type="button" data-part="designs" data-testid="tab-designs" data-say="tabDesigns" aria-pressed="false"></button>
         </div>
-        <div class="fam-panel pane" role="tabpanel" id="pane-tiles" aria-labelledby="tab-tiles">
+        <div class="fam-panel pane" id="pane-tiles">
           <div class="pair">
             <section aria-labelledby="tile-title" id="tile-panel">
               <h2 id="tile-title" data-say="tileTitle"></h2>
@@ -108,7 +108,7 @@
             </section>
           </div>
         </div>
-        <div class="fam-panel pane" role="tabpanel" id="pane-rack" aria-labelledby="tab-rack" hidden>
+        <div class="fam-panel pane" id="pane-rack" hidden>
           <section aria-labelledby="rack-title" id="rack-panel">
             <h2 id="rack-title" data-say="rackTitle"></h2>
             <p class="how" data-say="rackNote"></p>
@@ -143,7 +143,7 @@
             <pre class="snippet" id="rack-code" data-testid="rack-code" tabindex="0"></pre>
           </section>
         </div>
-        <div class="fam-panel pane" role="tabpanel" id="pane-set" aria-labelledby="tab-set" hidden>
+        <div class="fam-panel pane" id="pane-set" hidden>
           <div class="pair">
           <section aria-labelledby="viewer-title" id="viewer-panel">
             <h2 id="viewer-title" data-say="viewerTitle"></h2>
@@ -177,7 +177,7 @@
           </section>
           </div>
         </div>
-        <div class="fam-panel pane" role="tabpanel" id="pane-layouts" aria-labelledby="tab-layouts" hidden>
+        <div class="fam-panel pane" id="pane-layouts" hidden>
           <section aria-labelledby="gallery-title" id="gallery-panel">
             <h2 id="gallery-title" data-say="galleryTitle"></h2>
             <p class="how" data-say="galleryNote"></p>
@@ -200,7 +200,7 @@
             <pre class="snippet" id="inspect-code" data-testid="inspect-code" tabindex="0"></pre>
           </section>
         </div>
-        <div class="fam-panel pane" role="tabpanel" id="pane-table" aria-labelledby="tab-table" hidden>
+        <div class="fam-panel pane" id="pane-table" hidden>
           <section aria-labelledby="table-title" id="table-panel">
             <h2 id="table-title" data-say="tableTitle"></h2>
             <p class="how" data-say="tableNote"></p>
@@ -213,7 +213,7 @@
             <pre class="snippet" id="table-code" data-testid="table-code" tabindex="0"></pre>
           </section>
         </div>
-        <div class="fam-panel pane" role="tabpanel" id="pane-designs" aria-labelledby="tab-designs" hidden>
+        <div class="fam-panel pane" id="pane-designs" hidden>
           <section aria-labelledby="designs-title" id="designs">
             <h2 id="designs-title" data-say="designsTitle"></h2>
             <p class="how" data-say="designsNote"></p>
@@ -244,25 +244,25 @@ sounds.setMuted(true);
 &lt;jarajara-layout sound&gt;   // or any element: off until asked</pre>
           </section>
         </div>
-        <div class="fam-panel pane" role="tabpanel" id="pane-rules" aria-labelledby="tab-rules" hidden>
-          <section aria-labelledby="challenges-title" id="challenges-panel">
-            <h2 id="challenges-title" data-say="challengesTitle"></h2>
-            <p class="how" data-say="challengesNote"></p>
-            <ul class="challenge-list" id="challenge-list" data-testid="challenge-list"></ul>
-            <pre class="snippet" id="challenge-code" data-testid="challenge-code" tabindex="0"></pre>
-          </section>
-          <section class="using" aria-labelledby="more-title">
-            <h2 id="more-title" data-say="moreTitle"></h2>
-            <p class="how" data-say="moreText"></p>
-            <ul class="uses">
-              <!-- page:uses -->
-            </ul>
-          </section>
-        </div>
       </div>
-      <section class="fam-panel embed-own" aria-labelledby="embed-title" id="embed">
+      <!--tab:how-->
+      <dl class="fam-facts">
+        <div><dt data-say="howAim"></dt><dd data-say="howAimText"></dd></div>
+        <div><dt data-say="howFree"></dt><dd data-say="howTo"></dd></div>
+        <div><dt data-say="howPair"></dt><dd data-say="howPairText"></dd></div>
+        <div><dt data-say="howStuck"></dt><dd data-say="howStuckText"></dd></div>
+        <div><dt data-say="howTable"></dt><dd data-say="howTableText"></dd></div>
+      </dl>
+      <section class="challenges" aria-labelledby="challenges-title" id="challenges-panel">
+        <h2 id="challenges-title" data-say="challengesTitle"></h2>
+        <p class="how" data-say="challengesNote"></p>
+        <ul class="challenge-list" id="challenge-list" data-testid="challenge-list"></ul>
+      </section>
+      <!--tab:use-->
+      <section class="embed-own" aria-labelledby="embed-title" id="embed">
         <h2 id="embed-title" data-say="embedTitle"></h2>
         <p data-say="embedText"></p>
+        <p><a class="fam-button" href="builder.html" data-say="buildEmbed">Build an embed</a></p>
         <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size kinds="html module react vue iframe" size="720" aspect="0.2" open-href="embed/" docs-href="docs/index.html">
           <div slot="options" class="embed-options">
             <div class="fam-row" data-help-en="How big the tiles are drawn. The preview and the code change with it." data-help-ja="牌を描く大きさです。プレビューとコードがそれに合わせて変わります。">
@@ -273,7 +273,7 @@ sounds.setMuted(true);
                 <button type="button" data-value="large" data-say="sizeLarge"></button>
               </div>
             </div>
-            <div class="fam-row" data-help-en="How the tiles are drawn. The hand is the one last dealt on the Rack tab." data-help-ja="牌の描き方です。手牌は、「牌立て」タブで最後に配ったものです。">
+            <div class="fam-row" data-help-en="How the tiles are drawn. The hand is the one last dealt under Tiles, Rack." data-help-ja="牌の描き方です。手牌は、「牌」タブの「牌立て」で最後に配ったものです。">
               <span class="fam-label" id="embed-design-label" data-say="designWord"></span>
               <div class="fam-seg" id="embed-design" role="group" aria-labelledby="embed-design-label" data-testid="embed-design">
                 <button type="button" data-value="jarajara"></button>
@@ -284,12 +284,20 @@ sounds.setMuted(true);
           </div>
         </kazoku-embed-panel>
       </section>
-      <!--frame:credits-->
+      <section class="using" aria-labelledby="more-title">
+        <h2 id="more-title" data-say="moreTitle"></h2>
+        <p class="how" data-say="moreText"></p>
+        <ul class="uses">
+          <!-- page:uses -->
+        </ul>
+        <pre class="snippet" id="challenge-code" data-testid="challenge-code" tabindex="0"></pre>
+      </section>
+      <!--/family:tabs-->
+      <!-- family:unreviewed -->
       <!-- family:footer -->
     </main>
     <!-- family:script -->
     <script type="module" src="kazoku-parts.js"></script>
-    <script type="module" src="page-frame.js"></script>
     <script type="module" src="page.js"></script>
   </body>
 </html>

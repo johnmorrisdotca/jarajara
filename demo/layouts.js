@@ -64,6 +64,7 @@ export function initLayouts(ctx) {
         if (layout.key !== "tiny") {
           card.addEventListener("click", () => {
             document.querySelector(`#layouts [data-value="${layout.size}"]`)?.click();
+            document.getElementById("tab-play").click();
             document.getElementById("play").scrollIntoView({ behavior: "smooth", block: "start" });
           });
         }
