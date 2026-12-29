@@ -2,7 +2,8 @@ import { JarajaraRack } from "./dist/element.js";
 import { VERSION } from "./dist/index.js";
 import "./dist/element-define.js";
 import { choices, validTiles } from "./embed-options.js";
-import { FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder } from "./family-embed-builder.js";
+import "./embed-panel.js";
+import { BUILDER_CREDITS, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder } from "./family-embed-builder.js";
 import { WORDS } from "./words.js";
 
 const { designNames: DESIGN_NAMES, backNames: BACK_NAMES } = WORDS.ja;
@@ -173,6 +174,7 @@ const options = [
   ),
   row("mark", "text", ["Mark", "The mark drawn on marked tiles."], ["印の種類", "印を付けた牌に表示する印です。"]),
 ];
+const panel = document.getElementById("bld-embed");
 let mounted;
 const page = globalThis.familyLanguage({
   id: "jarajara",
@@ -189,6 +191,7 @@ const builder = familyEmbedBuilder({
   site: "https://johnmorrisdotca.github.io/jarajara/",
   title: "Jarajara · rack",
   titleJa: "手牌の埋め込み",
+  credits: ({ lang }) => [{ text: BUILDER_CREDITS[lang], href: BUILDER_CREDITS.href }],
   options,
   leftOut: {},
   groups: { rack: { en: "The rack", ja: "手牌の設定" } },
@@ -240,7 +243,20 @@ mounted = builder.mount({
 });
 
 function docsLink() {
+  const docs = page.lang === "ja" ? "docs/ja/" : "docs/";
   for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
-    link.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+    link.setAttribute("href", `${docs}index.html`);
+  panel.docsHref = `${docs}guides/embed-and-sounds.html`;
 }
 docsLink();
+
+// An invalid hand leaves the code empty. Keep Copy disabled until there is code to copy.
+const copy = panel.shadowRoot.querySelector('[part="copy"]');
+const updateCopy = () => {
+  copy.disabled = panel.code === "";
+};
+new MutationObserver(updateCopy).observe(panel.shadowRoot.querySelector('[part="code"]'), {
+  childList: true,
+  subtree: true,
+});
+updateCopy();
