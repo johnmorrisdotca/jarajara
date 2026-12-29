@@ -10,7 +10,7 @@ test("the rack builder covers all attributes, writes host formats and restores i
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   await expect(page.locator("#bld-stage jarajara-rack")).toHaveAttribute("tiles", "123m456p789s1112z");
   await expect(page.locator("#bld-groups [data-option]")).toHaveCount(21);
-  await expect(page.getByTestId("opt-size").getByRole("button")).toHaveText(["Small", "Medium", "Large"]);
+  await expect(page.getByTestId("opt-size").getByRole("button")).toHaveText(["small", "medium", "large"]);
   const panel = page.getByTestId("bld-embed");
   const code = panel.locator('[part="code"]');
   const formats = [
@@ -56,6 +56,19 @@ test("the rack builder covers all attributes, writes host formats and restores i
   expect(errors).toEqual([]);
 });
 
+test("the embed link and iframe URL use the page language when a saved rack omits it", async ({ page }) => {
+  await serve(page);
+  await page.goto("/builder.html?lang=ja#make=rack&tiles=123m&show=url");
+  const panel = page.getByTestId("bld-embed");
+  const open = panel.locator('[part="open"]');
+  const code = panel.locator('[part="code"]');
+  await expect(code).toHaveText(/\/embed\/\?tiles=123m&lang=ja$/);
+  await expect(open).toHaveAttribute("href", "embed/?tiles=123m&lang=ja");
+  await tap(page, page.getByTestId("opt-lang").locator('[data-value="fr"]'));
+  await expect(code).toHaveText(/\/embed\/\?tiles=123m&lang=fr$/);
+  await expect(open).toHaveAttribute("href", "embed/?tiles=123m&lang=fr");
+});
+
 test("the builder copies the chosen hand and link, restores them and resets the hand", async ({ page }) => {
   await page.addInitScript(() => {
     window.copied = [];
@@ -69,10 +82,17 @@ test("the builder copies the chosen hand and link, restores them and resets the 
   const code = panel.locator('[part="code"]');
   const copy = panel.locator('[part="copy"]');
   const tiles = page.locator("#opt-tiles");
-  await tiles.fill("123m not-a-tile");
+  await expect(copy).toBeEnabled();
+  // Keep the click in the input event's task so the delayed refresh cannot run first.
+  await tiles.evaluate((field) => {
+    field.value = "123m not-a-tile";
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("bld-embed").shadowRoot.querySelector('[part="copy"]').click();
+  });
   await expect(page.getByTestId("bld-note")).toContainText("Use valid tiles");
   await expect(code).toBeEmpty();
   await expect(copy).toBeDisabled();
+  expect(await page.evaluate(() => window.copied)).toEqual([]);
   await tiles.fill("123m");
   await tap(page, page.getByTestId("opt-size").locator('[data-value="large"]'));
   await expect(code).toContainText('tiles="123m"');

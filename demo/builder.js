@@ -184,6 +184,7 @@ const page = globalThis.familyLanguage({
     mounted?.draw();
   },
 });
+const withRackLanguage = (settings) => ({ ...settings, lang: settings.lang ?? page.lang });
 const builder = familyEmbedBuilder({
   id: "jarajara",
   packageName: "@johnmorrisdotca/jarajara",
@@ -212,11 +213,14 @@ const builder = familyEmbedBuilder({
   code: ({ maker, format, settings }) => {
     if (validTiles(settings.tiles ?? "123m456p789s1112z") === null) return null;
     if ((format === "iframe" || format === "url") && settings.lang === undefined)
-      return builder.codeFor(maker, format, options, { ...settings, lang: page.lang });
+      return builder.codeFor(maker, format, options, withRackLanguage(settings));
     return undefined;
   },
 });
 builder.validateCoverage({ rack: JarajaraRack.observedAttributes });
+// The panel builds its open link separately from the iframe code.
+const { embedAddress } = builder;
+builder.embedAddress = (list, settings, maker) => embedAddress(list, withRackLanguage(settings), maker);
 mounted = builder.mount({
   words,
   language: () => page,
@@ -252,6 +256,10 @@ docsLink();
 
 // An invalid hand leaves the code empty. Keep Copy disabled until there is code to copy.
 const copy = panel.shadowRoot.querySelector('[part="copy"]');
+// The builder refreshes pending text in capture, before the observer can disable Copy.
+panel.addEventListener("click", (event) => {
+  if (panel.code === "" && event.composedPath().includes(copy)) event.stopPropagation();
+}, true);
 const updateCopy = () => {
   copy.disabled = panel.code === "";
 };
