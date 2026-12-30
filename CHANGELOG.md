@@ -6,6 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-29
+
+### Changed
+
+- The rack builder now puts all nine code tabs, Copy code, the link to your rack and Start again in one panel. It also links to the embed page, the guide and the credits. / 手牌の埋め込みビルダーで、9つのコードのタブと「コードをコピー」「この手牌へのリンクをコピー」「最初からやり直す」を1つのパネルにまとめました。埋め込みページ、ガイド、クレジットへのリンクも追加しました。
+
 ## [1.11.3] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

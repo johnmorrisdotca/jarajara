@@ -2,7 +2,8 @@ import { JarajaraRack } from "./dist/element.js";
 import { VERSION } from "./dist/index.js";
 import "./dist/element-define.js";
 import { choices, validTiles } from "./embed-options.js";
-import { FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder } from "./family-embed-builder.js";
+import "./embed-panel.js";
+import { BUILDER_CREDITS, FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder } from "./family-embed-builder.js";
 import { WORDS } from "./words.js";
 
 const { designNames: DESIGN_NAMES, backNames: BACK_NAMES } = WORDS.ja;
@@ -173,6 +174,7 @@ const options = [
   ),
   row("mark", "text", ["Mark", "The mark drawn on marked tiles."], ["印の種類", "印を付けた牌に表示する印です。"]),
 ];
+const panel = document.getElementById("bld-embed");
 let mounted;
 const page = globalThis.familyLanguage({
   id: "jarajara",
@@ -182,6 +184,7 @@ const page = globalThis.familyLanguage({
     mounted?.draw();
   },
 });
+const withRackLanguage = (settings) => ({ ...settings, lang: settings.lang ?? page.lang });
 const builder = familyEmbedBuilder({
   id: "jarajara",
   packageName: "@johnmorrisdotca/jarajara",
@@ -189,6 +192,7 @@ const builder = familyEmbedBuilder({
   site: "https://johnmorrisdotca.github.io/jarajara/",
   title: "Jarajara · rack",
   titleJa: "手牌の埋め込み",
+  credits: ({ lang }) => [{ text: BUILDER_CREDITS[lang], href: BUILDER_CREDITS.href }],
   options,
   leftOut: {},
   groups: { rack: { en: "The rack", ja: "手牌の設定" } },
@@ -209,11 +213,14 @@ const builder = familyEmbedBuilder({
   code: ({ maker, format, settings }) => {
     if (validTiles(settings.tiles ?? "123m456p789s1112z") === null) return null;
     if ((format === "iframe" || format === "url") && settings.lang === undefined)
-      return builder.codeFor(maker, format, options, { ...settings, lang: page.lang });
+      return builder.codeFor(maker, format, options, withRackLanguage(settings));
     return undefined;
   },
 });
 builder.validateCoverage({ rack: JarajaraRack.observedAttributes });
+// The panel builds its open link separately from the iframe code.
+const { embedAddress } = builder;
+builder.embedAddress = (list, settings, maker) => embedAddress(list, withRackLanguage(settings), maker);
 mounted = builder.mount({
   words,
   language: () => page,
@@ -240,7 +247,24 @@ mounted = builder.mount({
 });
 
 function docsLink() {
+  const docs = page.lang === "ja" ? "docs/ja/" : "docs/";
   for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
-    link.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+    link.setAttribute("href", `${docs}index.html`);
+  panel.docsHref = `${docs}guides/embed-and-sounds.html`;
 }
 docsLink();
+
+// An invalid hand leaves the code empty. Keep Copy disabled until there is code to copy.
+const copy = panel.shadowRoot.querySelector('[part="copy"]');
+// The builder refreshes pending text in capture, before the observer can disable Copy.
+panel.addEventListener("click", (event) => {
+  if (panel.code === "" && event.composedPath().includes(copy)) event.stopPropagation();
+}, true);
+const updateCopy = () => {
+  copy.disabled = panel.code === "";
+};
+new MutationObserver(updateCopy).observe(panel.shadowRoot.querySelector('[part="code"]'), {
+  childList: true,
+  subtree: true,
+});
+updateCopy();

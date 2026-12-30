@@ -92,7 +92,7 @@ publishThumbnails(".", "site");
 
 writeFileSync(
   "site/family-embed-builder.js",
-  `export const FAMILY_EMBED_BUILDER_WORDS = ${JSON.stringify(FAMILY_EMBED_BUILDER_WORDS)};\nexport ${familyEmbedBuilder.toString()};\n`,
+  `export const FAMILY_EMBED_BUILDER_WORDS = ${JSON.stringify(FAMILY_EMBED_BUILDER_WORDS)};\nexport const BUILDER_CREDITS = ${JSON.stringify(credits)};\nexport ${familyEmbedBuilder.toString()};\n`,
 );
 const builderParts = {
   head: familyHead({
