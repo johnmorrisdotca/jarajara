@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-29
+
 ### Changed
 
 - The rack builder now puts all nine code tabs, Copy code, the link to your rack and Start again in one panel. It also links to the embed page, the guide and the credits. / 手牌の埋め込みコード作成ページで、9つのタブ、コードのコピー、手牌へのリンクのコピー、やり直しを1つのパネルにまとめました。埋め込みページ、ガイド、クレジットへのリンクも追加しました。
