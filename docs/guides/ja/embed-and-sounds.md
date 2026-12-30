@@ -7,7 +7,7 @@ description: 牌の要素をブラウザーに登録し、手牌を埋め込み�
 
 ## 自分のページに手牌を表示する
 
-[手牌の埋め込みコード作成ページ](https://johnmorrisdotca.github.io/jarajara/builder.html?lang=ja)を開きます。
+[手牌の埋め込みビルダー](https://johnmorrisdotca.github.io/jarajara/builder.html?lang=ja)を開きます。
 `123m456p789s1112z` のように手牌を入力し、プレビューで確認します。
 「コード」でタブを選び、「コードをコピー」を押します。
 アドレスだけが必要なら「iframe URL」、タグ全体が必要なら「iframe」を選びます。
